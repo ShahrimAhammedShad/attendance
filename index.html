@@ -94,6 +94,183 @@ aside, .no-print, #dashboardSection > main > section:not(#attendanceReportTab), 
 .report-date-field { margin-top: 15px !important; text-align: center !important; font-size: 10px !important; }
 .no-data-message { text-align: center !important; padding: 40px !important; color: #666 !important; border: 2px dashed #999 !important; font-size: 12px !important; font-weight: 600 !important; }
 }
+/* ============================================================
+ADMISSION FORM PRINT STYLES — A4 HALF PAGE
+============================================================ */
+@media print {
+@page {
+size: A4 portrait;
+margin: 10mm;
+}
+body * { visibility: hidden !important; }
+#admissionFormPrintArea, #admissionFormPrintArea * { visibility: visible !important; }
+#admissionFormPrintArea {
+position: absolute !important;
+left: 0 !important;
+top: 0 !important;
+width: 100% !important;
+height: 135mm !important;
+margin: 0 !important;
+padding: 0 !important;
+background: white !important;
+color: #000 !important;
+overflow: hidden !important;
+}
+aside, .no-print, #dashboardSection > main > section:not(#studentsTab), footer, .top-header { display: none !important; }
+}
+.admission-form-sheet {
+width: 190mm;
+height: 135mm;
+margin: 10px auto;
+padding: 8mm 10mm;
+background: white;
+border: 2px solid #1e293b;
+font-family: 'Noto Sans Bengali', Arial, sans-serif;
+color: #000;
+box-sizing: border-box;
+position: relative;
+overflow: hidden;
+}
+.admission-form-sheet .af-cut-line {
+display: none;
+}
+@media print {
+.admission-form-sheet {
+width: 100% !important;
+height: 135mm !important;
+margin: 0 !important;
+border: 1.5px solid #000 !important;
+padding: 6mm 8mm !important;
+}
+}
+.af-header {
+text-align: center;
+border-bottom: 2px double #1e293b;
+padding-bottom: 4px;
+margin-bottom: 6px;
+}
+.af-header .af-logo-row {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+.af-header .af-logo {
+width: 32px;
+height: 32px;
+background: linear-gradient(135deg, #6366f1, #8b5cf6);
+color: white;
+border-radius: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 900;
+font-size: 14px;
+}
+.af-header h1 {
+font-size: 16px;
+font-weight: 900;
+margin: 0;
+letter-spacing: 1px;
+color: #1e293b;
+}
+.af-header p {
+font-size: 8.5px;
+margin: 1px 0;
+color: #475569;
+line-height: 1.3;
+}
+.af-title {
+text-align: center;
+background: #1e293b;
+color: white;
+font-size: 12px;
+font-weight: 800;
+letter-spacing: 2px;
+padding: 3px 0;
+margin: 6px -10mm 8px -10mm;
+text-transform: uppercase;
+}
+.af-section-title {
+font-size: 9px;
+font-weight: 800;
+color: #1e293b;
+text-transform: uppercase;
+letter-spacing: 1px;
+border-bottom: 1px solid #1e293b;
+padding: 2px 0;
+margin: 6px 0 4px 0;
+background: #f1f5f9;
+padding-left: 4px;
+}
+.af-grid {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 2px 10px;
+font-size: 9px;
+}
+.af-grid-2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px 10px;
+font-size: 9px;
+}
+.af-field {
+display: flex;
+gap: 4px;
+padding: 1.5px 0;
+border-bottom: 1px dotted #94a3b8;
+}
+.af-field .af-label {
+font-weight: 700;
+color: #334155;
+min-width: 60px;
+white-space: nowrap;
+font-size: 8.5px;
+}
+.af-field .af-value {
+color: #0f172a;
+font-weight: 600;
+flex: 1;
+word-break: break-word;
+}
+.af-signatures {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 10px;
+margin-top: 10px;
+font-size: 8.5px;
+}
+.af-sig-box {
+text-align: center;
+}
+.af-sig-line {
+border-top: 1px solid #000;
+margin-top: 22px;
+padding-top: 2px;
+font-weight: 700;
+}
+.af-footer-note {
+margin-top: 6px;
+text-align: center;
+font-size: 7.5px;
+color: #475569;
+border-top: 1px dashed #94a3b8;
+padding-top: 3px;
+font-style: italic;
+}
+.af-id-badge {
+position: absolute;
+top: 6px;
+left: 8mm;
+background: #1e293b;
+color: white;
+font-size: 8px;
+font-weight: 700;
+padding: 2px 6px;
+border-radius: 3px;
+letter-spacing: 0.5px;
+}
 /* --- NEW: TOP HEADER BAR --- */
 .top-header {
 background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -107,179 +284,31 @@ position: sticky;
 top: 0;
 z-index: 40;
 }
-.top-header .brand {
-display: flex;
-align-items: center;
-gap: 12px;
-}
-.top-header .brand-icon {
-width: 40px;
-height: 40px;
-background: linear-gradient(135deg, #6366f1, #8b5cf6);
-border-radius: 10px;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 900;
-font-size: 18px;
-}
-.top-header .brand-text h1 {
-font-size: 16px;
-font-weight: 800;
-margin: 0;
-letter-spacing: 0.5px;
-}
-.top-header .brand-text p {
-font-size: 11px;
-color: #94a3b8;
-margin: 0;
-}
-.top-header-actions {
-display: flex;
-align-items: center;
-gap: 12px;
-}
-.user-chip {
-display: flex;
-align-items: center;
-gap: 8px;
-padding: 6px 12px;
-background: rgba(255,255,255,0.08);
-border-radius: 20px;
-font-size: 12px;
-}
-.user-chip .avatar {
-width: 28px;
-height: 28px;
-border-radius: 50%;
-background: linear-gradient(135deg, #6366f1, #8b5cf6);
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 700;
-font-size: 12px;
-}
-.notif-btn {
-position: relative;
-background: rgba(255,255,255,0.08);
-border: none;
-color: white;
-width: 40px;
-height: 40px;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-cursor: pointer;
-transition: all 0.2s;
-}
-.notif-btn:hover {
-background: rgba(255,255,255,0.15);
-transform: scale(1.05);
-}
-.notif-btn .badge {
-position: absolute;
-top: -2px;
-right: -2px;
-background: #ef4444;
-color: white;
-font-size: 10px;
-font-weight: 700;
-min-width: 18px;
-height: 18px;
-border-radius: 9px;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 0 4px;
-border: 2px solid #1e293b;
-}
+.top-header .brand { display: flex; align-items: center; gap: 12px; }
+.top-header .brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+.top-header .brand-text h1 { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: 0.5px; }
+.top-header .brand-text p { font-size: 11px; color: #94a3b8; margin: 0; }
+.top-header-actions { display: flex; align-items: center; gap: 12px; }
+.user-chip { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(255,255,255,0.08); border-radius: 20px; font-size: 12px; }
+.user-chip .avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+.notif-btn { position: relative; background: rgba(255,255,255,0.08); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+.notif-btn:hover { background: rgba(255,255,255,0.15); transform: scale(1.05); }
+.notif-btn .badge { position: absolute; top: -2px; right: -2px; background: #ef4444; color: white; font-size: 10px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid #1e293b; }
 .notif-btn .badge.hidden-badge { display: none; }
 /* --- NOTIFICATION DROPDOWN --- */
-.notif-dropdown {
-position: fixed;
-top: 65px;
-right: 20px;
-width: 380px;
-max-width: calc(100vw - 40px);
-max-height: 520px;
-background: white;
-border-radius: 12px;
-box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-z-index: 100;
-display: none;
-flex-direction: column;
-overflow: hidden;
-border: 1px solid #e2e8f0;
-}
+.notif-dropdown { position: fixed; top: 65px; right: 20px; width: 380px; max-width: calc(100vw - 40px); max-height: 520px; background: white; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); z-index: 100; display: none; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
 .notif-dropdown.open { display: flex; }
-.notif-header {
-padding: 14px 16px;
-border-bottom: 1px solid #e2e8f0;
-display: flex;
-align-items: center;
-justify-content: space-between;
-background: #f8fafc;
-}
-.notif-header h3 {
-font-size: 14px;
-font-weight: 700;
-color: #0f172a;
-margin: 0;
-display: flex;
-align-items: center;
-gap: 6px;
-}
-.notif-header-actions {
-display: flex;
-gap: 6px;
-}
-.notif-header-actions button {
-background: none;
-border: none;
-color: #6366f1;
-font-size: 11px;
-font-weight: 600;
-cursor: pointer;
-padding: 4px 8px;
-border-radius: 6px;
-}
+.notif-header { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #f8fafc; }
+.notif-header h3 { font-size: 14px; font-weight: 700; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 6px; }
+.notif-header-actions { display: flex; gap: 6px; }
+.notif-header-actions button { background: none; border: none; color: #6366f1; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
 .notif-header-actions button:hover { background: #eef2ff; }
-.notif-list {
-overflow-y: auto;
-flex-grow: 1;
-}
-.notif-item {
-padding: 12px 16px;
-border-bottom: 1px solid #f1f5f9;
-display: flex;
-gap: 10px;
-cursor: pointer;
-transition: background 0.15s;
-position: relative;
-}
+.notif-list { overflow-y: auto; flex-grow: 1; }
+.notif-item { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; display: flex; gap: 10px; cursor: pointer; transition: background 0.15s; position: relative; }
 .notif-item:hover { background: #f8fafc; }
 .notif-item.unread { background: #eff6ff; }
-.notif-item.unread::before {
-content: '';
-position: absolute;
-left: 6px;
-top: 50%;
-transform: translateY(-50%);
-width: 6px;
-height: 6px;
-background: #6366f1;
-border-radius: 50%;
-}
-.notif-icon {
-width: 36px;
-height: 36px;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-flex-shrink: 0;
-}
+.notif-item.unread::before { content: ''; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; background: #6366f1; border-radius: 50%; }
+.notif-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .notif-icon.fee { background: #dcfce7; color: #16a34a; }
 .notif-icon.penalty { background: #fee2e2; color: #dc2626; }
 .notif-icon.attendance { background: #dbeafe; color: #2563eb; }
@@ -287,556 +316,115 @@ flex-shrink: 0;
 .notif-icon.result { background: #ede9fe; color: #7c3aed; }
 .notif-icon.info { background: #e0e7ff; color: #4f46e5; }
 .notif-content { flex-grow: 1; min-width: 0; }
-.notif-title {
-font-size: 13px;
-font-weight: 600;
-color: #0f172a;
-margin: 0 0 2px 0;
-}
-.notif-msg {
-font-size: 12px;
-color: #475569;
-margin: 0 0 4px 0;
-line-height: 1.4;
-}
-.notif-meta {
-font-size: 10px;
-color: #94a3b8;
-display: flex;
-gap: 8px;
-align-items: center;
-}
-.notif-delete {
-background: none;
-border: none;
-color: #cbd5e1;
-cursor: pointer;
-padding: 2px;
-border-radius: 4px;
-flex-shrink: 0;
-align-self: flex-start;
-}
+.notif-title { font-size: 13px; font-weight: 600; color: #0f172a; margin: 0 0 2px 0; }
+.notif-msg { font-size: 12px; color: #475569; margin: 0 0 4px 0; line-height: 1.4; }
+.notif-meta { font-size: 10px; color: #94a3b8; display: flex; gap: 8px; align-items: center; }
+.notif-delete { background: none; border: none; color: #cbd5e1; cursor: pointer; padding: 2px; border-radius: 4px; flex-shrink: 0; align-self: flex-start; }
 .notif-delete:hover { color: #ef4444; background: #fef2f2; }
-.notif-empty {
-padding: 40px 20px;
-text-align: center;
-color: #94a3b8;
-font-size: 13px;
-}
+.notif-empty { padding: 40px 20px; text-align: center; color: #94a3b8; font-size: 13px; }
 .notif-empty i { margin: 0 auto 8px; display: block; opacity: 0.5; }
 /* --- DASHBOARD CARDS --- */
-.dash-card {
-background: white;
-border-radius: 14px;
-padding: 18px;
-border: 1px solid #e2e8f0;
-transition: all 0.2s;
-position: relative;
-overflow: hidden;
-}
-.dash-card:hover {
-transform: translateY(-2px);
-box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-border-color: #cbd5e1;
-}
-.dash-card .card-header {
-display: flex;
-align-items: center;
-justify-content: space-between;
-margin-bottom: 10px;
-}
-.dash-card .card-icon {
-width: 42px;
-height: 42px;
-border-radius: 10px;
-display: flex;
-align-items: center;
-justify-content: center;
-}
-.dash-card .card-label {
-font-size: 11px;
-font-weight: 600;
-color: #64748b;
-text-transform: uppercase;
-letter-spacing: 0.5px;
-margin: 0;
-}
-.dash-card .card-value {
-font-size: 24px;
-font-weight: 800;
-color: #0f172a;
-margin: 4px 0;
-line-height: 1.1;
-}
-.dash-card .card-sub {
-font-size: 11px;
-color: #64748b;
-margin: 0;
-display: flex;
-align-items: center;
-gap: 4px;
-}
+.dash-card { background: white; border-radius: 14px; padding: 18px; border: 1px solid #e2e8f0; transition: all 0.2s; position: relative; overflow: hidden; }
+.dash-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-color: #cbd5e1; }
+.dash-card .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.dash-card .card-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.dash-card .card-label { font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; }
+.dash-card .card-value { font-size: 24px; font-weight: 800; color: #0f172a; margin: 4px 0; line-height: 1.1; }
+.dash-card .card-sub { font-size: 11px; color: #64748b; margin: 0; display: flex; align-items: center; gap: 4px; }
 .dash-card .card-sub .up { color: #16a34a; font-weight: 700; }
 .dash-card .card-sub .down { color: #dc2626; font-weight: 700; }
-.dash-card.trend::after {
-content: '';
-position: absolute;
-bottom: 0;
-left: 0;
-right: 0;
-height: 3px;
-background: linear-gradient(90deg, var(--trend-color, #6366f1), transparent);
-}
-.chart-container {
-background: white;
-border-radius: 14px;
-padding: 18px;
-border: 1px solid #e2e8f0;
-}
-.chart-container h3 {
-font-size: 14px;
-font-weight: 700;
-color: #0f172a;
-margin: 0 0 4px 0;
-display: flex;
-align-items: center;
-gap: 8px;
-}
-.chart-container p.chart-sub {
-font-size: 11px;
-color: #64748b;
-margin: 0 0 14px 0;
-}
-.chart-wrap {
-position: relative;
-height: 240px;
-}
+.dash-card.trend::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--trend-color, #6366f1), transparent); }
+.chart-container { background: white; border-radius: 14px; padding: 18px; border: 1px solid #e2e8f0; }
+.chart-container h3 { font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; }
+.chart-container p.chart-sub { font-size: 11px; color: #64748b; margin: 0 0 14px 0; }
+.chart-wrap { position: relative; height: 240px; }
 .chart-wrap canvas { max-height: 100%; }
-.dash-section-title {
-font-size: 16px;
-font-weight: 800;
-color: #0f172a;
-margin: 0 0 14px 0;
-display: flex;
-align-items: center;
-gap: 8px;
-}
-.dash-section-title .bar {
-width: 4px;
-height: 18px;
-background: linear-gradient(180deg, #6366f1, #8b5cf6);
-border-radius: 2px;
-}
-.recent-activity-item {
-display: flex;
-gap: 12px;
-padding: 10px 0;
-border-bottom: 1px solid #f1f5f9;
-}
+.dash-section-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 14px 0; display: flex; align-items: center; gap: 8px; }
+.dash-section-title .bar { width: 4px; height: 18px; background: linear-gradient(180deg, #6366f1, #8b5cf6); border-radius: 2px; }
+.recent-activity-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
 .recent-activity-item:last-child { border-bottom: none; }
-.recent-activity-item .ra-icon {
-width: 34px;
-height: 34px;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-flex-shrink: 0;
-}
-.recent-activity-item .ra-text {
-font-size: 12px;
-color: #334155;
-line-height: 1.4;
-}
+.recent-activity-item .ra-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.recent-activity-item .ra-text { font-size: 12px; color: #334155; line-height: 1.4; }
 .recent-activity-item .ra-text strong { color: #0f172a; }
-.recent-activity-item .ra-time {
-font-size: 10px;
-color: #94a3b8;
-margin-top: 2px;
-}
-
+.recent-activity-item .ra-time { font-size: 10px; color: #94a3b8; margin-top: 2px; }
 /* ============================================================
-   SMART SIDEBAR SYSTEM
-   ============================================================ */
-:root {
-  --sidebar-width-expanded: 260px;
-  --sidebar-width-collapsed: 72px;
-  --sidebar-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --top-header-height: 64px;
-}
-
-/* --- Sidebar Base --- */
-aside#mainSidebar {
-  width: var(--sidebar-width-expanded);
-  transition: width var(--sidebar-transition);
-  position: relative;
-  z-index: 30;
-  flex-shrink: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-/* --- Collapsed State (Desktop) --- */
-aside#mainSidebar.sidebar-collapsed {
-  width: var(--sidebar-width-collapsed);
-}
-
-aside#mainSidebar.sidebar-collapsed .sidebar-brand-text,
-aside#mainSidebar.sidebar-collapsed .nav-group-title,
-aside#mainSidebar.sidebar-collapsed .nav-label,
-aside#mainSidebar.sidebar-collapsed #userRoleBadge {
-  opacity: 0;
-  width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: opacity 0.15s, width 0.2s;
-}
-
-aside#mainSidebar.sidebar-collapsed .sidebar-brand {
-  justify-content: center;
-  padding: 16px 8px;
-}
-
-aside#mainSidebar.sidebar-collapsed nav button {
-  justify-content: center;
-  padding: 12px 0;
-  position: relative;
-}
-
-aside#mainSidebar.sidebar-collapsed nav button i {
-  margin-right: 0 !important;
-}
-
-/* --- Tooltip on Collapsed Nav Items --- */
-aside#mainSidebar.sidebar-collapsed nav button[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
-  transform: translateY(-50%);
-  background: #0f172a;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s;
-  z-index: 100;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-}
-
-aside#mainSidebar.sidebar-collapsed nav button[data-tooltip]:hover::after {
-  opacity: 1;
-  transform: translateY(-50%) translateX(2px);
-}
-
-/* --- Main Content Wrapper --- */
-.main-content-wrapper {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  transition: all var(--sidebar-transition);
-}
-
-.main-content-wrapper > main {
-  min-width: 0;
-  flex-grow: 1;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-/* --- Mobile Overlay --- */
-.sidebar-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  z-index: 35;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--sidebar-transition);
-}
-
-.sidebar-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* --- Sidebar Toggle Button --- */
-.sidebar-toggle-btn {
-  background: rgba(255,255,255,0.08);
-  border: none;
-  color: white;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-
-.sidebar-toggle-btn:hover {
-  background: rgba(255,255,255,0.15);
-  transform: scale(1.05);
-}
-
-.sidebar-toggle-btn .toggle-icon {
-  transition: transform 0.3s;
-}
-
-/* --- Sidebar Brand --- */
-.sidebar-brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  transition: all var(--sidebar-transition);
-}
-
-.sidebar-brand-content {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.sidebar-brand-text {
-  transition: opacity 0.2s, width 0.2s;
-  min-width: 0;
-}
-
-/* --- Close Button (Mobile Only) --- */
-.sidebar-close-btn {
-  display: none;
-  background: rgba(255,255,255,0.08);
-  border: none;
-  color: white;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-
-.sidebar-close-btn:hover {
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
-}
-
-/* --- Nav Groups --- */
-.nav-group {
-  margin-bottom: 4px;
-}
-
-.nav-group-title {
-  font-size: 10px;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  padding: 10px 12px 4px;
-  margin-top: 6px;
-  transition: opacity 0.2s;
-}
-
-/* --- Active Nav Item Indicator --- */
-aside#mainSidebar nav button.active-nav {
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05));
-  color: #a5b4fc;
-  border-left: 3px solid #6366f1;
-  padding-left: calc(12px - 3px);
-}
-
-aside#mainSidebar.sidebar-collapsed nav button.active-nav {
-  padding-left: 0;
-  border-left: 3px solid #6366f1;
-}
-
+SMART SIDEBAR SYSTEM
+============================================================ */
+:root { --sidebar-width-expanded: 260px; --sidebar-width-collapsed: 72px; --sidebar-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); --top-header-height: 64px; }
+aside#mainSidebar { width: var(--sidebar-width-expanded); transition: width var(--sidebar-transition); position: relative; z-index: 30; flex-shrink: 0; overflow-x: hidden; overflow-y: auto; }
+aside#mainSidebar.sidebar-collapsed { width: var(--sidebar-width-collapsed); }
+aside#mainSidebar.sidebar-collapsed .sidebar-brand-text, aside#mainSidebar.sidebar-collapsed .nav-group-title, aside#mainSidebar.sidebar-collapsed .nav-label, aside#mainSidebar.sidebar-collapsed #userRoleBadge { opacity: 0; width: 0; overflow: hidden; white-space: nowrap; transition: opacity 0.15s, width 0.2s; }
+aside#mainSidebar.sidebar-collapsed .sidebar-brand { justify-content: center; padding: 16px 8px; }
+aside#mainSidebar.sidebar-collapsed nav button { justify-content: center; padding: 12px 0; position: relative; }
+aside#mainSidebar.sidebar-collapsed nav button i { margin-right: 0 !important; }
+aside#mainSidebar.sidebar-collapsed nav button[data-tooltip]::after { content: attr(data-tooltip); position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); background: #0f172a; color: white; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+aside#mainSidebar.sidebar-collapsed nav button[data-tooltip]:hover::after { opacity: 1; transform: translateY(-50%) translateX(2px); }
+.main-content-wrapper { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; transition: all var(--sidebar-transition); }
+.main-content-wrapper > main { min-width: 0; flex-grow: 1; overflow-x: hidden; overflow-y: auto; }
+.sidebar-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: 35; opacity: 0; pointer-events: none; transition: opacity var(--sidebar-transition); }
+.sidebar-overlay.active { opacity: 1; pointer-events: auto; }
+.sidebar-toggle-btn { background: rgba(255,255,255,0.08); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+.sidebar-toggle-btn:hover { background: rgba(255,255,255,0.15); transform: scale(1.05); }
+.sidebar-toggle-btn .toggle-icon { transition: transform 0.3s; }
+.sidebar-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: all var(--sidebar-transition); }
+.sidebar-brand-content { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sidebar-brand-text { transition: opacity 0.2s, width 0.2s; min-width: 0; }
+.sidebar-close-btn { display: none; background: rgba(255,255,255,0.08); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+.sidebar-close-btn:hover { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+.nav-group { margin-bottom: 4px; }
+.nav-group-title { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1.2px; padding: 10px 12px 4px; margin-top: 6px; transition: opacity 0.2s; }
+aside#mainSidebar nav button.active-nav { background: linear-gradient(90deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05)); color: #a5b4fc; border-left: 3px solid #6366f1; padding-left: calc(12px - 3px); }
+aside#mainSidebar.sidebar-collapsed nav button.active-nav { padding-left: 0; border-left: 3px solid #6366f1; }
 /* ============================================================
-   MOBILE RESPONSIVE SIDEBAR
-   ============================================================ */
+MOBILE RESPONSIVE SIDEBAR
+============================================================ */
 @media (max-width: 768px) {
-  aside#mainSidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 280px;
-    max-width: 85vw;
-    transform: translateX(-100%);
-    transition: transform var(--sidebar-transition);
-    z-index: 40;
-    box-shadow: 4px 0 24px rgba(0,0,0,0.25);
-    padding-top: 12px;
-  }
-
-  aside#mainSidebar.sidebar-open {
-    transform: translateX(0);
-  }
-
-  /* Always show labels on mobile */
-  aside#mainSidebar .sidebar-brand-text,
-  aside#mainSidebar .nav-group-title,
-  aside#mainSidebar .nav-label,
-  aside#mainSidebar #userRoleBadge {
-    opacity: 1 !important;
-    width: auto !important;
-  }
-
-  aside#mainSidebar nav button {
-    justify-content: flex-start !important;
-    padding: 10px 12px !important;
-  }
-
-  .sidebar-close-btn {
-    display: flex;
-  }
-
-  .main-content-wrapper {
-    margin-left: 0 !important;
-    width: 100%;
-  }
-
-  body.sidebar-open-mobile {
-    overflow: hidden;
-    position: fixed;
-    width: 100%;
-  }
-
-  .top-header {
-    padding: 10px 12px;
-  }
-
-  .top-header .brand-text h1 { font-size: 13px; }
-  .top-header .brand-text p { font-size: 10px; }
-  .top-header .brand-icon { width: 34px; height: 34px; font-size: 15px; }
-  .user-chip { display: none; }
+aside#mainSidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 85vw; transform: translateX(-100%); transition: transform var(--sidebar-transition); z-index: 40; box-shadow: 4px 0 24px rgba(0,0,0,0.25); padding-top: 12px; }
+aside#mainSidebar.sidebar-open { transform: translateX(0); }
+aside#mainSidebar .sidebar-brand-text, aside#mainSidebar .nav-group-title, aside#mainSidebar .nav-label, aside#mainSidebar #userRoleBadge { opacity: 1 !important; width: auto !important; }
+aside#mainSidebar nav button { justify-content: flex-start !important; padding: 10px 12px !important; }
+.sidebar-close-btn { display: flex; }
+.main-content-wrapper { margin-left: 0 !important; width: 100%; }
+body.sidebar-open-mobile { overflow: hidden; position: fixed; width: 100%; }
+.top-header { padding: 10px 12px; }
+.top-header .brand-text h1 { font-size: 13px; }
+.top-header .brand-text p { font-size: 10px; }
+.top-header .brand-icon { width: 34px; height: 34px; font-size: 15px; }
+.user-chip { display: none; }
 }
-
 /* ============================================================
-   FULLY RESPONSIVE DASHBOARD
-   ============================================================ */
-@media (max-width: 1280px) {
-  .chart-wrap { height: 220px; }
-}
-
-@media (max-width: 1024px) {
-  .dash-card .card-value { font-size: 20px; }
-  .dash-card { padding: 14px; }
-  .chart-wrap { height: 200px; }
-}
-
-@media (max-width: 768px) {
-  .dash-card .card-value { font-size: 18px; }
-  .dash-card .card-label { font-size: 10px; }
-  .dash-card .card-sub { font-size: 10px; }
-  .dash-card .card-icon { width: 36px; height: 36px; }
-  .dash-card .card-icon i { width: 18px; height: 18px; }
-  .chart-wrap { height: 220px; }
-  .chart-container h3 { font-size: 13px; }
-  .dash-section-title { font-size: 14px; }
-}
-
-@media (max-width: 480px) {
-  .dash-card { padding: 12px; }
-  .dash-card .card-value { font-size: 17px; }
-  .chart-wrap { height: 200px; }
-  main { padding: 12px !important; }
-}
-
+FULLY RESPONSIVE DASHBOARD
+============================================================ */
+@media (max-width: 1280px) { .chart-wrap { height: 220px; } }
+@media (max-width: 1024px) { .dash-card .card-value { font-size: 20px; } .dash-card { padding: 14px; } .chart-wrap { height: 200px; } }
+@media (max-width: 768px) { .dash-card .card-value { font-size: 18px; } .dash-card .card-label { font-size: 10px; } .dash-card .card-sub { font-size: 10px; } .dash-card .card-icon { width: 36px; height: 36px; } .dash-card .card-icon i { width: 18px; height: 18px; } .chart-wrap { height: 220px; } .chart-container h3 { font-size: 13px; } .dash-section-title { font-size: 14px; } }
+@media (max-width: 480px) { .dash-card { padding: 12px; } .dash-card .card-value { font-size: 17px; } .chart-wrap { height: 200px; } main { padding: 12px !important; } }
 /* ============================================================
-   RESPONSIVE TABLES
-   ============================================================ */
-.overflow-x-auto {
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
-
-.overflow-x-auto::-webkit-scrollbar {
-  height: 6px;
-}
-
-.overflow-x-auto::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
-}
-
-@media (max-width: 640px) {
-  table { font-size: 11px; }
-  table th, table td { padding: 8px 6px; }
-  table th { font-size: 9px; }
-}
-
+RESPONSIVE TABLES
+============================================================ */
+.overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.overflow-x-auto::-webkit-scrollbar { height: 6px; }
+.overflow-x-auto::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+@media (max-width: 640px) { table { font-size: 11px; } table th, table td { padding: 8px 6px; } table th { font-size: 9px; } }
 /* ============================================================
-   RESPONSIVE FORMS
-   ============================================================ */
-@media (max-width: 640px) {
-  form input, form select, form textarea {
-    font-size: 14px; /* Prevents iOS zoom */
-  }
-  .grid-cols-2, .grid-cols-3, .grid-cols-4 {
-    gap: 8px;
-  }
-}
-
+RESPONSIVE FORMS
+============================================================ */
+@media (max-width: 640px) { form input, form select, form textarea { font-size: 14px; } .grid-cols-2, .grid-cols-3, .grid-cols-4 { gap: 8px; } }
 /* ============================================================
-   NOTIFICATION DROPDOWN RESPONSIVE
-   ============================================================ */
-@media (max-width: 640px) {
-  .notif-dropdown {
-    width: calc(100vw - 20px);
-    right: 10px;
-    max-height: 70vh;
-  }
-}
-
+NOTIFICATION DROPDOWN RESPONSIVE
+============================================================ */
+@media (max-width: 640px) { .notif-dropdown { width: calc(100vw - 20px); right: 10px; max-height: 70vh; } }
 /* ============================================================
-   REDUCED MOTION PREFERENCE
-   ============================================================ */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
+REDUCED MOTION PREFERENCE
+============================================================ */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 /* ============================================================
-   FIX: Prevent horizontal overflow globally
-   ============================================================ */
-html, body {
-  overflow-x: hidden;
-  max-width: 100%;
-}
-
-.tab-content {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.invoice-box {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-/* Chart canvas fix */
-.chart-wrap canvas {
-  max-width: 100% !important;
-  height: auto !important;
-}
-
+FIX: Prevent horizontal overflow globally
+============================================================ */
+html, body { overflow-x: hidden; max-width: 100%; }
+.tab-content { min-width: 0; max-width: 100%; }
+.invoice-box { max-width: 100%; overflow-x: auto; }
+.chart-wrap canvas { max-width: 100% !important; height: auto !important; }
 /* --- SCREEN STYLES --- */
 .invoice-box { max-width: 210mm; margin: auto; padding: 12px; border: 1px solid #e2e8f0; background: white; }
 .hold-stripe { background: repeating-linear-gradient(45deg, #fef3c7, #fef3c7 10px, #fde68a 10px, #fde68a 20px); }
@@ -857,7 +445,7 @@ html, body {
 <p id="loginError" class="text-red-500 text-center text-sm mt-4 hidden"></p>
 </div>
 </div>
-<!-- NOTIFICATION DROPDOWN (outside dashboard so it's always accessible) -->
+<!-- NOTIFICATION DROPDOWN -->
 <div id="notifDropdown" class="notif-dropdown">
 <div class="notif-header">
 <h3><i data-lucide="bell" class="w-4 h-4"></i> Notifications</h3>
@@ -875,7 +463,7 @@ html, body {
 </div>
 <!-- DASHBOARD -->
 <div id="dashboardSection" class="hidden flex-grow flex flex-col">
-<!-- NEW: TOP HEADER BAR -->
+<!-- TOP HEADER BAR -->
 <div class="top-header no-print">
 <div class="brand">
 <div class="brand-icon">IC</div>
@@ -906,116 +494,101 @@ html, body {
 </div>
 <!-- Mobile Sidebar Overlay -->
 <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
-
 <div class="flex flex-grow overflow-hidden">
 <aside id="mainSidebar" class="bg-slate-900 text-white flex flex-col p-4 space-y-2 flex-shrink-0">
 <div class="sidebar-brand py-4 px-2 border-b border-slate-800 mb-4">
-  <div class="sidebar-brand-content">
-    <div class="brand-icon">IC</div>
-    <div class="sidebar-brand-text">
-      <h3 class="text-sm font-bold tracking-wider text-indigo-400">Navigation</h3>
-      <p id="userRoleBadge" class="text-xs bg-slate-800 text-slate-300 inline-block px-2 py-0.5 rounded-full mt-1 font-semibold uppercase"></p>
-    </div>
-  </div>
-  <button class="sidebar-close-btn" onclick="closeMobileSidebar()" title="Close">
-    <i data-lucide="x" class="w-5 h-5"></i>
-  </button>
+<div class="sidebar-brand-content">
+<div class="brand-icon">IC</div>
+<div class="sidebar-brand-text">
+<h3 class="text-sm font-bold tracking-wider text-indigo-400">Navigation</h3>
+<p id="userRoleBadge" class="text-xs bg-slate-800 text-slate-300 inline-block px-2 py-0.5 rounded-full mt-1 font-semibold uppercase"></p>
+</div>
+</div>
+<button class="sidebar-close-btn" onclick="closeMobileSidebar()" title="Close">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
 </div>
 <nav class="space-y-1 flex-grow">
-
-  <!-- MAIN -->
-  <div class="nav-group">
-    <div class="nav-group-title">Main</div>
-    <button onclick="switchTab('dashboardTab')" id="btn-dashboardTab" data-tooltip="Dashboard" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium active-nav">
-      <i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Dashboard</span>
-    </button>
-  </div>
-
-  <!-- ATTENDANCE -->
-  <div class="nav-group">
-    <div class="nav-group-title">Attendance</div>
-    <button onclick="switchTab('markTab')" id="btn-markTab" data-tooltip="Mark Attendance" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium">
-      <i data-lucide="check-square" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Mark Attendance</span>
-    </button>
-    <button onclick="switchTab('recordsTab')" id="btn-recordsTab" data-tooltip="Attendance History" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="calendar" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Attendance History</span>
-    </button>
-    <button onclick="switchTab('attendanceReportTab')" id="btn-attendanceReportTab" data-tooltip="Attendance Reports" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="file-search" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Attendance Reports</span>
-    </button>
-    <button onclick="switchTab('statsTab')" id="btn-statsTab" data-tooltip="Statistics" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="bar-chart-3" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Statistics</span>
-    </button>
-  </div>
-
-  <!-- STUDENTS -->
-  <div class="nav-group">
-    <div class="nav-group-title">Students</div>
-    <button onclick="switchTab('studentsTab')" id="btn-studentsTab" data-tooltip="Student Database" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Student Database</span>
-    </button>
-  </div>
-
-  <!-- FINANCE -->
-  <div class="nav-group">
-    <div class="nav-group-title">Finance</div>
-    <button onclick="switchTab('feesTab')" id="btn-feesTab" data-tooltip="Fee Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="dollar-sign" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Fee Management</span>
-    </button>
-    <button onclick="switchTab('penaltyTab')" id="btn-penaltyTab" data-tooltip="Penalty Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="alert-circle" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Penalty Management</span>
-    </button>
-    <button onclick="switchTab('expenseTab')" id="btn-expenseTab" data-tooltip="Expense Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="trending-up" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Expense Management</span>
-    </button>
-    <button onclick="switchTab('invoiceHistoryTab')" id="btn-invoiceHistoryTab" data-tooltip="Invoice History" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="file-text" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Invoice History</span>
-    </button>
-    <button onclick="switchTab('collectionReportTab')" id="btn-collectionReportTab" data-tooltip="Collection Report" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="receipt" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Collection Report</span>
-    </button>
-  </div>
-
-  <!-- ACADEMIC -->
-  <div class="nav-group">
-    <div class="nav-group-title">Academic</div>
-    <button onclick="switchTab('resultTab')" id="btn-resultTab" data-tooltip="Result Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="graduation-cap" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Result Management</span>
-    </button>
-  </div>
-
-  <!-- ADMINISTRATION -->
-  <div class="nav-group">
-    <div class="nav-group-title">Administration</div>
-    <button onclick="switchTab('logsTab')" id="btn-logsTab" data-tooltip="Activity Logs" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="clipboard-list" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Activity Logs</span>
-    </button>
-    <button onclick="switchTab('usersTab')" id="btn-usersTab" data-tooltip="Add Inputter" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
-      <i data-lucide="user-plus" class="w-5 h-5 flex-shrink-0"></i>
-      <span class="nav-label">Add Inputter</span>
-    </button>
-  </div>
-
+<div class="nav-group">
+<div class="nav-group-title">Main</div>
+<button onclick="switchTab('dashboardTab')" id="btn-dashboardTab" data-tooltip="Dashboard" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium active-nav">
+<i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Dashboard</span>
+</button>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Attendance</div>
+<button onclick="switchTab('markTab')" id="btn-markTab" data-tooltip="Mark Attendance" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium">
+<i data-lucide="check-square" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Mark Attendance</span>
+</button>
+<button onclick="switchTab('recordsTab')" id="btn-recordsTab" data-tooltip="Attendance History" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="calendar" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Attendance History</span>
+</button>
+<button onclick="switchTab('attendanceReportTab')" id="btn-attendanceReportTab" data-tooltip="Attendance Reports" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="file-search" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Attendance Reports</span>
+</button>
+<button onclick="switchTab('statsTab')" id="btn-statsTab" data-tooltip="Statistics" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="bar-chart-3" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Statistics</span>
+</button>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Students</div>
+<button onclick="switchTab('studentsTab')" id="btn-studentsTab" data-tooltip="Student Database" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Student Database</span>
+</button>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Finance</div>
+<button onclick="switchTab('feesTab')" id="btn-feesTab" data-tooltip="Fee Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="dollar-sign" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Fee Management</span>
+</button>
+<button onclick="switchTab('penaltyTab')" id="btn-penaltyTab" data-tooltip="Penalty Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="alert-circle" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Penalty Management</span>
+</button>
+<button onclick="switchTab('expenseTab')" id="btn-expenseTab" data-tooltip="Expense Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="trending-up" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Expense Management</span>
+</button>
+<button onclick="switchTab('invoiceHistoryTab')" id="btn-invoiceHistoryTab" data-tooltip="Invoice History" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Invoice History</span>
+</button>
+<button onclick="switchTab('collectionReportTab')" id="btn-collectionReportTab" data-tooltip="Collection Report" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="receipt" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Collection Report</span>
+</button>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Academic</div>
+<button onclick="switchTab('resultTab')" id="btn-resultTab" data-tooltip="Result Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="graduation-cap" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Result Management</span>
+</button>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Administration</div>
+<button onclick="switchTab('logsTab')" id="btn-logsTab" data-tooltip="Activity Logs" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="clipboard-list" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Activity Logs</span>
+</button>
+<button onclick="switchTab('usersTab')" id="btn-usersTab" data-tooltip="Add Inputter" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<i data-lucide="user-plus" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Add Inputter</span>
+</button>
+</div>
 </nav>
 </aside>
 <div class="main-content-wrapper">
 <main class="p-4 md:p-6 max-w-7xl mx-auto w-full">
-<!-- ============ NEW: DASHBOARD TAB ============ -->
+<!-- ============ DASHBOARD TAB ============ -->
 <section id="dashboardTab" class="tab-content space-y-6">
-<!-- Welcome Banner -->
 <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
 <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
 <div class="absolute bottom-0 right-20 w-40 h-40 bg-white/5 rounded-full -mb-20"></div>
@@ -1024,78 +597,59 @@ html, body {
 <p class="text-indigo-100 text-sm md:text-base">Here's what's happening at Ideal Coaching Center today — <span id="dashTodayDate"></span></p>
 </div>
 </div>
-<!-- Primary Stats Row -->
 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
 <div class="dash-card trend" style="--trend-color:#6366f1">
-<div class="card-header">
-<div class="card-icon bg-indigo-100 text-indigo-600"><i data-lucide="users" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-indigo-100 text-indigo-600"><i data-lucide="users" class="w-5 h-5"></i></div></div>
 <p class="card-label">Total Students</p>
 <p class="card-value" id="dashTotalStudents">0</p>
 <p class="card-sub"><span id="dashActiveStudents">0</span> active • <span id="dashTotalBatches">0</span> batches</p>
 </div>
 <div class="dash-card trend" style="--trend-color:#10b981">
-<div class="card-header">
-<div class="card-icon bg-emerald-100 text-emerald-600"><i data-lucide="user-check" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-emerald-100 text-emerald-600"><i data-lucide="user-check" class="w-5 h-5"></i></div></div>
 <p class="card-label">Today's Attendance</p>
 <p class="card-value" id="dashTodayAttendance">0</p>
 <p class="card-sub"><span id="dashPresentToday" class="up">0</span> present • <span id="dashAbsentToday" class="down">0</span> absent</p>
 </div>
 <div class="dash-card trend" style="--trend-color:#f59e0b">
-<div class="card-header">
-<div class="card-icon bg-amber-100 text-amber-600"><i data-lucide="clock" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-amber-100 text-amber-600"><i data-lucide="clock" class="w-5 h-5"></i></div></div>
 <p class="card-label">Late Today</p>
 <p class="card-value" id="dashLateToday">0</p>
 <p class="card-sub">Leave: <span id="dashLeaveToday">0</span></p>
 </div>
 <div class="dash-card trend" style="--trend-color:#06b6d4">
-<div class="card-header">
-<div class="card-icon bg-cyan-100 text-cyan-600"><i data-lucide="calendar-days" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-cyan-100 text-cyan-600"><i data-lucide="calendar-days" class="w-5 h-5"></i></div></div>
 <p class="card-label">Total Batches</p>
 <p class="card-value" id="dashBatchCount">0</p>
 <p class="card-sub">Active sessions</p>
 </div>
 </div>
-<!-- Financial Stats Row -->
 <h3 class="dash-section-title"><span class="bar"></span> Financial Overview</h3>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
 <div class="dash-card trend" style="--trend-color:#16a34a">
-<div class="card-header">
-<div class="card-icon bg-green-100 text-green-600"><i data-lucide="banknote" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-green-100 text-green-600"><i data-lucide="banknote" class="w-5 h-5"></i></div></div>
 <p class="card-label">Today's Collection</p>
 <p class="card-value text-green-700" id="dashTodayCollection">৳0</p>
 <p class="card-sub"><span id="dashTodayTxn">0</span> transactions</p>
 </div>
 <div class="dash-card trend" style="--trend-color:#6366f1">
-<div class="card-header">
-<div class="card-icon bg-indigo-100 text-indigo-600"><i data-lucide="wallet" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-indigo-100 text-indigo-600"><i data-lucide="wallet" class="w-5 h-5"></i></div></div>
 <p class="card-label">This Month</p>
 <p class="card-value" id="dashMonthCollection">৳0</p>
 <p class="card-sub">Total collected</p>
 </div>
 <div class="dash-card trend" style="--trend-color:#ef4444">
-<div class="card-header">
-<div class="card-icon bg-rose-100 text-rose-600"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-rose-100 text-rose-600"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div></div>
 <p class="card-label">Outstanding Fees</p>
 <p class="card-value text-rose-700" id="dashOutstanding">৳0</p>
 <p class="card-sub"><span id="dashDueStudents">0</span> students with dues</p>
 </div>
 <div class="dash-card trend" style="--trend-color:#f97316">
-<div class="card-header">
-<div class="card-icon bg-orange-100 text-orange-600"><i data-lucide="gavel" class="w-5 h-5"></i></div>
-</div>
+<div class="card-header"><div class="card-icon bg-orange-100 text-orange-600"><i data-lucide="gavel" class="w-5 h-5"></i></div></div>
 <p class="card-label">Penalties</p>
 <p class="card-value" id="dashPenalties">৳0</p>
 <p class="card-sub"><span id="dashPendingPenalties">৳0</span> pending</p>
 </div>
 </div>
-<!-- Charts Row 1 -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 <div class="chart-container lg:col-span-2">
 <h3><i data-lucide="trending-up" class="w-4 h-4 text-indigo-600"></i> Fee Collection Trend</h3>
@@ -1108,7 +662,6 @@ html, body {
 <div class="chart-wrap"><canvas id="chartAttendancePie"></canvas></div>
 </div>
 </div>
-<!-- Charts Row 2 -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 <div class="chart-container">
 <h3><i data-lucide="layers" class="w-4 h-4 text-purple-600"></i> Batch Distribution</h3>
@@ -1121,7 +674,6 @@ html, body {
 <div class="chart-wrap"><canvas id="chartMonthlyCollection"></canvas></div>
 </div>
 </div>
-<!-- Recent Activity & Upcoming -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 <div class="chart-container lg:col-span-2">
 <h3><i data-lucide="activity" class="w-4 h-4 text-indigo-600"></i> Recent Activity</h3>
@@ -1180,32 +732,55 @@ html, body {
 <!-- STUDENT DATABASE -->
 <section id="studentsTab" class="tab-content space-y-6 hidden">
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 lg:col-span-2">
 <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><i data-lucide="user-plus" class="text-indigo-600"></i> Add Student</h3>
 <form id="studentForm" class="space-y-4">
-<div><label class="block text-sm font-medium mb-1">Name</label><input type="text" id="studentName" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
-<div><label class="block text-sm font-medium mb-1">Roll (6 Digits)</label><input type="text" id="studentRoll" required maxlength="6" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
-<div><label class="block text-sm font-medium mb-1">Session / Batch</label><input type="text" id="studentSession" required placeholder="e.g., 2023-24" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
-<div class="grid grid-cols-2 gap-2">
-<div><label class="block text-sm font-medium mb-1">Monthly Fee</label><input type="number" id="studentMonthlyFee" value="1500" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<!-- Row 1: Basic Info -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Full Name <span class="text-rose-500">*</span></label><input type="text" id="studentName" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div><label class="block text-sm font-medium mb-1">Roll (6 Digits) <span class="text-rose-500">*</span></label><input type="text" id="studentRoll" required maxlength="6" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+</div>
+<!-- Row 2: Session, DOB, Gender -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div><label class="block text-sm font-medium mb-1">Session / Batch <span class="text-rose-500">*</span></label><input type="text" id="studentSession" required placeholder="e.g., 2023-24" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div><label class="block text-sm font-medium mb-1">📅 Date of Birth</label><input type="date" id="studentDOB" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div><label class="block text-sm font-medium mb-1">Gender</label><select id="studentGender" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"><option value="">-- Select --</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+</div>
+<!-- Row 3: Father, Mother, Guardian -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div><label class="block text-sm font-medium mb-1">Father's Name</label><input type="text" id="studentFatherName" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div><label class="block text-sm font-medium mb-1">Mother's Name</label><input type="text" id="studentMotherName" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Guardian Name</label><input type="text" id="studentGuardianName" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 </div>
-<div class="grid grid-cols-2 gap-2">
-<div>
-<label class="block text-sm font-medium mb-1">📅 Joining Date</label>
-<input type="date" id="studentJoiningDate" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500">
-<p class="text-[10px] text-slate-400 mt-0.5">When student joined ICC</p>
-</div>
-<div>
-<label class="block text-sm font-medium mb-1">💰 Cycle Start Date</label>
-<input type="date" id="studentStartDate" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500">
-<p class="text-[10px] text-slate-400 mt-0.5">Fee billing cycle start</p>
-</div>
-</div>
-<div class="grid grid-cols-2 gap-2">
+<!-- Row 4: Phones, Email, Village -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div><label class="block text-sm font-medium mb-1">📱 Primary Phone (Student)</label><input type="text" id="studentPrimaryPhone" placeholder="01XXXXXXXXX" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Guardian Phone</label><input type="text" id="studentGuardianPhone" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
-<div><label class="block text-sm font-medium mb-1">Email</label><input type="email" id="studentEmail" placeholder="student@example.com" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div><label class="block text-sm font-medium mb-1">📧 Email</label><input type="email" id="studentEmail" placeholder="student@example.com" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 </div>
+<!-- Row 5: Village, School/Class -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div><label class="block text-sm font-medium mb-1">🏘️ Village / Area</label><input type="text" id="studentVillage" placeholder="e.g., Bhabanipur" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div><label class="block text-sm font-medium mb-1">🏫 School / Class (Current)</label><input type="text" id="studentSchoolClass" placeholder="e.g., HHC High School, Class 9" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+</div>
+<!-- Row 6: Full Address -->
+<div>
+<label class="block text-sm font-medium mb-1">📍 Full Address</label>
+<textarea id="studentAddress" rows="2" placeholder="Full postal address..." class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+</div>
+<!-- Row 7: Fee, Dates -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div><label class="block text-sm font-medium mb-1">💰 Monthly Fee</label><input type="number" id="studentMonthlyFee" value="1500" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div>
+<label class="block text-sm font-medium mb-1">📅 Joining Date <span class="text-rose-500">*</span></label>
+<input type="date" id="studentJoiningDate" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500">
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">💵 Cycle Start Date <span class="text-rose-500">*</span></label>
+<input type="date" id="studentStartDate" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500">
+</div>
+</div>
+<!-- Hold Status -->
 <div class="p-4 bg-amber-50 border border-amber-200 rounded-lg space-y-3">
 <h4 class="text-sm font-bold text-amber-800 flex items-center gap-2"><i data-lucide="pause-circle" class="w-4 h-4"></i> Hold Status (Optional)</h4>
 <div>
@@ -1237,9 +812,10 @@ html, body {
 <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition">Register Student</button>
 </form>
 </div>
+<div class="space-y-6">
 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
 <div><h3 class="text-lg font-bold mb-2 flex items-center gap-2"><i data-lucide="file-spreadsheet" class="text-green-600"></i> Bulk Excel Upload</h3>
-<p class="text-slate-500 text-xs mb-4">Columns: <strong>Roll, Name, Session, JoiningDate, StartDate, MonthlyFee, GuardianName, GuardianPhone, Email, Status, HoldFrom, HoldTo, HoldReason</strong></p>
+<p class="text-slate-500 text-xs mb-4">Columns: <strong>Roll, Name, Session, DOB, Gender, FatherName, MotherName, PrimaryPhone, GuardianName, GuardianPhone, Email, Village, SchoolClass, Address, JoiningDate, StartDate, MonthlyFee, Status, HoldFrom, HoldTo, HoldReason</strong></p>
 <input type="file" id="excelFile" accept=".xlsx,.xls" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 cursor-pointer mb-4"></div>
 <button onclick="handleExcelUpload()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg transition">Upload Excel</button>
 </div>
@@ -1248,6 +824,7 @@ html, body {
 <div class="space-y-2">
 <button onclick="exportStudentsToExcel()" class="w-full border border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold py-2 rounded-lg transition flex items-center justify-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i> Export Excel</button>
 <button onclick="exportStudentsToPDF()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition flex items-center justify-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF</button>
+</div>
 </div>
 </div>
 </div>
@@ -1267,13 +844,15 @@ html, body {
 <th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Roll</th>
 <th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Name</th>
 <th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Session</th>
+<th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Village</th>
+<th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Phone</th>
 <th class="px-4 py-3 text-center font-semibold text-slate-500 uppercase text-xs">Status</th>
-<th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Joining</th>
-<th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Cycle Start</th>
 <th class="px-4 py-3 text-left font-semibold text-slate-500 uppercase text-xs">Fee</th>
 <th class="px-4 py-3 text-center font-semibold text-slate-500 uppercase text-xs">Action</th>
 </tr></thead><tbody id="studentTableBody" class="divide-y divide-slate-100"></tbody></table></div>
 </div>
+<!-- ADMISSION FORM PRINT AREA -->
+<div id="admissionFormPrintArea" class="hidden"></div>
 </section>
 <!-- ATTENDANCE HISTORY -->
 <section id="recordsTab" class="tab-content space-y-6 hidden">
@@ -1441,6 +1020,11 @@ html, body {
 <option value="Other">Other</option>
 </select>
 <p class="text-[10px] text-slate-400 mt-0.5">This name will appear on the invoice as the collector.</p>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">📝 Note (Optional)</label>
+<textarea id="feeNoteInput" rows="2" maxlength="200" placeholder="e.g., 3 months advance paid, Special discount given..." class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+<p class="text-[10px] text-slate-400 mt-0.5">এই note টি student এর invoice copy তে দেখা যাবে</p>
 </div>
 <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg transition">Record Payment</button>
 </form>
@@ -1798,7 +1382,7 @@ html, body {
 </div>
 </div>
 </div>
-<!-- MODALS (unchanged) -->
+<!-- MODALS -->
 <div id="editModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
 <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md space-y-4">
 <h3 class="text-lg font-bold">Edit Attendance</h3>
@@ -1820,20 +1404,42 @@ html, body {
 </div>
 </div>
 <div id="editStudentModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
-<div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md space-y-4 max-h-[90vh] overflow-y-auto">
+<div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+<div class="flex justify-between items-center border-b pb-3">
 <h3 class="text-lg font-bold">Edit Student</h3>
+<button onclick="printAdmissionFormFromEdit()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Admission Form</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 <div><label class="block text-sm font-medium mb-1">Name</label><input type="text" id="editStudentName" required class="w-full border px-3 py-2 rounded-lg"></div>
 <div><label class="block text-sm font-medium mb-1">Session</label><input type="text" id="editStudentSession" required class="w-full border px-3 py-2 rounded-lg"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div><label class="block text-sm font-medium mb-1">📅 Date of Birth</label><input type="date" id="editStudentDOB" class="w-full border px-3 py-2 rounded-lg"></div>
+<div><label class="block text-sm font-medium mb-1">Gender</label><select id="editStudentGender" class="w-full border px-3 py-2 rounded-lg"><option value="">-- Select --</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+<div><label class="block text-sm font-medium mb-1">Monthly Fee</label><input type="number" id="editStudentMonthlyFee" required class="w-full border px-3 py-2 rounded-lg"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div><label class="block text-sm font-medium mb-1">Father's Name</label><input type="text" id="editStudentFatherName" class="w-full border px-3 py-2 rounded-lg"></div>
+<div><label class="block text-sm font-medium mb-1">Mother's Name</label><input type="text" id="editStudentMotherName" class="w-full border px-3 py-2 rounded-lg"></div>
+<div><label class="block text-sm font-medium mb-1">Guardian Name</label><input type="text" id="editStudentGuardianName" class="w-full border px-3 py-2 rounded-lg"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div><label class="block text-sm font-medium mb-1">📱 Primary Phone</label><input type="text" id="editStudentPrimaryPhone" class="w-full border px-3 py-2 rounded-lg"></div>
+<div><label class="block text-sm font-medium mb-1">Guardian Phone</label><input type="text" id="editStudentGuardianPhone" class="w-full border px-3 py-2 rounded-lg"></div>
+<div><label class="block text-sm font-medium mb-1">Email</label><input type="email" id="editStudentEmail" class="w-full border px-3 py-2 rounded-lg"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div><label class="block text-sm font-medium mb-1">🏘️ Village</label><input type="text" id="editStudentVillage" class="w-full border px-3 py-2 rounded-lg"></div>
+<div><label class="block text-sm font-medium mb-1">🏫 School / Class</label><input type="text" id="editStudentSchoolClass" class="w-full border px-3 py-2 rounded-lg"></div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">📍 Full Address</label>
+<textarea id="editStudentAddress" rows="2" class="w-full border px-3 py-2 rounded-lg text-sm resize-none"></textarea>
+</div>
 <div class="grid grid-cols-2 gap-2">
 <div><label class="block text-sm font-medium mb-1">📅 Joining Date</label><input type="date" id="editStudentJoiningDate" required class="w-full border px-3 py-2 rounded-lg"></div>
 <div><label class="block text-sm font-medium mb-1">💰 Cycle Start</label><input type="date" id="editStudentStartDate" required class="w-full border px-3 py-2 rounded-lg"></div>
 </div>
-<div><label class="block text-sm font-medium mb-1">Monthly Fee</label><input type="number" id="editStudentMonthlyFee" required class="w-full border px-3 py-2 rounded-lg"></div>
-<div class="grid grid-cols-2 gap-2">
-<div><label class="block text-sm font-medium mb-1">Guardian Name</label><input type="text" id="editStudentGuardianName" class="w-full border px-3 py-2 rounded-lg"></div>
-<div><label class="block text-sm font-medium mb-1">Guardian Phone</label><input type="text" id="editStudentGuardianPhone" class="w-full border px-3 py-2 rounded-lg"></div>
-</div>
-<div><label class="block text-sm font-medium mb-1">Email</label><input type="email" id="editStudentEmail" class="w-full border px-3 py-2 rounded-lg"></div>
 <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg space-y-2">
 <h4 class="text-sm font-bold text-amber-800">⏸️ Hold Status</h4>
 <div>
@@ -1852,7 +1458,7 @@ html, body {
 </div>
 </div>
 <input type="hidden" id="editStudentRoll">
-<div class="flex justify-end gap-2"><button onclick="closeEditStudentModal()" class="border px-4 py-2 rounded-lg hover:bg-slate-50 font-semibold">Cancel</button><button onclick="saveEditStudent()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold">Save</button></div>
+<div class="flex justify-end gap-2 border-t pt-3"><button onclick="closeEditStudentModal()" class="border px-4 py-2 rounded-lg hover:bg-slate-50 font-semibold">Cancel</button><button onclick="saveEditStudent()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold">Save</button></div>
 </div>
 </div>
 <div id="viewStudentFinanceModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
@@ -2015,6 +1621,12 @@ html, body {
 </div>
 </div>
 </div>
+<div id="invNoteSection" class="hidden mb-4 p-3 bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg">
+<h4 class="font-bold text-xs text-indigo-700 mb-1.5 flex items-center gap-1.5">
+<i data-lucide="sticky-note" class="w-3.5 h-3.5"></i> Note
+</h4>
+<p id="invNoteText" class="text-xs text-slate-700 leading-relaxed"></p>
+</div>
 <div class="grid grid-cols-3 gap-6 mt-6 pt-4 border-t border-slate-300 text-center text-[10px] text-slate-600">
 <div><div class="border-t border-slate-400 pt-2 mt-8 font-semibold">Guardian / Student Signature</div></div>
 <div><div class="border-t border-slate-400 pt-2 mt-8 font-semibold">Collected By</div></div>
@@ -2072,6 +1684,27 @@ html, body {
 <button onclick="closeInvoiceModal()" class="px-4 py-2 border border-slate-300 rounded-lg font-semibold hover:bg-slate-100 transition">Close</button>
 <button onclick="downloadInvoicePDF()" class="px-4 py-2 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-700 transition flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Download PDF</button>
 <button onclick="printInvoice()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition flex items-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i> Print Invoice</button>
+</div>
+</div>
+</div>
+<div id="editInvoiceNoteModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+<div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md space-y-4">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<i data-lucide="sticky-note" class="w-5 h-5 text-indigo-600"></i> Edit Invoice Note
+</h3>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+<p class="text-xs text-slate-500">Invoice No:</p>
+<p id="editNoteInvoiceNo" class="font-bold text-slate-800 text-sm"></p>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Note (Student Copy তে দেখাবে)</label>
+<textarea id="editNoteTextarea" rows="4" maxlength="200" placeholder="Note লিখুন..." class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+<p class="text-[10px] text-slate-400 mt-1">সর্বোচ্চ ২০০ অক্ষর। খালি রাখলে note মুছে যাবে।</p>
+</div>
+<input type="hidden" id="editNoteInvoiceKey">
+<div class="flex justify-end gap-2">
+<button onclick="closeEditInvoiceNoteModal()" class="border px-4 py-2 rounded-lg hover:bg-slate-50 font-semibold">Cancel</button>
+<button onclick="saveInvoiceNote()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold">Save Note</button>
 </div>
 </div>
 </div>
@@ -2136,128 +1769,78 @@ let collectedFeesData = [];
 let collectedFeesMeta = { fromDate: '', toDate: '', batch: '', method: '' };
 let arReportData = [];
 let arReportMeta = {};
-// ===== NEW: DASHBOARD & NOTIFICATION STATE =====
 let dashboardListeners = [];
 let dashboardCharts = {};
 let notificationsCache = [];
 let notifListener = null;
 const DASHBOARD_TODAY = new Date().toISOString().split('T')[0];
-
 // ================================================================
 // SMART SIDEBAR SYSTEM
 // ================================================================
 let sidebarCollapsed = localStorage.getItem('icc_sidebar_collapsed') === 'true';
 let isMobileView = window.innerWidth <= 768;
-
 function toggleSidebar() {
-  if (isMobileView) {
-    const sidebar = document.getElementById('mainSidebar');
-    if (sidebar.classList.contains('sidebar-open')) {
-      closeMobileSidebar();
-    } else {
-      openMobileSidebar();
-    }
-  } else {
-    toggleDesktopSidebar();
-  }
+if (isMobileView) {
+const sidebar = document.getElementById('mainSidebar');
+if (sidebar.classList.contains('sidebar-open')) { closeMobileSidebar(); } else { openMobileSidebar(); }
+} else { toggleDesktopSidebar(); }
 }
-
 function toggleDesktopSidebar() {
-  const sidebar = document.getElementById('mainSidebar');
-  sidebarCollapsed = !sidebarCollapsed;
-  sidebar.classList.toggle('sidebar-collapsed', sidebarCollapsed);
-  localStorage.setItem('icc_sidebar_collapsed', sidebarCollapsed);
-  
-  // Resize charts after transition
-  setTimeout(() => {
-    resizeAllCharts();
-  }, 350);
+const sidebar = document.getElementById('mainSidebar');
+sidebarCollapsed = !sidebarCollapsed;
+sidebar.classList.toggle('sidebar-collapsed', sidebarCollapsed);
+localStorage.setItem('icc_sidebar_collapsed', sidebarCollapsed);
+setTimeout(() => { resizeAllCharts(); }, 350);
 }
-
 function openMobileSidebar() {
-  const sidebar = document.getElementById('mainSidebar');
-  const overlay = document.getElementById('sidebarOverlay');
-  sidebar.classList.add('sidebar-open');
-  overlay.classList.add('active');
-  document.body.classList.add('sidebar-open-mobile');
-  lucide.createIcons();
+const sidebar = document.getElementById('mainSidebar');
+const overlay = document.getElementById('sidebarOverlay');
+sidebar.classList.add('sidebar-open');
+overlay.classList.add('active');
+document.body.classList.add('sidebar-open-mobile');
+lucide.createIcons();
 }
-
 function closeMobileSidebar() {
-  const sidebar = document.getElementById('mainSidebar');
-  const overlay = document.getElementById('sidebarOverlay');
-  sidebar.classList.remove('sidebar-open');
-  overlay.classList.remove('active');
-  document.body.classList.remove('sidebar-open-mobile');
+const sidebar = document.getElementById('mainSidebar');
+const overlay = document.getElementById('sidebarOverlay');
+sidebar.classList.remove('sidebar-open');
+overlay.classList.remove('active');
+document.body.classList.remove('sidebar-open-mobile');
 }
-
 function resizeAllCharts() {
-  if (typeof dashboardCharts !== 'undefined' && dashboardCharts) {
-    Object.values(dashboardCharts).forEach(c => {
-      try { 
-        if (c && typeof c.resize === 'function') c.resize(); 
-      } catch(e) { console.warn('Chart resize error:', e); }
-    });
-  }
+if (typeof dashboardCharts !== 'undefined' && dashboardCharts) {
+Object.values(dashboardCharts).forEach(c => { try { if (c && typeof c.resize === 'function') c.resize(); } catch(e) { console.warn('Chart resize error:', e); } });
 }
-
+}
 function initSidebarState() {
-  const sidebar = document.getElementById('mainSidebar');
-  if (!sidebar) return;
-  
-  isMobileView = window.innerWidth <= 768;
-  
-  if (!isMobileView && sidebarCollapsed) {
-    sidebar.classList.add('sidebar-collapsed');
-  } else {
-    sidebar.classList.remove('sidebar-collapsed');
-  }
-  
-  // Resize charts after initial load
-  setTimeout(resizeAllCharts, 500);
+const sidebar = document.getElementById('mainSidebar');
+if (!sidebar) return;
+isMobileView = window.innerWidth <= 768;
+if (!isMobileView && sidebarCollapsed) { sidebar.classList.add('sidebar-collapsed'); } else { sidebar.classList.remove('sidebar-collapsed'); }
+setTimeout(resizeAllCharts, 500);
 }
-
-// Handle window resize
 let resizeTimer;
 window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    const wasMobile = isMobileView;
-    isMobileView = window.innerWidth <= 768;
-    
-    const sidebar = document.getElementById('mainSidebar');
-    
-    // If crossing mobile breakpoint
-    if (wasMobile !== isMobileView) {
-      closeMobileSidebar();
-      
-      if (!isMobileView) {
-        // Switched to desktop - apply saved collapsed state
-        sidebar.classList.toggle('sidebar-collapsed', sidebarCollapsed);
-      } else {
-        // Switched to mobile - remove desktop collapsed class
-        sidebar.classList.remove('sidebar-collapsed');
-      }
-    }
-    
-    resizeAllCharts();
-  }, 150);
+clearTimeout(resizeTimer);
+resizeTimer = setTimeout(() => {
+const wasMobile = isMobileView;
+isMobileView = window.innerWidth <= 768;
+const sidebar = document.getElementById('mainSidebar');
+if (wasMobile !== isMobileView) {
+closeMobileSidebar();
+if (!isMobileView) { sidebar.classList.toggle('sidebar-collapsed', sidebarCollapsed); } else { sidebar.classList.remove('sidebar-collapsed'); }
+}
+resizeAllCharts();
+}, 150);
 });
-
-// Close mobile sidebar on Escape key
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeMobileSidebar();
-    const dd = document.getElementById('notifDropdown');
-    if (dd) dd.classList.remove('open');
-  }
+if (e.key === 'Escape') {
+closeMobileSidebar();
+const dd = document.getElementById('notifDropdown');
+if (dd) dd.classList.remove('open');
+}
 });
-
-// Initialize sidebar on DOM ready
-window.addEventListener('DOMContentLoaded', () => {
-  initSidebarState();
-});
-
+window.addEventListener('DOMContentLoaded', () => { initSidebarState(); });
 // ===== HOLD STATUS HELPERS =====
 function isStudentOnHold(student, checkDate = null) {
 if (!student) return false;
@@ -2270,19 +1853,13 @@ if (checkDate) {
 const cd = new Date(checkDate);
 const from = new Date(holdFrom);
 if (cd < from) return false;
-if (holdTo) {
-const to = new Date(holdTo);
-if (cd > to) return false;
-}
+if (holdTo) { const to = new Date(holdTo); if (cd > to) return false; }
 return true;
 }
 const today = new Date(); today.setHours(0,0,0,0);
 const from = new Date(holdFrom);
 if (today < from) return false;
-if (holdTo) {
-const to = new Date(holdTo);
-if (today > to) return false;
-}
+if (holdTo) { const to = new Date(holdTo); if (today > to) return false; }
 return true;
 }
 function isMonthInHoldPeriod(student, monthStr) {
@@ -2296,12 +1873,7 @@ const [y, m] = monthStr.split('-').map(Number);
 const monthStart = new Date(y, m - 1, 1);
 const monthEnd = new Date(y, m, 0);
 const from = new Date(holdFrom);
-if (holdTo) {
-const to = new Date(holdTo);
-return monthEnd >= from && monthStart <= to;
-} else {
-return monthEnd >= from;
-}
+if (holdTo) { const to = new Date(holdTo); return monthEnd >= from && monthStart <= to; } else { return monthEnd >= from; }
 }
 function toggleHoldFields() {
 const status = document.getElementById('studentStatus').value;
@@ -2309,12 +1881,8 @@ const container = document.getElementById('holdFieldsContainer');
 if (status === 'Hold') {
 container.classList.remove('hidden');
 const today = new Date().toISOString().split('T')[0];
-if (!document.getElementById('studentHoldFrom').value) {
-document.getElementById('studentHoldFrom').value = today;
-}
-} else {
-container.classList.add('hidden');
-}
+if (!document.getElementById('studentHoldFrom').value) { document.getElementById('studentHoldFrom').value = today; }
+} else { container.classList.add('hidden'); }
 }
 function toggleEditHoldFields() {
 const status = document.getElementById('editStudentStatus').value;
@@ -2332,7 +1900,6 @@ currentUserRole = role;
 setupDashboardForRole(role);
 await syncCache();
 if (role === 'admin') { syncInputters(); syncMonthlyEarnings(); loadAllPenaltyConfigs(); }
-// Start dashboard + notifications
 initDashboard();
 startNotificationsListener();
 updateUserHeader();
@@ -2466,40 +2033,22 @@ document.getElementById('loginSection').classList.add('hidden'); document.getEle
 document.getElementById('userRoleBadge').textContent = role;
 document.querySelectorAll('.admin-only').forEach(el => role === 'admin' ? el.classList.remove('hidden') : el.classList.add('hidden'));
 switchTab('dashboardTab');
-// NEW: Initialize sidebar state after login
 initSidebarState();
 }
 function switchTab(tabId) {
-  // Hide all tabs, show selected
-  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-  document.getElementById(tabId).classList.remove('hidden');
-  
-  // Update active nav state
-  document.querySelectorAll('aside#mainSidebar nav button').forEach(btn => {
-    btn.classList.remove('bg-slate-800', 'active-nav');
-  });
-  const activeBtn = document.getElementById(`btn-${tabId}`);
-  if (activeBtn) {
-    activeBtn.classList.add('bg-slate-800', 'active-nav');
-  }
-  
-  // Module-specific loading
-  if (tabId === 'resultTab' && resultReady) loadResultData();
-  if (tabId === 'dashboardTab') refreshDashboard();
-  
-  // Close mobile sidebar after navigation
-  if (isMobileView) {
-    closeMobileSidebar();
-  }
-  
-  // Resize charts after tab switch
-  setTimeout(() => {
-    resizeAllCharts();
-  }, 100);
-  
-  // Scroll main content to top
-  const mainEl = document.querySelector('.main-content-wrapper > main');
-  if (mainEl) mainEl.scrollTop = 0;
+document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+document.getElementById(tabId).classList.remove('hidden');
+document.querySelectorAll('aside#mainSidebar nav button').forEach(btn => {
+btn.classList.remove('bg-slate-800', 'active-nav');
+});
+const activeBtn = document.getElementById(`btn-${tabId}`);
+if (activeBtn) { activeBtn.classList.add('bg-slate-800', 'active-nav'); }
+if (tabId === 'resultTab' && resultReady) loadResultData();
+if (tabId === 'dashboardTab') refreshDashboard();
+if (isMobileView) { closeMobileSidebar(); }
+setTimeout(() => { resizeAllCharts(); }, 100);
+const mainEl = document.querySelector('.main-content-wrapper > main');
+if (mainEl) mainEl.scrollTop = 0;
 }
 async function syncCache() {
 db.collection('students').onSnapshot(snapshot => {
@@ -2647,9 +2196,12 @@ createNotification('attendance', `Batch Attendance: ${session}`, `Date: ${date} 
 document.getElementById('bulkSessionFilter').value = ""; loadStudentsForBulkMarking();
 } catch(e) { alert("Error: " + e.message); }
 }
+// ============ UPDATED: STUDENT FORM WITH NEW FIELDS ============
 document.getElementById('studentForm').addEventListener('submit', async (e) => {
 e.preventDefault();
-const name = document.getElementById('studentName').value.trim(), roll = document.getElementById('studentRoll').value.trim(), session = document.getElementById('studentSession').value.trim();
+const name = document.getElementById('studentName').value.trim();
+const roll = document.getElementById('studentRoll').value.trim();
+const session = document.getElementById('studentSession').value.trim();
 const monthlyFee = parseFloat(document.getElementById('studentMonthlyFee').value);
 const joiningDate = document.getElementById('studentJoiningDate').value;
 const startDate = document.getElementById('studentStartDate').value;
@@ -2660,13 +2212,29 @@ const status = document.getElementById('studentStatus').value;
 const holdFromDate = status === 'Hold' ? document.getElementById('studentHoldFrom').value : null;
 const holdToDate = status === 'Hold' ? (document.getElementById('studentHoldTo').value || null) : null;
 const holdReason = status === 'Hold' ? document.getElementById('studentHoldReason').value.trim() : null;
+// NEW FIELDS
+const dateOfBirth = document.getElementById('studentDOB').value || null;
+const gender = document.getElementById('studentGender').value || null;
+const fatherName = document.getElementById('studentFatherName').value.trim() || null;
+const motherName = document.getElementById('studentMotherName').value.trim() || null;
+const primaryPhone = document.getElementById('studentPrimaryPhone').value.trim() || null;
+const village = document.getElementById('studentVillage').value.trim() || null;
+const schoolClass = document.getElementById('studentSchoolClass').value.trim() || null;
+const address = document.getElementById('studentAddress').value.trim() || null;
+
 if (roll.length !== 6 || isNaN(roll)) { alert("Roll must be 6 digits."); return; }
 if (!joiningDate) { alert("Joining Date is required."); return; }
 if (!startDate) { alert("Cycle Start Date is required."); return; }
 try {
 const checkDoc = await db.collection('students').doc(roll).get();
 if (checkDoc.exists) { alert("Roll exists!"); return; }
-await db.collection('students').doc(roll).set({ roll, name, session, monthlyFee, joiningDate, startDate, guardianName, guardianPhone, email, status, holdFromDate, holdToDate, holdReason });
+await db.collection('students').doc(roll).set({
+roll, name, session, monthlyFee, joiningDate, startDate,
+guardianName, guardianPhone, email, status,
+holdFromDate, holdToDate, holdReason,
+dateOfBirth, gender, fatherName, motherName,
+primaryPhone, village, schoolClass, address
+});
 if (resultReady) { try { await resultDb.collection('students').doc(roll).set({ roll, name, batch: session, updatedAt: new Date().toISOString() }); } catch(e) {} }
 alert("Student registered & synced!");
 createNotification('student', `New Student Admitted: ${name}`, `Roll: ${roll} | Batch: ${session} | Fee: ৳${monthlyFee}`, { roll, session });
@@ -2675,6 +2243,7 @@ document.getElementById('studentStatus').value = 'Active';
 toggleHoldFields();
 } catch(err) { alert("Error: " + err.message); }
 });
+// ============ END UPDATED STUDENT FORM ============
 function handleExcelUpload() {
 const file = document.getElementById('excelFile').files[0]; if (!file) { alert("Select a file."); return; }
 const reader = new FileReader();
@@ -2697,8 +2266,24 @@ const status = (row.Status || row.status || 'Active').toString().trim();
 const holdFromDate = (row.HoldFrom || row.holdfrom || '').toString().trim().slice(0,10) || null;
 const holdToDate = (row.HoldTo || row.holdto || '').toString().trim().slice(0,10) || null;
 const holdReason = (row.HoldReason || row.holdreason || '').toString().trim() || null;
+// NEW FIELDS
+const dateOfBirth = (row.DOB || row.dob || row.DateOfBirth || row.dateofbirth || '').toString().trim().slice(0,10) || null;
+const gender = (row.Gender || row.gender || '').toString().trim() || null;
+const fatherName = (row.FatherName || row.fathername || row.Father || row.father || '').toString().trim() || null;
+const motherName = (row.MotherName || row.mothername || row.Mother || row.mother || '').toString().trim() || null;
+const primaryPhone = (row.PrimaryPhone || row.primaryphone || row.StudentPhone || row.studentphone || '').toString().trim() || null;
+const village = (row.Village || row.village || row.Area || row.area || '').toString().trim() || null;
+const schoolClass = (row.SchoolClass || row.schoolclass || row.School || row.school || '').toString().trim() || null;
+const address = (row.Address || row.address || '').toString().trim() || null;
+
 if (name && roll.length === 6 && session) {
-batch.set(db.collection('students').doc(roll), { name: name.toString().trim(), roll, session, monthlyFee, joiningDate, startDate, guardianName, guardianPhone, email, status, holdFromDate, holdToDate, holdReason });
+batch.set(db.collection('students').doc(roll), {
+name: name.toString().trim(), roll, session, monthlyFee, joiningDate, startDate,
+guardianName, guardianPhone, email, status,
+holdFromDate, holdToDate, holdReason,
+dateOfBirth, gender, fatherName, motherName,
+primaryPhone, village, schoolClass, address
+});
 if (resultBatch) resultBatch.set(resultDb.collection('students').doc(roll), { roll, name: name.toString().trim(), batch: session, updatedAt: new Date().toISOString() });
 added++;
 } else failed++;
@@ -2715,22 +2300,33 @@ const q = document.getElementById('studentSearch').value.toLowerCase().trim();
 const statusFilter = document.getElementById('studentStatusFilter').value;
 c.innerHTML = "";
 let filtered = studentsCache.filter(s => s.name.toLowerCase().includes(q) || s.roll.toString().includes(q));
-if (statusFilter !== 'all') {
-filtered = filtered.filter(s => (s.status || 'Active') === statusFilter);
-}
+if (statusFilter !== 'all') { filtered = filtered.filter(s => (s.status || 'Active') === statusFilter); }
 if (!filtered.length) { c.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-slate-400">No records.</td></tr>'; return; }
 filtered.sort((a, b) => parseInt(a.roll) - parseInt(b.roll));
 filtered.forEach(s => {
 const fee = s.monthlyFee ?? 1500;
-const joining = s.joiningDate || s.startDate || 'N/A';
-const cycleStart = s.startDate || s.joiningDate || 'N/A';
 const status = s.status || 'Active';
 const isHold = status === 'Hold';
 const statusBadge = isHold
 ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800" title="${s.holdReason || 'On Hold'}">⏸️ HOLD</span>`
 : `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-green-100 text-green-800">✅ Active</span>`;
 const rowClass = isHold ? 'bg-amber-50/50' : 'hover:bg-slate-50';
-c.innerHTML += `<tr class="${rowClass}"><td class="px-4 py-3 font-semibold">${s.roll}</td><td class="px-4 py-3 font-medium">${s.name}${isHold && s.holdReason ? ` <span class="text-[10px] text-amber-600">(${s.holdReason})</span>` : ''}</td><td class="px-4 py-3 text-slate-500">${s.session}</td><td class="px-4 py-3 text-center">${statusBadge}</td><td class="px-4 py-3 text-slate-500 text-xs">${joining}</td><td class="px-4 py-3 text-slate-500 text-xs">${cycleStart}</td><td class="px-4 py-3 font-semibold">${fee} BDT</td><td class="px-4 py-3 text-center space-x-1"><button onclick="openEditStudentModal('${s.roll}')" class="text-indigo-600 text-xs font-semibold">Edit</button><button onclick="deleteStudent('${s.roll}')" class="text-rose-600 text-xs font-semibold">Del</button></td></tr>`;
+const village = s.village || '-';
+const phone = s.primaryPhone || s.guardianPhone || '-';
+c.innerHTML += `<tr class="${rowClass}">
+<td class="px-4 py-3 font-semibold">${s.roll}</td>
+<td class="px-4 py-3 font-medium">${s.name}${isHold && s.holdReason ? ` <span class="text-[10px] text-amber-600">(${s.holdReason})</span>` : ''}</td>
+<td class="px-4 py-3 text-slate-500">${s.session}</td>
+<td class="px-4 py-3 text-slate-600 text-xs">${village}</td>
+<td class="px-4 py-3 text-slate-600 text-xs">${phone}</td>
+<td class="px-4 py-3 text-center">${statusBadge}</td>
+<td class="px-4 py-3 font-semibold">${fee} BDT</td>
+<td class="px-4 py-3 text-center space-x-1 whitespace-nowrap">
+<button onclick="printAdmissionForm('${s.roll}')" class="text-emerald-600 text-xs font-bold" title="Print Admission Form">🖨️</button>
+<button onclick="openEditStudentModal('${s.roll}')" class="text-indigo-600 text-xs font-semibold">Edit</button>
+<button onclick="deleteStudent('${s.roll}')" class="text-rose-600 text-xs font-semibold">Del</button>
+</td>
+</tr>`;
 });
 initIcons();
 }
@@ -2741,7 +2337,19 @@ try { await db.collection('students').doc(roll).delete(); if (resultReady) { try
 function exportStudentsToExcel() {
 if (!studentsCache.length) { alert("No data."); return; }
 const sorted = [...studentsCache].sort((a, b) => parseInt(a.roll) - parseInt(b.roll));
-const ws = XLSX.utils.json_to_sheet(sorted.map(s => ({ "Roll": s.roll, "Name": s.name, "Session": s.session, "Status": s.status || 'Active', "HoldFrom": s.holdFromDate || '', "HoldTo": s.holdToDate || '', "HoldReason": s.holdReason || '', "JoiningDate": s.joiningDate || s.startDate || "N/A", "CycleStartDate": s.startDate || s.joiningDate || "N/A", "MonthlyFee": s.monthlyFee ?? 1500, "GuardianName": s.guardianName || "", "GuardianPhone": s.guardianPhone || "", "Email": s.email || "" })));
+const ws = XLSX.utils.json_to_sheet(sorted.map(s => ({
+"Roll": s.roll, "Name": s.name, "Session": s.session,
+"DOB": s.dateOfBirth || '', "Gender": s.gender || '',
+"FatherName": s.fatherName || '', "MotherName": s.motherName || '',
+"PrimaryPhone": s.primaryPhone || '', "GuardianName": s.guardianName || '',
+"GuardianPhone": s.guardianPhone || '', "Email": s.email || '',
+"Village": s.village || '', "SchoolClass": s.schoolClass || '',
+"Address": s.address || '',
+"Status": s.status || 'Active',
+"JoiningDate": s.joiningDate || s.startDate || "N/A",
+"CycleStartDate": s.startDate || s.joiningDate || "N/A",
+"MonthlyFee": s.monthlyFee ?? 1500
+})));
 const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Students"); XLSX.writeFile(wb, "ICC_Students.xlsx");
 }
 function exportStudentsToPDF() {
@@ -2750,9 +2358,121 @@ const { jsPDF } = window.jspdf; const doc = new jsPDF();
 doc.setFontSize(22); doc.setFont("helvetica", "bold"); doc.text("Ideal Coaching Center", 14, 20);
 doc.setFontSize(12); doc.setFont("helvetica", "normal"); doc.text("Student Directory", 14, 28);
 const sorted = [...studentsCache].sort((a, b) => parseInt(a.roll) - parseInt(b.roll));
-doc.autoTable({ startY: 35, head: [['Roll','Name','Session','Status','Joining','Cycle Start','Fee','Guardian','Phone']], body: sorted.map(s => [s.roll, s.name, s.session, s.status || 'Active', s.joiningDate || s.startDate || 'N/A', s.startDate || s.joiningDate || 'N/A', `${s.monthlyFee ?? 1500}`, s.guardianName || '-', s.guardianPhone || '-']), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } });
+doc.autoTable({ startY: 35, head: [['Roll','Name','Session','Village','Phone','Status','Fee']], body: sorted.map(s => [s.roll, s.name, s.session, s.village || '-', s.primaryPhone || s.guardianPhone || '-', s.status || 'Active', `${s.monthlyFee ?? 1500}`]), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } });
 doc.save("ICC_Students.pdf");
 }
+// ================================================================
+// ADMISSION FORM PRINT — A4 HALF PAGE
+// ================================================================
+function printAdmissionForm(roll) {
+const student = studentsCache.find(s => s.roll.toString() === roll.toString());
+if (!student) { alert("Student not found."); return; }
+renderAdmissionFormHTML(student);
+setTimeout(() => { window.print(); }, 200);
+}
+function printAdmissionFormFromEdit() {
+const roll = document.getElementById('editStudentRoll').value;
+if (!roll) { alert("Save student first."); return; }
+// Use the current form values to build the student object
+const student = {
+roll: roll,
+name: document.getElementById('editStudentName').value.trim(),
+session: document.getElementById('editStudentSession').value.trim(),
+dateOfBirth: document.getElementById('editStudentDOB').value,
+gender: document.getElementById('editStudentGender').value,
+fatherName: document.getElementById('editStudentFatherName').value.trim(),
+motherName: document.getElementById('editStudentMotherName').value.trim(),
+guardianName: document.getElementById('editStudentGuardianName').value.trim(),
+primaryPhone: document.getElementById('editStudentPrimaryPhone').value.trim(),
+guardianPhone: document.getElementById('editStudentGuardianPhone').value.trim(),
+email: document.getElementById('editStudentEmail').value.trim(),
+village: document.getElementById('editStudentVillage').value.trim(),
+schoolClass: document.getElementById('editStudentSchoolClass').value.trim(),
+address: document.getElementById('editStudentAddress').value.trim(),
+joiningDate: document.getElementById('editStudentJoiningDate').value,
+startDate: document.getElementById('editStudentStartDate').value,
+monthlyFee: parseFloat(document.getElementById('editStudentMonthlyFee').value) || 1500
+};
+renderAdmissionFormHTML(student);
+setTimeout(() => { window.print(); }, 200);
+}
+function renderAdmissionFormHTML(s) {
+const area = document.getElementById('admissionFormPrintArea');
+const dob = s.dateOfBirth ? new Date(s.dateOfBirth).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : '-';
+const joining = s.joiningDate ? new Date(s.joiningDate).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : '-';
+const today = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'long', year:'numeric' });
+
+const field = (label, value) => `<div class="af-field"><span class="af-label">${label}:</span><span class="af-value">${value || '________________'}</span></div>`;
+
+area.innerHTML = `
+<div class="admission-form-sheet">
+<div class="af-id-badge">ID: ${s.roll}</div>
+<div class="af-photo-box">Data<br>Has been uploaded</div>
+<div class="af-header">
+<div class="af-logo-row">
+<div class="af-logo">IC</div>
+<div>
+<h1>IDEAL COACHING CENTER</h1>
+<p style="margin:0;">Address: Bhabanipur Bazar, Harinakundu, Jhenidah</p>
+<p style="margin:0;">Phone: 01887130457 | Email: saharimahamed@hotmail.com</p>
+<p style="margin:0;">Website: https://idealcoachingcenter.pro.bd/</p>
+</div>
+</div>
+</div>
+<div class="af-title">Student Admission Form</div>
+
+<div class="af-section-title">Personal Information</div>
+<div class="af-grid">
+${field("Full Name", s.name)}
+${field("Roll No", s.roll)}
+${field("Session/Batch", s.session)}
+${field("Date of Birth", dob)}
+${field("Gender", s.gender)}
+${field("Blood Group", s.bloodGroup || '-')}
+</div>
+
+<div class="af-section-title">Academic Information</div>
+<div class="af-grid-2">
+${field("Current School/Class", s.schoolClass)}
+${field("Monthly Fee", '৳' + (s.monthlyFee ?? 1500))}
+</div>
+
+<div class="af-section-title">Contact & Address</div>
+<div class="af-grid">
+${field("Primary Phone", s.primaryPhone)}
+${field("Guardian Phone", s.guardianPhone)}
+${field("Email", s.email)}
+</div>
+<div class="af-grid-2" style="margin-top:2px;">
+${field("Village / Area", s.village)}
+${field("Joining Date", joining)}
+</div>
+<div class="af-grid-2" style="margin-top:2px;">
+<div class="af-field" style="grid-column: span 2;"><span class="af-label">Full Address:</span><span class="af-value">${s.address || '________________'}</span></div>
+</div>
+
+<div class="af-section-title">Guardian / Parent Information</div>
+<div class="af-grid">
+${field("Father's Name", s.fatherName)}
+${field("Mother's Name", s.motherName)}
+${field("Guardian Name", s.guardianName)}
+</div>
+
+<div class="af-signatures">
+<div class="af-sig-box"><div class="af-sig-line">Student's Signature</div></div>
+<div class="af-sig-box"><div class="af-sig-line">Guardian's Signature</div></div>
+<div class="af-sig-box"><div class="af-sig-line">Authorized Signature</div></div>
+</div>
+<div class="af-footer-note">
+Admission Date: ${today} &nbsp;|&nbsp; Form ID: ICC-AF-${s.roll} &nbsp;|&nbsp; SD/- Shahrim Ahammed Shad &lt;shad.iam.bd&gt;
+</div>
+</div>
+`;
+area.classList.remove('hidden');
+}
+// ================================================================
+// END ADMISSION FORM PRINT
+// ================================================================
 async function queryAttendanceRecords() {
 const start = document.getElementById('historyStartDate').value, end = document.getElementById('historyEndDate').value, session = document.getElementById('historySessionFilter').value, c = document.getElementById('historyTableBody');
 if (!start || !end) { alert("Select dates."); return; }
@@ -2786,13 +2506,8 @@ const indivRollInput = document.getElementById('indivRollSearch');
 indivRollInput.addEventListener('input', () => {
 const roll = indivRollInput.value.trim(), el = document.getElementById('indivStudentMatchedName');
 if (roll.length === 6) { const m = studentsCache.find(s => s.roll.toString() === roll.toString()); if (m) {
-if (isStudentOnHold(m)) {
-el.textContent = `⏸️ ${m.name} (${m.session}) — ON HOLD`;
-el.className = "font-bold text-amber-600 text-lg";
-} else {
-el.textContent = `${m.name} (${m.session})`;
-el.className = "font-bold text-green-600 text-lg";
-}
+if (isStudentOnHold(m)) { el.textContent = `⏸️ ${m.name} (${m.session}) — ON HOLD`; el.className = "font-bold text-amber-600 text-lg"; }
+else { el.textContent = `${m.name} (${m.session})`; el.className = "font-bold text-green-600 text-lg"; }
 indivSelectedStudent = m;
 } else { el.textContent = "Not found!"; el.className = "font-bold text-red-500 text-lg"; indivSelectedStudent = null; } }
 else { el.textContent = "Type a valid 6-digit roll..."; el.className = "font-bold text-slate-500 text-lg"; indivSelectedStudent = null; }
@@ -2926,9 +2641,7 @@ else { feeStudentDuesDetails.textContent = `${bal.netDues} BDT Due`; feeStudentD
 if (isStudentOnHold(m)) {
 feeStudentHoldWarning.classList.remove('hidden');
 feeStudentHoldWarning.textContent = `⏸️ Student is ON HOLD${m.holdToDate ? ' till ' + m.holdToDate : ''}${m.holdReason ? ' (' + m.holdReason + ')' : ''}`;
-} else {
-feeStudentHoldWarning.classList.add('hidden');
-}
+} else { feeStudentHoldWarning.classList.add('hidden'); }
 } else { feeStudentMatchedName.textContent = "Not found!"; feeStudentMatchedName.className = "font-bold text-red-500 text-xs"; feeStudentDuesGuide.classList.add('hidden'); feeStudentHoldWarning.classList.add('hidden'); feeSelectedStudent = null; }
 } else { feeStudentMatchedName.textContent = "Type roll..."; feeStudentMatchedName.className = "font-bold text-slate-500 text-xs"; feeStudentDuesGuide.classList.add('hidden'); feeStudentHoldWarning.classList.add('hidden'); feeSelectedStudent = null; }
 });
@@ -2939,6 +2652,7 @@ const month = document.getElementById('feeMonthInput').value, amount = parseFloa
 const paymentMethod = document.getElementById('feePaymentMethod').value;
 const transactionId = document.getElementById('feeTransactionId').value.trim();
 const collectedBy = document.getElementById('feeCollectedBy').value;
+const note = document.getElementById('feeNoteInput').value.trim();
 if (!feeSelectedStudent) { alert("Match a student first."); return; }
 if (feeType === 'Tuition Fee' && isMonthInHoldPeriod(feeSelectedStudent, month)) {
 if (!confirm(`⚠️ Student "${feeSelectedStudent.name}" is ON HOLD for ${month}.
@@ -2952,7 +2666,7 @@ try {
 const paymentId = `${feeSelectedStudent.roll}_${feeType.replace(/\s+/g,'')}_${month}_${Date.now()}`;
 await db.collection('payments').doc(paymentId).set({
 roll: feeSelectedStudent.roll, name: feeSelectedStudent.name, session: feeSelectedStudent.session,
-month, amount, status, feeType, paymentDate: date, paymentMethod, transactionId, collectedBy,
+month, amount, status, feeType, paymentDate: date, paymentMethod, transactionId, collectedBy, note,
 receivedBy: currentUser.uid, receivedByEmail: currentUser.email, timestamp: firebase.firestore.FieldValue.serverTimestamp()
 });
 const year = new Date().getFullYear();
@@ -2968,7 +2682,7 @@ await counterRef.set({ count: 1 });
 const invoiceNo = `ICC-${year}-${String(count).padStart(6, '0')}`;
 await db.collection('invoices').doc(invoiceNo).set({
 invoiceNo, paymentId, roll: feeSelectedStudent.roll, name: feeSelectedStudent.name,
-session: feeSelectedStudent.session, month, amount, status, feeType, paymentDate: date, paymentMethod, transactionId, collectedBy,
+session: feeSelectedStudent.session, month, amount, status, feeType, paymentDate: date, paymentMethod, transactionId, collectedBy, note,
 receivedByEmail: currentUser.email, createdAt: firebase.firestore.FieldValue.serverTimestamp()
 });
 alert("Payment Saved & Invoice Generated!");
@@ -2976,6 +2690,7 @@ createNotification('fee', `Fee Received: ৳${amount.toLocaleString()}`, `${feeS
 document.getElementById('collectFeeForm').reset(); setDefaultDates();
 document.getElementById('feePaymentMethod').value = 'Cash';
 document.getElementById('feeCollectedBy').value = 'Shahrim Ahammed Shad';
+document.getElementById('feeNoteInput').value = '';
 feeSelectedStudent = null;
 feeStudentMatchedName.textContent = "Type roll..."; feeStudentMatchedName.className = "font-bold text-slate-500 text-xs";
 feeStudentDuesGuide.classList.add('hidden');
@@ -3100,12 +2815,8 @@ if (!data.length) { c.innerHTML = '<tr><td colspan="7" class="text-center py-6 t
 data.forEach(p => {
 let badge = 'bg-green-100 text-green-800', duesText = `${p.netDues} BDT`, duesClass = 'text-rose-600 font-bold';
 let rowClass = 'hover:bg-slate-50';
-if (p.status === 'Hold') {
-badge = 'bg-amber-100 text-amber-800';
-duesText = '0 BDT (HOLD)';
-duesClass = 'text-amber-600 font-bold';
-rowClass = 'bg-amber-50/50';
-} else if (p.status === 'Partial') badge = 'bg-amber-100 text-amber-800';
+if (p.status === 'Hold') { badge = 'bg-amber-100 text-amber-800'; duesText = '0 BDT (HOLD)'; duesClass = 'text-amber-600 font-bold'; rowClass = 'bg-amber-50/50'; }
+else if (p.status === 'Partial') badge = 'bg-amber-100 text-amber-800';
 else if (p.status === 'Unpaid') badge = 'bg-rose-100 text-rose-800';
 else if (p.status === 'Advance Paid') { badge = 'bg-blue-100 text-blue-800'; duesText = `${Math.abs(p.netDues)} (Adv)`; duesClass = 'text-blue-600 font-bold'; }
 else if (p.netDues <= 0) { duesText = '0 BDT'; duesClass = 'text-green-600 font-bold'; }
@@ -3160,9 +2871,7 @@ if (isStudentOnHold(s)) {
 holdBanner.classList.remove('hidden');
 const holdInfo = s.holdToDate ? `till ${s.holdToDate}` : 'indefinitely';
 holdBanner.innerHTML = `<i data-lucide="pause-circle" class="w-4 h-4"></i><span>⏸️ Student is ON HOLD (${holdInfo})${s.holdReason ? ' — ' + s.holdReason : ''} — No fees applicable during hold period</span>`;
-} else {
-holdBanner.classList.add('hidden');
-}
+} else { holdBanner.classList.add('hidden'); }
 switchFinanceTab('payments');
 await reloadStudentFinanceTable();
 await reloadStudentAdjustmentsTable();
@@ -3297,15 +3006,9 @@ document.getElementById('penConsTotalAmount').textContent = '৳' + totalAmount;
 document.getElementById('penConsTotalPaid').textContent = '৳' + totalPaid;
 document.getElementById('penConsTotalExempted').textContent = '৳' + totalExempted;
 document.getElementById('penConsNetDue').textContent = '৳' + totalDue;
-if (totalDue > 0) {
-bulkActionsEl.classList.remove('hidden');
-document.getElementById('penBulkDueAmount').textContent = totalDue;
-} else {
-bulkActionsEl.classList.add('hidden');
-}
-} else {
-summaryEl.classList.add('hidden');
-}
+if (totalDue > 0) { bulkActionsEl.classList.remove('hidden'); document.getElementById('penBulkDueAmount').textContent = totalDue; }
+else { bulkActionsEl.classList.add('hidden'); }
+} else { summaryEl.classList.add('hidden'); }
 if (!penalties.length) { c.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-slate-400">No penalties found for this student.</td></tr>'; document.getElementById('penaltySearchTotalDue').textContent = '0 BDT'; return; }
 penalties.forEach(p => {
 let badge = 'bg-rose-100 text-rose-800';
@@ -3339,11 +3042,8 @@ await ref.update({ paidAmount: paid, exemptedAmount: exempt, dueAmount: due, sta
 alert("Penalty updated successfully!");
 const student = studentsCache.find(s => s.roll.toString() === p.roll.toString());
 const studentName = student ? student.name : `Roll ${p.roll}`;
-if (type === 'pay') {
-createNotification('penalty', `Penalty Paid: ${studentName}`, `৳${actionAmount} penalty payment recorded.`, { roll: p.roll, amount: actionAmount });
-} else {
-createNotification('penalty', `Penalty Exempted: ${studentName}`, `৳${actionAmount} penalty exempted.`, { roll: p.roll, amount: actionAmount });
-}
+if (type === 'pay') { createNotification('penalty', `Penalty Paid: ${studentName}`, `৳${actionAmount} penalty payment recorded.`, { roll: p.roll, amount: actionAmount }); }
+else { createNotification('penalty', `Penalty Exempted: ${studentName}`, `৳${actionAmount} penalty exempted.`, { roll: p.roll, amount: actionAmount }); }
 closePenaltyActionModal();
 if (document.getElementById('penaltySearchRoll').value.trim().length === 6) searchStudentPenalties();
 if (activeLedgerMonth && activeLedgerBatch) queryFeeLedger();
@@ -3443,9 +3143,7 @@ if (newDue <= 0) {
 if (newPaid >= p.amount) status = "Paid";
 else if (newExempt >= p.amount) status = "Exempted";
 else status = "Settled";
-} else if (newPaid > 0 || newExempt > 0) {
-status = "Partial";
-}
+} else if (newPaid > 0 || newExempt > 0) { status = "Partial"; }
 batch.update(db.collection('penalties').doc(p.id), { paidAmount: newPaid, exemptedAmount: newExempt, dueAmount: Math.max(0, newDue), status });
 payRemaining -= payThis;
 }
@@ -3458,9 +3156,7 @@ createNotification('penalty', `Bulk Penalty ${actionType}: ${studentName}`, `৳
 closeBulkPenaltyModal();
 searchStudentPenalties();
 if (activeLedgerMonth && activeLedgerBatch) queryFeeLedger();
-} catch(e) {
-alert("Error: " + e.message);
-}
+} catch(e) { alert("Error: " + e.message); }
 }
 async function queryPenaltyLedger() {
 const batch = document.getElementById('penaltyLedgerBatch').value, fromDate = document.getElementById('penaltyFromDate').value;
@@ -3486,17 +3182,8 @@ const category = document.getElementById('expenseCategory').value;
 const amount = parseFloat(document.getElementById('expenseAmount').value);
 const date = document.getElementById('expenseDate').value;
 const description = document.getElementById('expenseDescription').value.trim();
-if (!category || !amount || amount <= 0 || !date) {
-alert("Please fill all required fields (Category, Amount, Date).");
-return;
-}
-await db.collection('expenses').doc(`${date}_${Date.now()}`).set({
-category,
-amount,
-date,
-description,
-timestamp: firebase.firestore.FieldValue.serverTimestamp()
-});
+if (!category || !amount || amount <= 0 || !date) { alert("Please fill all required fields (Category, Amount, Date)."); return; }
+await db.collection('expenses').doc(`${date}_${Date.now()}`).set({ category, amount, date, description, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
 alert("✅ Expense recorded successfully!");
 document.getElementById('expenseForm').reset();
 const today = new Date().toISOString().split('T')[0];
@@ -3504,13 +3191,8 @@ const expenseDateEl = document.getElementById('expenseDate');
 if (expenseDateEl) expenseDateEl.value = today;
 const fromD = document.getElementById('expenseFromDate').value;
 const toD = document.getElementById('expenseToDate').value;
-if (fromD && toD) {
-queryExpenseHistory();
-}
-} catch(error) {
-console.error("Expense error:", error);
-alert("❌ Error recording expense: " + error.message);
-}
+if (fromD && toD) { queryExpenseHistory(); }
+} catch(error) { console.error("Expense error:", error); alert("❌ Error recording expense: " + error.message); }
 });
 async function queryExpenseHistory() {
 const fromDate = document.getElementById('expenseFromDate').value;
@@ -3523,24 +3205,14 @@ summaryCards.classList.add('hidden');
 try {
 const snap = await db.collection('expenses').where('date', '>=', fromDate).where('date', '<=', toDate).get();
 queriedExpenses = [];
-snap.forEach(d => {
-const data = d.data();
-data.id = d.id;
-queriedExpenses.push(data);
-});
+snap.forEach(d => { const data = d.data(); data.id = d.id; queriedExpenses.push(data); });
 queriedExpenses.sort((a, b) => b.date.localeCompare(a.date));
 c.innerHTML = "";
-if (!queriedExpenses.length) {
-c.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-400">No expenses found in this date range.</td></tr>';
-return;
-}
+if (!queriedExpenses.length) { c.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-400">No expenses found in this date range.</td></tr>'; return; }
 const totalExpense = queriedExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
 const totalEntries = queriedExpenses.length;
 const categoryTotals = {};
-queriedExpenses.forEach(e => {
-const cat = e.category || 'Other';
-categoryTotals[cat] = (categoryTotals[cat] || 0) + (Number(e.amount) || 0);
-});
+queriedExpenses.forEach(e => { const cat = e.category || 'Other'; categoryTotals[cat] = (categoryTotals[cat] || 0) + (Number(e.amount) || 0); });
 const topCategory = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1])[0];
 const fromFormatted = new Date(fromDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 const toFormatted = new Date(toDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -3561,21 +3233,11 @@ else if (e.category === 'Other') catBadge = 'bg-slate-100 text-slate-700';
 c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${e.date}</td><td class="px-4 py-3"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${catBadge}">${e.category}</span></td><td class="px-4 py-3 text-slate-600">${e.description || '-'}</td><td class="px-4 py-3 text-center font-bold text-rose-600">${e.amount} BDT</td><td class="px-4 py-3 text-center"><button onclick="deleteExpense('${e.id}')" class="text-rose-600 text-xs font-semibold">Del</button></td></tr>`;
 });
 initIcons();
-} catch(e) {
-console.error("Query expense error:", e);
-alert("Error: " + e.message);
-c.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-red-500">Error loading expenses.</td></tr>';
-}
+} catch(e) { console.error("Query expense error:", e); alert("Error: " + e.message); c.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-red-500">Error loading expenses.</td></tr>'; }
 }
 async function deleteExpense(id) {
 if (!confirm("Delete this expense?")) return;
-try {
-await db.collection('expenses').doc(id).delete();
-alert("Expense deleted.");
-queryExpenseHistory();
-} catch(e) {
-alert("Error: " + e.message);
-}
+try { await db.collection('expenses').doc(id).delete(); alert("Expense deleted."); queryExpenseHistory(); } catch(e) { alert("Error: " + e.message); }
 }
 async function generateCollectionReport() {
 const batch = document.getElementById('collectionBatch').value, fromDate = document.getElementById('collectionFromDate').value, toDate = document.getElementById('collectionToDate').value;
@@ -3756,19 +3418,8 @@ head: [['SL', 'Roll', 'Student Name', 'Expected', 'Penalty', 'Paid', 'Balance', 
 body: tableBody,
 margin: { left: margin, right: margin },
 theme: 'grid',
-headStyles: {
-fillColor: [79, 70, 229],
-textColor: [255, 255, 255],
-fontStyle: 'bold',
-fontSize: 8,
-halign: 'center',
-cellPadding: 2.5
-},
-bodyStyles: {
-fontSize: 8,
-cellPadding: 2,
-textColor: [30, 41, 59]
-},
+headStyles: { fillColor: [79, 70, 229], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8, halign: 'center', cellPadding: 2.5 },
+bodyStyles: { fontSize: 8, cellPadding: 2, textColor: [30, 41, 59] },
 columnStyles: {
 0: { halign: 'center', cellWidth: 8 },
 1: { halign: 'center', cellWidth: 14, fontStyle: 'bold' },
@@ -3779,9 +3430,7 @@ columnStyles: {
 6: { halign: 'right', cellWidth: 20, fontStyle: 'bold' },
 7: { cellWidth: 28 }
 },
-alternateRowStyles: {
-fillColor: [248, 250, 252]
-},
+alternateRowStyles: { fillColor: [248, 250, 252] },
 didDrawPage: (data) => {
 doc.setFontSize(8);
 doc.setTextColor(100, 116, 139);
@@ -3793,24 +3442,14 @@ doc.text(`Printed: ${new Date().toLocaleString('en-GB')}`, pageWidth - margin, p
 didParseCell: (data) => {
 if (data.section === 'body' && data.column.index === 6) {
 const val = data.cell.raw;
-if (val && val !== '0' && !val.includes('Adv')) {
-data.cell.styles.textColor = [225, 29, 72];
-data.cell.styles.fontStyle = 'bold';
-} else if (val && val.includes('Adv')) {
-data.cell.styles.textColor = [37, 99, 235];
+if (val && val !== '0' && !val.includes('Adv')) { data.cell.styles.textColor = [225, 29, 72]; data.cell.styles.fontStyle = 'bold'; }
+else if (val && val.includes('Adv')) { data.cell.styles.textColor = [37, 99, 235]; }
 }
-}
-if (data.section === 'body' && data.column.index === 3) {
-data.cell.styles.fontStyle = 'bold';
-data.cell.styles.textColor = [79, 70, 229];
-}
+if (data.section === 'body' && data.column.index === 3) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.textColor = [79, 70, 229]; }
 }
 });
 let finalY = doc.lastAutoTable.finalY + 15;
-if (finalY > pageHeight - 50) {
-doc.addPage();
-finalY = 20;
-}
+if (finalY > pageHeight - 50) { doc.addPage(); finalY = 20; }
 doc.setDrawColor(200, 200, 200);
 doc.setLineWidth(0.3);
 doc.rect(margin, finalY, pageWidth - margin*2, 35, 'S');
@@ -3858,15 +3497,14 @@ inv.name.toLowerCase().includes(q) ||
 (inv.paymentId && inv.paymentId.toLowerCase().includes(q))
 );
 }
-if (date) {
-invoices = invoices.filter(inv => inv.paymentDate === date);
-}
+if (date) { invoices = invoices.filter(inv => inv.paymentDate === date); }
 c.innerHTML = "";
 if (!invoices.length) { c.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-slate-400">No invoices found.</td></tr>'; return; }
 invoices.forEach(inv => {
 let badge = inv.status === 'Paid' ? 'bg-green-100 text-green-800' : inv.status === 'Partial' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+const hasNote = inv.note && inv.note.trim() ? '📝' : '';
 c.innerHTML += `<tr class="hover:bg-slate-50">
-<td class="px-4 py-3 font-semibold text-indigo-600">${inv.invoiceNo}</td>
+<td class="px-4 py-3 font-semibold text-indigo-600">${inv.invoiceNo} ${hasNote ? '<span class="text-amber-500 text-[10px]" title="Has Note">'+hasNote+'</span>' : ''}</td>
 <td class="px-4 py-3 text-slate-600">${inv.paymentDate}</td>
 <td class="px-4 py-3 font-medium">${inv.roll}</td>
 <td class="px-4 py-3">${inv.name}</td>
@@ -3875,6 +3513,7 @@ c.innerHTML += `<tr class="hover:bg-slate-50">
 <td class="px-4 py-3 text-center"><span class="px-2 py-1 rounded-full text-xs font-semibold ${badge}">${inv.status}</span></td>
 <td class="px-4 py-3 text-center space-x-1">
 <button onclick="openInvoicePreview('${inv.paymentId}', '${inv.invoiceNo}')" class="text-indigo-600 text-xs font-bold">View</button>
+<button onclick="editInvoiceNote('${inv.invoiceNo}')" class="text-amber-600 text-xs font-bold" title="Edit Note">📝</button>
 </td>
 </tr>`;
 });
@@ -3901,22 +3540,79 @@ function closeEditInputterModal() { document.getElementById('editInputterModal')
 async function saveEditInputter() { const uid = document.getElementById('editInputterUid').value, newSession = document.getElementById('editInputterSession').value, newPass = document.getElementById('editInputterPassword').value.trim(); const cached = inputtersCache.find(u => u.uid === uid); const oldPassword = cached ? (cached.password || '') : ''; const email = cached ? cached.email : ''; if (!newSession) { alert("Select batch."); return; } try { if (newPass && newPass !== oldPassword) { if (!oldPassword) { alert("No old password. Delete and recreate."); return; } let app; try { app = firebase.initializeApp(firebaseConfig, "TempApp"); } catch(e) { app = firebase.app("TempApp"); } const creds = await app.auth().signInWithEmailAndPassword(email, oldPassword); await creds.user.updatePassword(newPass); await app.auth().signOut(); } let update = { assignedSession: newSession }; if (newPass) update.password = newPass; await db.collection('users').doc(uid).update(update); alert("Updated."); closeEditInputterModal(); } catch(e) { alert("Error: " + e.message); } }
 async function deleteInputter(uid) { if (!confirm("Delete inputter?")) return; try { await db.collection('users').doc(uid).delete(); alert("Deleted."); } catch(e) { alert("Error: " + e.message); } }
 async function queryActivityLogs() { const start = document.getElementById('logStartDate').value, end = document.getElementById('logEndDate').value, email = document.getElementById('logInputterFilter').value, c = document.getElementById('logsTableBody'); if (!start || !end) { alert("Select dates."); return; } c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Loading...</td></tr>'; try { const snap = await db.collection('attendance').where('date','>=',start).where('date','<=',end).get(); let logs = []; snap.forEach(d => { const data = d.data(); if (!email || data.markedByEmail === email) logs.push(data); }); logs.sort((a, b) => { const tA = a.timestamp ? a.timestamp.toDate() : new Date(a.date); const tB = b.timestamp ? b.timestamp.toDate() : new Date(b.date); return tB - tA; }); c.innerHTML = ""; if (!logs.length) { c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">No logs.</td></tr>'; return; } logs.forEach(l => { const time = l.timestamp ? l.timestamp.toDate().toLocaleString() : 'Legacy'; let badge = l.status === "Late" ? "bg-amber-100 text-amber-800" : l.status === "Absent" ? "bg-rose-100 text-rose-800" : l.status === "Leave" ? "bg-purple-100 text-purple-800" : "bg-green-100 text-green-800"; const statusText = l.status === "Leave" ? "🏖️ Leave" : l.status; c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${time}</td><td class="px-4 py-3 font-semibold">${l.markedByEmail || 'Admin'}</td><td class="px-4 py-3">${l.date}</td><td class="px-4 py-3 font-semibold">${l.roll} - ${l.name}</td><td class="px-4 py-3 text-slate-500">${l.session}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${badge}">${statusText}</span></td></tr>`; }); } catch(e) { alert("Error: " + e.message); } }
-function openEditStudentModal(roll) { const s = studentsCache.find(x => x.roll.toString() === roll.toString()); if (!s) return; document.getElementById('editStudentRoll').value = roll; document.getElementById('editStudentName').value = s.name; document.getElementById('editStudentSession').value = s.session; document.getElementById('editStudentJoiningDate').value = s.joiningDate || s.startDate || ''; document.getElementById('editStudentMonthlyFee').value = s.monthlyFee ?? 1500; document.getElementById('editStudentStartDate').value = s.startDate || s.joiningDate || ''; document.getElementById('editStudentGuardianName').value = s.guardianName || ''; document.getElementById('editStudentGuardianPhone').value = s.guardianPhone || ''; document.getElementById('editStudentEmail').value = s.email || '';
+// ============ UPDATED: OPEN EDIT STUDENT MODAL WITH NEW FIELDS ============
+function openEditStudentModal(roll) {
+const s = studentsCache.find(x => x.roll.toString() === roll.toString());
+if (!s) return;
+document.getElementById('editStudentRoll').value = roll;
+document.getElementById('editStudentName').value = s.name;
+document.getElementById('editStudentSession').value = s.session;
+document.getElementById('editStudentJoiningDate').value = s.joiningDate || s.startDate || '';
+document.getElementById('editStudentMonthlyFee').value = s.monthlyFee ?? 1500;
+document.getElementById('editStudentStartDate').value = s.startDate || s.joiningDate || '';
+document.getElementById('editStudentGuardianName').value = s.guardianName || '';
+document.getElementById('editStudentGuardianPhone').value = s.guardianPhone || '';
+document.getElementById('editStudentEmail').value = s.email || '';
 document.getElementById('editStudentStatus').value = s.status || 'Active';
 document.getElementById('editStudentHoldFrom').value = s.holdFromDate || '';
 document.getElementById('editStudentHoldTo').value = s.holdToDate || '';
 document.getElementById('editStudentHoldReason').value = s.holdReason || '';
+// NEW FIELDS
+document.getElementById('editStudentDOB').value = s.dateOfBirth || '';
+document.getElementById('editStudentGender').value = s.gender || '';
+document.getElementById('editStudentFatherName').value = s.fatherName || '';
+document.getElementById('editStudentMotherName').value = s.motherName || '';
+document.getElementById('editStudentPrimaryPhone').value = s.primaryPhone || '';
+document.getElementById('editStudentVillage').value = s.village || '';
+document.getElementById('editStudentSchoolClass').value = s.schoolClass || '';
+document.getElementById('editStudentAddress').value = s.address || '';
 toggleEditHoldFields();
-document.getElementById('editStudentModal').classList.remove('hidden'); }
+document.getElementById('editStudentModal').classList.remove('hidden');
+lucide.createIcons();
+}
+// ============ END OPEN EDIT STUDENT MODAL ============
 function closeEditStudentModal() { document.getElementById('editStudentModal').classList.add('hidden'); }
-async function saveEditStudent() { const roll = document.getElementById('editStudentRoll').value; const name = document.getElementById('editStudentName').value.trim(); const session = document.getElementById('editStudentSession').value.trim(); const joiningDate = document.getElementById('editStudentJoiningDate').value; const monthlyFee = parseFloat(document.getElementById('editStudentMonthlyFee').value); const startDate = document.getElementById('editStudentStartDate').value; const guardianName = document.getElementById('editStudentGuardianName').value.trim(); const guardianPhone = document.getElementById('editStudentGuardianPhone').value.trim(); const email = document.getElementById('editStudentEmail').value.trim();
+// ============ UPDATED: SAVE EDIT STUDENT WITH NEW FIELDS ============
+async function saveEditStudent() {
+const roll = document.getElementById('editStudentRoll').value;
+const name = document.getElementById('editStudentName').value.trim();
+const session = document.getElementById('editStudentSession').value.trim();
+const joiningDate = document.getElementById('editStudentJoiningDate').value;
+const monthlyFee = parseFloat(document.getElementById('editStudentMonthlyFee').value);
+const startDate = document.getElementById('editStudentStartDate').value;
+const guardianName = document.getElementById('editStudentGuardianName').value.trim();
+const guardianPhone = document.getElementById('editStudentGuardianPhone').value.trim();
+const email = document.getElementById('editStudentEmail').value.trim();
 const status = document.getElementById('editStudentStatus').value;
 const holdFromDate = status === 'Hold' ? (document.getElementById('editStudentHoldFrom').value || null) : null;
 const holdToDate = status === 'Hold' ? (document.getElementById('editStudentHoldTo').value || null) : null;
 const holdReason = status === 'Hold' ? (document.getElementById('editStudentHoldReason').value.trim() || null) : null;
-if (!name || !session || !joiningDate || isNaN(monthlyFee) || !startDate) { alert("Fill all fields."); return; }
+// NEW FIELDS
+const dateOfBirth = document.getElementById('editStudentDOB').value || null;
+const gender = document.getElementById('editStudentGender').value || null;
+const fatherName = document.getElementById('editStudentFatherName').value.trim() || null;
+const motherName = document.getElementById('editStudentMotherName').value.trim() || null;
+const primaryPhone = document.getElementById('editStudentPrimaryPhone').value.trim() || null;
+const village = document.getElementById('editStudentVillage').value.trim() || null;
+const schoolClass = document.getElementById('editStudentSchoolClass').value.trim() || null;
+const address = document.getElementById('editStudentAddress').value.trim() || null;
+
+if (!name || !session || !joiningDate || isNaN(monthlyFee) || !startDate) { alert("Fill all required fields."); return; }
 if (status === 'Hold' && !holdFromDate) { alert("Hold From date is required when status is Hold."); return; }
-try { await db.collection('students').doc(roll).update({ name, session, joiningDate, monthlyFee, startDate, guardianName, guardianPhone, email, status, holdFromDate, holdToDate, holdReason }); if (resultReady) { try { await resultDb.collection('students').doc(roll).set({ roll, name, batch: session, updatedAt: new Date().toISOString() }); } catch(e) {} } alert("Updated & synced."); closeEditStudentModal(); } catch(e) { alert("Error: " + e.message); } }
+try {
+await db.collection('students').doc(roll).update({
+name, session, joiningDate, monthlyFee, startDate,
+guardianName, guardianPhone, email, status,
+holdFromDate, holdToDate, holdReason,
+dateOfBirth, gender, fatherName, motherName,
+primaryPhone, village, schoolClass, address
+});
+if (resultReady) { try { await resultDb.collection('students').doc(roll).set({ roll, name, batch: session, updatedAt: new Date().toISOString() }); } catch(e) {} }
+alert("Updated & synced.");
+closeEditStudentModal();
+} catch(e) { alert("Error: " + e.message); }
+}
+// ============ END SAVE EDIT STUDENT ============
 async function openInvoicePreview(paymentId, invoiceNo = null) {
 try {
 const paySnap = await db.collection('payments').doc(paymentId).get();
@@ -3934,9 +3630,7 @@ let discountAmount = 0;
 adjSnap.forEach(d => { const a = d.data(); if (a.type === 'Discount' || a.type === 'Partial Waiver' || a.type === 'Full Waiver') discountAmount += (a.amount || 0); });
 if (!invoiceNo) {
 const invSnap = await db.collection('invoices').where('paymentId', '==', paymentId).limit(1).get();
-if (!invSnap.empty) {
-invoiceNo = invSnap.docs[0].data().invoiceNo;
-}
+if (!invSnap.empty) { invoiceNo = invSnap.docs[0].data().invoiceNo; }
 }
 document.getElementById('invNumber').textContent = invoiceNo || 'PENDING';
 document.getElementById('invPaymentId').textContent = paymentId;
@@ -3951,12 +3645,8 @@ document.getElementById('invGuardianPhone').textContent = student.guardianPhone 
 document.getElementById('invMethod').textContent = pay.paymentMethod || 'Cash';
 const collectedByDisplay = pay.collectedBy || pay.receivedByEmail || 'Admin';
 document.getElementById('invCollectedBy').textContent = collectedByDisplay;
-if (pay.transactionId) {
-document.getElementById('invTransIdRow').classList.remove('hidden');
-document.getElementById('invTransId').textContent = pay.transactionId;
-} else {
-document.getElementById('invTransIdRow').classList.add('hidden');
-}
+if (pay.transactionId) { document.getElementById('invTransIdRow').classList.remove('hidden'); document.getElementById('invTransId').textContent = pay.transactionId; }
+else { document.getElementById('invTransIdRow').classList.add('hidden'); }
 const tbody = document.getElementById('invItemsBody');
 tbody.innerHTML = `<tr><td class="border border-slate-300 px-2 py-1.5">1</td><td class="border border-slate-300 px-2 py-1.5">${pay.feeType || 'Tuition Fee'}</td><td class="border border-slate-300 px-2 py-1.5">${pay.month}</td><td class="border border-slate-300 px-2 py-1.5 text-right">${pay.amount.toLocaleString()} BDT</td></tr>`;
 document.getElementById('invSubtotal').textContent = `৳${pay.amount.toLocaleString()}`;
@@ -3983,6 +3673,15 @@ else { badge.className = "px-3 py-1.5 rounded-lg font-bold text-xs uppercase tra
 const invNoDisplay = invoiceNo || 'TEMP-' + paymentId;
 document.getElementById('invQrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://iccresult.pro.bd/invoice/${encodeURIComponent(invNoDisplay)}`;
 document.getElementById('invGenTime').textContent = new Date().toLocaleString('en-GB');
+const noteSection = document.getElementById('invNoteSection');
+const noteText = document.getElementById('invNoteText');
+if (pay.note && pay.note.trim()) {
+noteText.textContent = pay.note;
+noteSection.classList.remove('hidden');
+} else {
+noteText.textContent = '';
+noteSection.classList.add('hidden');
+}
 document.getElementById('adminInvNumber').textContent = invoiceNo || 'PENDING';
 document.getElementById('adminPaymentId').textContent = paymentId;
 document.getElementById('adminDate').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -4009,7 +3708,7 @@ const today = new Date();
 const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, cycleDay);
 const nextPaymentDate = nextMonth.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 document.getElementById('adminNextPayment').textContent = nextPaymentDate;
-currentInvoiceData = { invoiceNo: invNoDisplay, studentName: student.name, roll: pay.roll, amount: pay.amount, date: pay.paymentDate, method: pay.paymentMethod, status: pay.status, collectedBy: collectedByDisplay };
+currentInvoiceData = { invoiceNo: invNoDisplay, studentName: student.name, roll: pay.roll, amount: pay.amount, date: pay.paymentDate, method: pay.paymentMethod, status: pay.status, collectedBy: collectedByDisplay, note: pay.note || '' };
 document.getElementById('invoicePreviewModal').classList.remove('hidden');
 lucide.createIcons();
 } catch(e) { alert("Error loading invoice: " + e.message); }
@@ -4042,7 +3741,15 @@ theme: 'grid',
 headStyles: { fillColor: [241, 245, 249], textColor: [30, 41, 59], fontStyle: 'bold' },
 styles: { fontSize: 10 }
 });
-const finalY = doc.lastAutoTable.finalY + 10;
+let finalY = doc.lastAutoTable.finalY + 10;
+if (currentInvoiceData.note && currentInvoiceData.note.trim()) {
+doc.setFont("helvetica", "italic");
+doc.setFontSize(9);
+doc.setTextColor(79, 70, 229);
+doc.text("Note: " + currentInvoiceData.note, 14, finalY, { maxWidth: 180 });
+doc.setTextColor(0, 0, 0);
+finalY += 10;
+}
 doc.setFont("helvetica", "bold"); doc.setFontSize(11);
 doc.text(`Status: ${currentInvoiceData.status.toUpperCase()}`, 14, finalY);
 doc.text(`Total Paid: ৳${currentInvoiceData.amount.toLocaleString()}`, 120, finalY);
@@ -4067,30 +3774,19 @@ const snap = await db.collection('invoices')
 .where('paymentDate', '<=', toDate)
 .get();
 collectedFeesData = [];
-snap.forEach(d => {
-const data = d.data();
-data.id = d.id;
-collectedFeesData.push(data);
-});
+snap.forEach(d => { const data = d.data(); data.id = d.id; collectedFeesData.push(data); });
 if (batch) collectedFeesData = collectedFeesData.filter(p => p.session === batch);
 if (method) collectedFeesData = collectedFeesData.filter(p => p.paymentMethod === method);
 collectedFeesData.sort((a, b) => b.paymentDate.localeCompare(a.paymentDate) || (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
 collectedFeesMeta = { fromDate, toDate, batch: batch || 'All Batches', method: method || 'All Methods' };
 renderCollectedFeesTable();
 updateCollectedFeesSummary();
-} catch(e) {
-console.error("Error:", e);
-alert("Error: " + e.message);
-tbody.innerHTML = '<tr><td colspan="12" class="text-center py-6 text-red-500">Error loading data.</td></tr>';
-}
+} catch(e) { console.error("Error:", e); alert("Error: " + e.message); tbody.innerHTML = '<tr><td colspan="12" class="text-center py-6 text-red-500">Error loading data.</td></tr>'; }
 }
 function renderCollectedFeesTable() {
 const tbody = document.getElementById('crTableBody');
 tbody.innerHTML = "";
-if (!collectedFeesData.length) {
-tbody.innerHTML = '<tr><td colspan="12" class="text-center py-6 text-slate-400">No collection records found in this range.</td></tr>';
-return;
-}
+if (!collectedFeesData.length) { tbody.innerHTML = '<tr><td colspan="12" class="text-center py-6 text-slate-400">No collection records found in this range.</td></tr>'; return; }
 collectedFeesData.forEach((p, idx) => {
 let methodBadge = 'bg-slate-100 text-slate-700';
 const m = (p.paymentMethod || 'Cash').toLowerCase();
@@ -4118,19 +3814,13 @@ tbody.innerHTML += `<tr class="hover:bg-slate-50">
 initIcons();
 }
 function updateCollectedFeesSummary() {
-if (!collectedFeesData.length) {
-document.getElementById('crSummaryCards').classList.add('hidden');
-return;
-}
+if (!collectedFeesData.length) { document.getElementById('crSummaryCards').classList.add('hidden'); return; }
 const total = collectedFeesData.reduce((s, p) => s + (Number(p.amount) || 0), 0);
 const txnCount = collectedFeesData.length;
 const uniqueStudents = new Set(collectedFeesData.map(p => p.roll.toString())).size;
 const avg = txnCount > 0 ? Math.round(total / txnCount) : 0;
 const methodCount = {};
-collectedFeesData.forEach(p => {
-const m = p.paymentMethod || 'Cash';
-methodCount[m] = (methodCount[m] || 0) + (Number(p.amount) || 0);
-});
+collectedFeesData.forEach(p => { const m = p.paymentMethod || 'Cash'; methodCount[m] = (methodCount[m] || 0) + (Number(p.amount) || 0); });
 const topMethod = Object.entries(methodCount).sort((a, b) => b[1] - a[1])[0];
 document.getElementById('crTotalCollected').textContent = '৳' + total.toLocaleString();
 document.getElementById('crTotalTxn').textContent = txnCount;
@@ -4350,10 +4040,7 @@ doc.text("Printed: " + new Date().toLocaleString('en-GB'), pageWidth - margin, p
 }
 });
 let finalY = doc.lastAutoTable.finalY + 15;
-if (finalY > pageHeight - 50) {
-doc.addPage();
-finalY = 20;
-}
+if (finalY > pageHeight - 50) { doc.addPage(); finalY = 20; }
 doc.setDrawColor(200, 200, 200);
 doc.rect(margin, finalY, pageWidth - margin*2, 25, 'S');
 doc.setFont("helvetica", "bold");
@@ -4386,29 +4073,11 @@ const startFilter = document.getElementById('arStartFilter');
 const endFilter = document.getElementById('arEndFilter');
 const monthFilter = document.getElementById('arMonthFilter');
 [studentFilter, batchFilter, dateFilter, startFilter, endFilter, monthFilter].forEach(el => el.classList.add('hidden'));
-if (type === 'individual') {
-studentFilter.classList.remove('hidden');
-dateFilter.classList.remove('hidden');
-startFilter.classList.remove('hidden');
-endFilter.classList.remove('hidden');
-monthFilter.classList.remove('hidden');
-} else if (type === 'batch') {
-batchFilter.classList.remove('hidden');
-dateFilter.classList.remove('hidden');
-startFilter.classList.remove('hidden');
-endFilter.classList.remove('hidden');
-monthFilter.classList.remove('hidden');
-} else if (type === 'date-wise') {
-dateFilter.classList.remove('hidden');
-batchFilter.classList.remove('hidden');
-} else if (type === 'range') {
-startFilter.classList.remove('hidden');
-endFilter.classList.remove('hidden');
-batchFilter.classList.remove('hidden');
-} else if (type === 'monthly') {
-monthFilter.classList.remove('hidden');
-batchFilter.classList.remove('hidden');
-}
+if (type === 'individual') { studentFilter.classList.remove('hidden'); dateFilter.classList.remove('hidden'); startFilter.classList.remove('hidden'); endFilter.classList.remove('hidden'); monthFilter.classList.remove('hidden'); }
+else if (type === 'batch') { batchFilter.classList.remove('hidden'); dateFilter.classList.remove('hidden'); startFilter.classList.remove('hidden'); endFilter.classList.remove('hidden'); monthFilter.classList.remove('hidden'); }
+else if (type === 'date-wise') { dateFilter.classList.remove('hidden'); batchFilter.classList.remove('hidden'); }
+else if (type === 'range') { startFilter.classList.remove('hidden'); endFilter.classList.remove('hidden'); batchFilter.classList.remove('hidden'); }
+else if (type === 'monthly') { monthFilter.classList.remove('hidden'); batchFilter.classList.remove('hidden'); }
 }
 function resetARFilters() {
 document.getElementById('arReportType').value = 'individual';
@@ -4441,31 +4110,15 @@ else if (startDate && endDate) query = query.where('date', '>=', startDate).wher
 const snap = await query.get();
 let records = [];
 snap.forEach(d => records.push(d.data()));
-if (type === 'individual' && roll) {
-records = records.filter(r => r.roll.toString() === roll);
-}
-if (type !== 'individual' && batch) {
-records = records.filter(r => r.session === batch);
-}
-if (date) {
-records = records.filter(r => r.date === date);
-}
-if (startDate && endDate) {
-records = records.filter(r => r.date >= startDate && r.date <= endDate);
-}
-if (month) {
-records = records.filter(r => r.date.startsWith(month));
-}
-if (status) {
-records = records.filter(r => r.status === status);
-}
+if (type === 'individual' && roll) { records = records.filter(r => r.roll.toString() === roll); }
+if (type !== 'individual' && batch) { records = records.filter(r => r.session === batch); }
+if (date) { records = records.filter(r => r.date === date); }
+if (startDate && endDate) { records = records.filter(r => r.date >= startDate && r.date <= endDate); }
+if (month) { records = records.filter(r => r.date.startsWith(month)); }
+if (status) { records = records.filter(r => r.status === status); }
 records = records.map(r => {
 const student = studentsCache.find(s => s.roll.toString() === r.roll.toString());
-return {
-...r,
-studentName: student ? student.name : r.name,
-studentSession: student ? student.session : r.session
-};
+return { ...r, studentName: student ? student.name : r.name, studentSession: student ? student.session : r.session };
 });
 records.sort((a, b) => a.date.localeCompare(b.date) || a.roll.localeCompare(b.roll));
 arReportData = records;
@@ -4487,19 +4140,10 @@ if (type === 'individual') {
 const student = studentsCache.find(s => s.roll.toString() === roll);
 title = `INDIVIDUAL ATTENDANCE REPORT`;
 subtitle = student ? `${student.name} (${student.roll}) - ${student.session}` : `Roll: ${roll}`;
-} else if (type === 'batch') {
-title = `BATCH ATTENDANCE REPORT`;
-subtitle = `Batch: ${batch || 'All'}`;
-} else if (type === 'date-wise') {
-title = `DATE-WISE ATTENDANCE REPORT`;
-subtitle = `Date: ${date}`;
-} else if (type === 'range') {
-title = `ATTENDANCE REPORT (DATE RANGE)`;
-subtitle = `${startDate} to ${endDate}`;
-} else if (type === 'monthly') {
-title = `MONTHLY ATTENDANCE REPORT`;
-subtitle = `Month: ${month}`;
-}
+} else if (type === 'batch') { title = `BATCH ATTENDANCE REPORT`; subtitle = `Batch: ${batch || 'All'}`; }
+else if (type === 'date-wise') { title = `DATE-WISE ATTENDANCE REPORT`; subtitle = `Date: ${date}`; }
+else if (type === 'range') { title = `ATTENDANCE REPORT (DATE RANGE)`; subtitle = `${startDate} to ${endDate}`; }
+else if (type === 'monthly') { title = `MONTHLY ATTENDANCE REPORT`; subtitle = `Month: ${month}`; }
 let periodText = "All Time";
 if (date) periodText = date;
 else if (startDate && endDate) periodText = `${startDate} to ${endDate}`;
@@ -4517,14 +4161,10 @@ let html = `
 <div><strong>Generated:</strong> ${new Date().toLocaleString()}</div>
 </div>
 `;
-if (records.length === 0) {
-html += `<div class="no-data-message">No records found for the selected criteria.</div>`;
-} else {
-if (type === 'individual') {
-html += renderIndividualReport(records);
-} else {
-html += renderBatchOrDateReport(records, type);
-}
+if (records.length === 0) { html += `<div class="no-data-message">No records found for the selected criteria.</div>`; }
+else {
+if (type === 'individual') { html += renderIndividualReport(records); }
+else { html += renderBatchOrDateReport(records, type); }
 }
 html += `
 <div class="report-signatures">
@@ -4570,10 +4210,7 @@ function renderBatchOrDateReport(records, type) {
 const studentMap = {};
 records.forEach(r => {
 if (!studentMap[r.roll]) {
-studentMap[r.roll] = {
-roll: r.roll, name: r.studentName, session: r.studentSession,
-present: 0, late: 0, absent: 0, leave: 0, total: 0, dates: new Set()
-};
+studentMap[r.roll] = { roll: r.roll, name: r.studentName, session: r.studentSession, present: 0, late: 0, absent: 0, leave: 0, total: 0, dates: new Set() };
 }
 const s = studentMap[r.roll];
 s.dates.add(r.date);
@@ -4597,10 +4234,7 @@ const effective = s.total - s.leave;
 s.rateNum = effective > 0 ? ((s.present + s.late) / effective) * 100 : 0;
 }
 });
-students.sort((a, b) => {
-if (b.rateNum !== a.rateNum) return b.rateNum - a.rateNum;
-return a.roll.localeCompare(b.roll);
-});
+students.sort((a, b) => { if (b.rateNum !== a.rateNum) return b.rateNum - a.rateNum; return a.roll.localeCompare(b.roll); });
 const allDates = new Set(records.map(r => r.date));
 const totalClassesInRange = allDates.size;
 let html = `
@@ -4610,11 +4244,8 @@ let html = `
 </div>
 <table class="report-table"><thead><tr>
 <th style="width: 5%;">SL</th><th style="width: 10%;">Roll</th><th>Name</th>`;
-if (type === 'date-wise' && arReportMeta.date) {
-html += `<th style="width: 20%; text-align: center;">Status</th>`;
-} else {
-html += `<th style="text-align: center;">P</th><th style="text-align: center;">L</th><th style="text-align: center;">A</th><th style="text-align: center;">Lv</th><th style="text-align: center;">Total</th><th style="width: 15%; text-align: center;">%</th>`;
-}
+if (type === 'date-wise' && arReportMeta.date) { html += `<th style="width: 20%; text-align: center;">Status</th>`; }
+else { html += `<th style="text-align: center;">P</th><th style="text-align: center;">L</th><th style="text-align: center;">A</th><th style="text-align: center;">Lv</th><th style="text-align: center;">Total</th><th style="width: 15%; text-align: center;">%</th>`; }
 html += `</tr></thead><tbody>`;
 students.forEach((s, i) => {
 html += `<tr><td style="text-align: center;">${i + 1}</td><td style="text-align: center; font-weight: bold;">${s.roll}</td><td>${s.name}</td>`;
@@ -4634,24 +4265,16 @@ return html;
 }
 function printAttendanceReport() {
 const preview = document.getElementById('attendanceReportPreview');
-if (preview.classList.contains('hidden') || !preview.innerHTML.trim()) {
-alert("Please generate a report first.");
-return;
-}
+if (preview.classList.contains('hidden') || !preview.innerHTML.trim()) { alert("Please generate a report first."); return; }
 window.print();
 }
-window.addEventListener('DOMContentLoaded', () => {
-toggleARFilters();
-});
+window.addEventListener('DOMContentLoaded', () => { toggleARFilters(); });
 // ================================================================
-// NEW: DASHBOARD FUNCTIONS
+// DASHBOARD FUNCTIONS
 // ================================================================
 function initDashboard() {
 const listeners = [];
-listeners.push(db.collection('students').onSnapshot(() => {
-updateDashStudentStats();
-updateDashBatchChart();
-}));
+listeners.push(db.collection('students').onSnapshot(() => { updateDashStudentStats(); updateDashBatchChart(); }));
 const today = new Date().toISOString().split('T')[0];
 listeners.push(db.collection('attendance').where('date', '==', today).onSnapshot(snap => {
 let p=0, l=0, a=0, lv=0;
@@ -4711,10 +4334,7 @@ for (const s of studentsCache) {
 if ((s.status || 'Active') === 'Hold' && isMonthInHoldPeriod(s, currentMonth)) continue;
 try {
 const bal = await calculateStudentOutstandingBalance(s.roll.toString(), currentMonth);
-if (bal.netDues > 0) {
-totalOutstanding += bal.netDues;
-dueStudents++;
-}
+if (bal.netDues > 0) { totalOutstanding += bal.netDues; dueStudents++; }
 } catch(e) {}
 }
 const el1 = document.getElementById('dashOutstanding'); if (el1) el1.textContent = '৳' + totalOutstanding.toLocaleString();
@@ -4730,6 +4350,7 @@ const el2 = document.getElementById('dashActiveStudents'); if (el2) el2.textCont
 const el3 = document.getElementById('dashTotalBatches'); if (el3) el3.textContent = batches;
 const el4 = document.getElementById('dashBatchCount'); if (el4) el4.textContent = batches;
 }
+function updateDashFinancialStats() { /* placeholder */ }
 function cleanupDashboard() {
 dashboardListeners.forEach(unsub => { try { unsub(); } catch(e) {} });
 dashboardListeners = [];
@@ -4754,11 +4375,7 @@ if (ctx1) {
 dashboardCharts.feeTrend = new Chart(ctx1, {
 type: 'bar',
 data: { labels: [], datasets: [{ label: 'Collection (BDT)', data: [], backgroundColor: 'rgba(99, 102, 241, 0.8)', borderRadius: 6 }] },
-options: {
-responsive: true, maintainAspectRatio: false,
-plugins: { legend: { display: false } },
-scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
-}
+options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
 });
 }
 const ctx2 = document.getElementById('chartAttendancePie');
@@ -4766,10 +4383,7 @@ if (ctx2) {
 dashboardCharts.attendancePie = new Chart(ctx2, {
 type: 'doughnut',
 data: { labels: ['Present','Late','Absent','Leave'], datasets: [{ data: [0,0,0,0], backgroundColor: ['#10b981','#f59e0b','#ef4444','#8b5cf6'], borderWidth: 0 }] },
-options: {
-responsive: true, maintainAspectRatio: false, cutout: '65%',
-plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
-}
+options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } }
 });
 }
 const ctx3 = document.getElementById('chartBatchDist');
@@ -4777,11 +4391,7 @@ if (ctx3) {
 dashboardCharts.batchDist = new Chart(ctx3, {
 type: 'bar',
 data: { labels: [], datasets: [{ label: 'Students', data: [], backgroundColor: 'rgba(139, 92, 246, 0.8)', borderRadius: 6 }] },
-options: {
-responsive: true, maintainAspectRatio: false, indexAxis: 'y',
-plugins: { legend: { display: false } },
-scales: { x: { beginAtZero: true, grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } }
-}
+options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } } }
 });
 }
 const ctx4 = document.getElementById('chartMonthlyCollection');
@@ -4789,11 +4399,7 @@ if (ctx4) {
 dashboardCharts.monthlyCollection = new Chart(ctx4, {
 type: 'line',
 data: { labels: [], datasets: [{ label: 'Collection (BDT)', data: [], borderColor: '#6366f1', backgroundColor: 'rgba(99, 102, 241, 0.1)', fill: true, tension: 0.4, pointRadius: 4, pointBackgroundColor: '#6366f1' }] },
-options: {
-responsive: true, maintainAspectRatio: false,
-plugins: { legend: { display: false } },
-scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
-}
+options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
 });
 }
 }
@@ -4825,10 +4431,7 @@ dashboardCharts.attendancePie.update();
 function updateDashBatchChart() {
 if (!dashboardCharts.batchDist) return;
 const batchCount = {};
-studentsCache.forEach(s => {
-const b = s.session || 'Unknown';
-batchCount[b] = (batchCount[b] || 0) + 1;
-});
+studentsCache.forEach(s => { const b = s.session || 'Unknown'; batchCount[b] = (batchCount[b] || 0) + 1; });
 const sorted = Object.entries(batchCount).sort((a, b) => b[1] - a[1]).slice(0, 8);
 dashboardCharts.batchDist.data.labels = sorted.map(x => x[0]);
 dashboardCharts.batchDist.data.datasets[0].data = sorted.map(x => x[1]);
@@ -4898,10 +4501,7 @@ time: p.timestamp ? p.timestamp.toDate() : new Date()
 });
 activities.sort((a, b) => b.time - a.time);
 const top = activities.slice(0, 8);
-if (!top.length) {
-container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No recent activity</div>';
-return;
-}
+if (!top.length) { container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No recent activity</div>'; return; }
 container.innerHTML = top.map(a => `
 <div class="recent-activity-item">
 <div class="ra-icon ${a.color}"><i data-lucide="${a.icon}" class="w-4 h-4"></i></div>
@@ -4920,16 +4520,10 @@ container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">Unab
 function updateDashUpcomingExams() {
 const container = document.getElementById('dashUpcomingExams');
 if (!container) return;
-if (!resExamsCache || !resExamsCache.length) {
-container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No upcoming exams</div>';
-return;
-}
+if (!resExamsCache || !resExamsCache.length) { container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No upcoming exams</div>'; return; }
 const today = new Date().toISOString().split('T')[0];
 const upcoming = resExamsCache.filter(e => e.date >= today).sort((a,b) => a.date.localeCompare(b.date)).slice(0, 5);
-if (!upcoming.length) {
-container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No upcoming exams</div>';
-return;
-}
+if (!upcoming.length) { container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No upcoming exams</div>'; return; }
 container.innerHTML = upcoming.map(e => `
 <div class="flex items-center gap-3 p-3 border-b border-slate-100 last:border-0">
 <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -4953,7 +4547,7 @@ if (seconds < 604800) return Math.floor(seconds/86400) + 'd ago';
 return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 }
 // ================================================================
-// NEW: NOTIFICATION SYSTEM
+// NOTIFICATION SYSTEM
 // ================================================================
 function startNotificationsListener() {
 if (!currentUser) return;
@@ -4963,11 +4557,7 @@ notifListener = db.collection('notifications')
 .limit(50)
 .onSnapshot(snap => {
 notificationsCache = [];
-snap.forEach(d => {
-const data = d.data();
-data.id = d.id;
-notificationsCache.push(data);
-});
+snap.forEach(d => { const data = d.data(); data.id = d.id; notificationsCache.push(data); });
 renderNotifications();
 updateNotifBadge();
 }, err => console.error('Notification listener error:', err));
@@ -5044,12 +4634,8 @@ function updateNotifBadge() {
 const badge = document.getElementById('notifBadge');
 if (!badge) return;
 const unread = notificationsCache.filter(n => !n.read).length;
-if (unread > 0) {
-badge.textContent = unread > 99 ? '99+' : unread;
-badge.classList.remove('hidden-badge');
-} else {
-badge.classList.add('hidden-badge');
-}
+if (unread > 0) { badge.textContent = unread > 99 ? '99+' : unread; badge.classList.remove('hidden-badge'); }
+else { badge.classList.add('hidden-badge'); }
 }
 function toggleNotifications(event) {
 if (event) event.stopPropagation();
@@ -5059,64 +4645,31 @@ dd.classList.toggle('open');
 document.addEventListener('click', (e) => {
 const dd = document.getElementById('notifDropdown');
 const btn = document.getElementById('notifBtn');
-if (!dd.contains(e.target) && !btn.contains(e.target)) {
-dd.classList.remove('open');
-}
+if (!dd.contains(e.target) && !btn.contains(e.target)) { dd.classList.remove('open'); }
 });
 async function handleNotifClick(event, id) {
 event.stopPropagation();
 const n = notificationsCache.find(x => x.id === id);
 if (!n) return;
 if (!n.read) {
-try {
-await db.collection('notifications').doc(id).update({ read: true });
-n.read = true;
-renderNotifications();
-updateNotifBadge();
-} catch(e) {}
+try { await db.collection('notifications').doc(id).update({ read: true }); n.read = true; renderNotifications(); updateNotifBadge(); } catch(e) {}
 }
 const dd = document.getElementById('notifDropdown');
 dd.classList.remove('open');
-if (n.type === 'fee' && n.roll) {
-switchTab('feesTab');
-setTimeout(() => {
-const input = document.getElementById('feeRollInput');
-if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); input.focus(); }
-}, 200);
-} else if (n.type === 'penalty' && n.roll) {
-switchTab('penaltyTab');
-setTimeout(() => {
-const input = document.getElementById('penaltySearchRoll');
-if (input) { input.value = n.roll; input.focus(); }
-}, 200);
-} else if (n.type === 'attendance' && n.roll) {
-switchTab('recordsTab');
-setTimeout(() => {
-const input = document.getElementById('indivRollSearch');
-if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); }
-}, 200);
-} else if (n.type === 'student' && n.roll) {
-switchTab('studentsTab');
-setTimeout(() => {
-const input = document.getElementById('studentSearch');
-if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); }
-}, 200);
-} else if (n.type === 'result') {
-switchTab('resultTab');
-}
+if (n.type === 'fee' && n.roll) { switchTab('feesTab'); setTimeout(() => { const input = document.getElementById('feeRollInput'); if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); input.focus(); } }, 200); }
+else if (n.type === 'penalty' && n.roll) { switchTab('penaltyTab'); setTimeout(() => { const input = document.getElementById('penaltySearchRoll'); if (input) { input.value = n.roll; input.focus(); } }, 200); }
+else if (n.type === 'attendance' && n.roll) { switchTab('recordsTab'); setTimeout(() => { const input = document.getElementById('indivRollSearch'); if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); } }, 200); }
+else if (n.type === 'student' && n.roll) { switchTab('studentsTab'); setTimeout(() => { const input = document.getElementById('studentSearch'); if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); } }, 200); }
+else if (n.type === 'result') { switchTab('resultTab'); }
 }
 async function deleteNotification(event, id) {
 event.stopPropagation();
-try {
-await db.collection('notifications').doc(id).delete();
-} catch(e) { console.error('Delete notif error:', e); }
+try { await db.collection('notifications').doc(id).delete(); } catch(e) { console.error('Delete notif error:', e); }
 }
 async function markAllNotificationsRead() {
 try {
 const batch = db.batch();
-notificationsCache.filter(n => !n.read).forEach(n => {
-batch.update(db.collection('notifications').doc(n.id), { read: true });
-});
+notificationsCache.filter(n => !n.read).forEach(n => { batch.update(db.collection('notifications').doc(n.id), { read: true }); });
 await batch.commit();
 } catch(e) { console.error('Mark all read error:', e); }
 }
@@ -5128,6 +4681,56 @@ const batch = db.batch();
 notificationsCache.forEach(n => batch.delete(db.collection('notifications').doc(n.id)));
 await batch.commit();
 } catch(e) { console.error('Clear all error:', e); }
+}
+// ================================================================
+// EDIT INVOICE NOTE FUNCTIONS
+// ================================================================
+async function editInvoiceNote(invoiceNo) {
+if (!invoiceNo) { alert("Invoice not found."); return; }
+try {
+const invSnap = await db.collection('invoices').doc(invoiceNo).get();
+if (!invSnap.exists) { alert("Invoice not found in database."); return; }
+const inv = invSnap.data();
+document.getElementById('editNoteInvoiceKey').value = invoiceNo;
+document.getElementById('editNoteInvoiceNo').textContent = invoiceNo;
+document.getElementById('editNoteTextarea').value = inv.note || '';
+document.getElementById('editInvoiceNoteModal').classList.remove('hidden');
+lucide.createIcons();
+} catch(e) {
+alert("Error: " + e.message);
+}
+}
+function closeEditInvoiceNoteModal() {
+document.getElementById('editInvoiceNoteModal').classList.add('hidden');
+}
+async function saveInvoiceNote() {
+const invoiceNo = document.getElementById('editNoteInvoiceKey').value;
+const note = document.getElementById('editNoteTextarea').value.trim();
+if (!invoiceNo) { alert("Invoice not found."); return; }
+try {
+await db.collection('invoices').doc(invoiceNo).update({
+note: note,
+noteUpdatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+noteUpdatedBy: currentUser ? currentUser.email : 'unknown'
+});
+try {
+const invSnap = await db.collection('invoices').doc(invoiceNo).get();
+if (invSnap.exists) {
+const paymentId = invSnap.data().paymentId;
+if (paymentId) {
+await db.collection('payments').doc(paymentId).update({ note: note });
+}
+}
+} catch(e) { console.warn('Payment note update skipped:', e); }
+alert(note ? "✅ Note saved successfully!" : "🗑️ Note removed.");
+closeEditInvoiceNoteModal();
+if (!document.getElementById('invoiceHistoryTab').classList.contains('hidden')) {
+searchInvoiceHistory();
+}
+createNotification('info', `Invoice Note Updated`, `${invoiceNo} - Note ${note ? 'added/updated' : 'removed'}.`, { invoiceNo });
+} catch(e) {
+alert("Error saving note: " + e.message);
+}
 }
 </script>
 </body>
