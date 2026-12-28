@@ -16,54 +16,16 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
-/* --- EXISTING PRINT STYLES --- */
 @media print {
 body * { visibility: hidden !important; }
 #invoicePreviewModal, #invoicePreviewModal * { visibility: visible !important; }
 #invoicePreviewContent, #invoicePreviewContent * { visibility: visible !important; }
-#invoicePreviewModal {
-position: absolute !important;
-left: 0 !important;
-top: 0 !important;
-width: 100% !important;
-height: auto !important;
-margin: 0 !important;
-padding: 0 !important;
-background: white !important;
-backdrop-filter: none !important;
--webkit-backdrop-filter: none !important;
-overflow: visible !important;
-z-index: 9999 !important;
-}
-#invoicePreviewModal > div {
-position: static !important;
-width: 100% !important;
-max-width: 100% !important;
-max-height: none !important;
-margin: 0 !important;
-padding: 0 !important;
-background: white !important;
-box-shadow: none !important;
-border: none !important;
-}
-#invoicePreviewContent {
-position: absolute !important;
-left: 0 !important;
-top: 0 !important;
-width: 100% !important;
-margin: 0 !important;
-padding: 8mm !important;
-background: white !important;
-color: black !important;
-font-family: 'Noto Sans Bengali', sans-serif !important;
-font-size: 10px !important;
-box-shadow: none !important;
-border: none !important;
-}
+#invoicePreviewModal { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: white !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: visible !important; z-index: 9999 !important; }
+#invoicePreviewModal > div { position: static !important; width: 100% !important; max-width: 100% !important; max-height: none !important; margin: 0 !important; padding: 0 !important; background: white !important; box-shadow: none !important; border: none !important; }
+#invoicePreviewContent { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; margin: 0 !important; padding: 8mm !important; background: white !important; color: black !important; font-family: 'Noto Sans Bengali', sans-serif !important; font-size: 10px !important; box-shadow: none !important; border: none !important; }
 .no-print { display: none !important; }
 @page { size: A4 portrait; margin: 8mm; }
 }
-/* --- ATTENDANCE REPORT PRINT STYLES (PROFESSIONAL B&W) --- */
 @media print {
 @page { size: A4 portrait; margin: 15mm 12mm; }
 body * { visibility: hidden !important; }
@@ -94,196 +56,36 @@ aside, .no-print, #dashboardSection > main > section:not(#attendanceReportTab), 
 .report-date-field { margin-top: 15px !important; text-align: center !important; font-size: 10px !important; }
 .no-data-message { text-align: center !important; padding: 40px !important; color: #666 !important; border: 2px dashed #999 !important; font-size: 12px !important; font-weight: 600 !important; }
 }
-/* ============================================================
-ADMISSION FORM PRINT STYLES — A4 HALF PAGE
-============================================================ */
 @media print {
-@page {
-size: A4 portrait;
-margin: 10mm;
-}
+@page { size: A4 portrait; margin: 10mm; }
 body * { visibility: hidden !important; }
 #admissionFormPrintArea, #admissionFormPrintArea * { visibility: visible !important; }
-#admissionFormPrintArea {
-position: absolute !important;
-left: 0 !important;
-top: 0 !important;
-width: 100% !important;
-height: 135mm !important;
-margin: 0 !important;
-padding: 0 !important;
-background: white !important;
-color: #000 !important;
-overflow: hidden !important;
-}
+#admissionFormPrintArea { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 135mm !important; margin: 0 !important; padding: 0 !important; background: white !important; color: #000 !important; overflow: hidden !important; }
 aside, .no-print, #dashboardSection > main > section:not(#studentsTab), footer, .top-header { display: none !important; }
 }
-.admission-form-sheet {
-width: 190mm;
-height: 135mm;
-margin: 10px auto;
-padding: 8mm 10mm;
-background: white;
-border: 2px solid #1e293b;
-font-family: 'Noto Sans Bengali', Arial, sans-serif;
-color: #000;
-box-sizing: border-box;
-position: relative;
-overflow: hidden;
-}
-.admission-form-sheet .af-cut-line {
-display: none;
-}
+.admission-form-sheet { width: 190mm; height: 135mm; margin: 10px auto; padding: 8mm 10mm; background: white; border: 2px solid #1e293b; font-family: 'Noto Sans Bengali', Arial, sans-serif; color: #000; box-sizing: border-box; position: relative; overflow: hidden; }
+.admission-form-sheet .af-cut-line { display: none; }
 @media print {
-.admission-form-sheet {
-width: 100% !important;
-height: 135mm !important;
-margin: 0 !important;
-border: 1.5px solid #000 !important;
-padding: 6mm 8mm !important;
+.admission-form-sheet { width: 100% !important; height: 135mm !important; margin: 0 !important; border: 1.5px solid #000 !important; padding: 6mm 8mm !important; }
 }
-}
-.af-header {
-text-align: center;
-border-bottom: 2px double #1e293b;
-padding-bottom: 4px;
-margin-bottom: 6px;
-}
-.af-header .af-logo-row {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 8px;
-}
-.af-header .af-logo {
-width: 32px;
-height: 32px;
-background: linear-gradient(135deg, #6366f1, #8b5cf6);
-color: white;
-border-radius: 6px;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 900;
-font-size: 14px;
-}
-.af-header h1 {
-font-size: 16px;
-font-weight: 900;
-margin: 0;
-letter-spacing: 1px;
-color: #1e293b;
-}
-.af-header p {
-font-size: 8.5px;
-margin: 1px 0;
-color: #475569;
-line-height: 1.3;
-}
-.af-title {
-text-align: center;
-background: #1e293b;
-color: white;
-font-size: 12px;
-font-weight: 800;
-letter-spacing: 2px;
-padding: 3px 0;
-margin: 6px -10mm 8px -10mm;
-text-transform: uppercase;
-}
-.af-section-title {
-font-size: 9px;
-font-weight: 800;
-color: #1e293b;
-text-transform: uppercase;
-letter-spacing: 1px;
-border-bottom: 1px solid #1e293b;
-padding: 2px 0;
-margin: 6px 0 4px 0;
-background: #f1f5f9;
-padding-left: 4px;
-}
-.af-grid {
-display: grid;
-grid-template-columns: 1fr 1fr 1fr;
-gap: 2px 10px;
-font-size: 9px;
-}
-.af-grid-2 {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 2px 10px;
-font-size: 9px;
-}
-.af-field {
-display: flex;
-gap: 4px;
-padding: 1.5px 0;
-border-bottom: 1px dotted #94a3b8;
-}
-.af-field .af-label {
-font-weight: 700;
-color: #334155;
-min-width: 60px;
-white-space: nowrap;
-font-size: 8.5px;
-}
-.af-field .af-value {
-color: #0f172a;
-font-weight: 600;
-flex: 1;
-word-break: break-word;
-}
-.af-signatures {
-display: grid;
-grid-template-columns: 1fr 1fr 1fr;
-gap: 10px;
-margin-top: 10px;
-font-size: 8.5px;
-}
-.af-sig-box {
-text-align: center;
-}
-.af-sig-line {
-border-top: 1px solid #000;
-margin-top: 22px;
-padding-top: 2px;
-font-weight: 700;
-}
-.af-footer-note {
-margin-top: 6px;
-text-align: center;
-font-size: 7.5px;
-color: #475569;
-border-top: 1px dashed #94a3b8;
-padding-top: 3px;
-font-style: italic;
-}
-.af-id-badge {
-position: absolute;
-top: 6px;
-left: 8mm;
-background: #1e293b;
-color: white;
-font-size: 8px;
-font-weight: 700;
-padding: 2px 6px;
-border-radius: 3px;
-letter-spacing: 0.5px;
-}
-/* --- NEW: TOP HEADER BAR --- */
-.top-header {
-background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-color: white;
-padding: 12px 20px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-position: sticky;
-top: 0;
-z-index: 40;
-}
+.af-header { text-align: center; border-bottom: 2px double #1e293b; padding-bottom: 4px; margin-bottom: 6px; }
+.af-header .af-logo-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-header .af-logo { width: 32px; height: 32px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; }
+.af-header h1 { font-size: 16px; font-weight: 900; margin: 0; letter-spacing: 1px; color: #1e293b; }
+.af-header p { font-size: 8.5px; margin: 1px 0; color: #475569; line-height: 1.3; }
+.af-title { text-align: center; background: #1e293b; color: white; font-size: 12px; font-weight: 800; letter-spacing: 2px; padding: 3px 0; margin: 6px -10mm 8px -10mm; text-transform: uppercase; }
+.af-section-title { font-size: 9px; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #1e293b; padding: 2px 0; margin: 6px 0 4px 0; background: #f1f5f9; padding-left: 4px; }
+.af-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px 10px; font-size: 9px; }
+.af-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 9px; }
+.af-field { display: flex; gap: 4px; padding: 1.5px 0; border-bottom: 1px dotted #94a3b8; }
+.af-field .af-label { font-weight: 700; color: #334155; min-width: 60px; white-space: nowrap; font-size: 8.5px; }
+.af-field .af-value { color: #0f172a; font-weight: 600; flex: 1; word-break: break-word; }
+.af-signatures { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; font-size: 8.5px; }
+.af-sig-box { text-align: center; }
+.af-sig-line { border-top: 1px solid #000; margin-top: 22px; padding-top: 2px; font-weight: 700; }
+.af-footer-note { margin-top: 6px; text-align: center; font-size: 7.5px; color: #475569; border-top: 1px dashed #94a3b8; padding-top: 3px; font-style: italic; }
+.af-id-badge { position: absolute; top: 6px; left: 8mm; background: #1e293b; color: white; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.5px; }
+.top-header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 40; }
 .top-header .brand { display: flex; align-items: center; gap: 12px; }
 .top-header .brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
 .top-header .brand-text h1 { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: 0.5px; }
@@ -295,7 +97,6 @@ z-index: 40;
 .notif-btn:hover { background: rgba(255,255,255,0.15); transform: scale(1.05); }
 .notif-btn .badge { position: absolute; top: -2px; right: -2px; background: #ef4444; color: white; font-size: 10px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid #1e293b; }
 .notif-btn .badge.hidden-badge { display: none; }
-/* --- NOTIFICATION DROPDOWN --- */
 .notif-dropdown { position: fixed; top: 65px; right: 20px; width: 380px; max-width: calc(100vw - 40px); max-height: 520px; background: white; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); z-index: 100; display: none; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
 .notif-dropdown.open { display: flex; }
 .notif-header { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #f8fafc; }
@@ -323,7 +124,6 @@ z-index: 40;
 .notif-delete:hover { color: #ef4444; background: #fef2f2; }
 .notif-empty { padding: 40px 20px; text-align: center; color: #94a3b8; font-size: 13px; }
 .notif-empty i { margin: 0 auto 8px; display: block; opacity: 0.5; }
-/* --- DASHBOARD CARDS --- */
 .dash-card { background: white; border-radius: 14px; padding: 18px; border: 1px solid #e2e8f0; transition: all 0.2s; position: relative; overflow: hidden; }
 .dash-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-color: #cbd5e1; }
 .dash-card .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -347,9 +147,6 @@ z-index: 40;
 .recent-activity-item .ra-text { font-size: 12px; color: #334155; line-height: 1.4; }
 .recent-activity-item .ra-text strong { color: #0f172a; }
 .recent-activity-item .ra-time { font-size: 10px; color: #94a3b8; margin-top: 2px; }
-/* ============================================================
-SMART SIDEBAR SYSTEM
-============================================================ */
 :root { --sidebar-width-expanded: 260px; --sidebar-width-collapsed: 72px; --sidebar-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); --top-header-height: 64px; }
 aside#mainSidebar { width: var(--sidebar-width-expanded); transition: width var(--sidebar-transition); position: relative; z-index: 30; flex-shrink: 0; overflow-x: hidden; overflow-y: auto; }
 aside#mainSidebar.sidebar-collapsed { width: var(--sidebar-width-collapsed); }
@@ -375,9 +172,6 @@ aside#mainSidebar.sidebar-collapsed nav button[data-tooltip]:hover::after { opac
 .nav-group-title { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1.2px; padding: 10px 12px 4px; margin-top: 6px; transition: opacity 0.2s; }
 aside#mainSidebar nav button.active-nav { background: linear-gradient(90deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05)); color: #a5b4fc; border-left: 3px solid #6366f1; padding-left: calc(12px - 3px); }
 aside#mainSidebar.sidebar-collapsed nav button.active-nav { padding-left: 0; border-left: 3px solid #6366f1; }
-/* ============================================================
-MOBILE RESPONSIVE SIDEBAR
-============================================================ */
 @media (max-width: 768px) {
 aside#mainSidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 85vw; transform: translateX(-100%); transition: transform var(--sidebar-transition); z-index: 40; box-shadow: 4px 0 24px rgba(0,0,0,0.25); padding-top: 12px; }
 aside#mainSidebar.sidebar-open { transform: translateX(0); }
@@ -392,43 +186,47 @@ body.sidebar-open-mobile { overflow: hidden; position: fixed; width: 100%; }
 .top-header .brand-icon { width: 34px; height: 34px; font-size: 15px; }
 .user-chip { display: none; }
 }
-/* ============================================================
-FULLY RESPONSIVE DASHBOARD
-============================================================ */
 @media (max-width: 1280px) { .chart-wrap { height: 220px; } }
 @media (max-width: 1024px) { .dash-card .card-value { font-size: 20px; } .dash-card { padding: 14px; } .chart-wrap { height: 200px; } }
 @media (max-width: 768px) { .dash-card .card-value { font-size: 18px; } .dash-card .card-label { font-size: 10px; } .dash-card .card-sub { font-size: 10px; } .dash-card .card-icon { width: 36px; height: 36px; } .dash-card .card-icon i { width: 18px; height: 18px; } .chart-wrap { height: 220px; } .chart-container h3 { font-size: 13px; } .dash-section-title { font-size: 14px; } }
 @media (max-width: 480px) { .dash-card { padding: 12px; } .dash-card .card-value { font-size: 17px; } .chart-wrap { height: 200px; } main { padding: 12px !important; } }
-/* ============================================================
-RESPONSIVE TABLES
-============================================================ */
 .overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 .overflow-x-auto::-webkit-scrollbar { height: 6px; }
 .overflow-x-auto::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 @media (max-width: 640px) { table { font-size: 11px; } table th, table td { padding: 8px 6px; } table th { font-size: 9px; } }
-/* ============================================================
-RESPONSIVE FORMS
-============================================================ */
 @media (max-width: 640px) { form input, form select, form textarea { font-size: 14px; } .grid-cols-2, .grid-cols-3, .grid-cols-4 { gap: 8px; } }
-/* ============================================================
-NOTIFICATION DROPDOWN RESPONSIVE
-============================================================ */
 @media (max-width: 640px) { .notif-dropdown { width: calc(100vw - 20px); right: 10px; max-height: 70vh; } }
-/* ============================================================
-REDUCED MOTION PREFERENCE
-============================================================ */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-/* ============================================================
-FIX: Prevent horizontal overflow globally
-============================================================ */
 html, body { overflow-x: hidden; max-width: 100%; }
 .tab-content { min-width: 0; max-width: 100%; }
 .invoice-box { max-width: 100%; overflow-x: auto; }
 .chart-wrap canvas { max-width: 100% !important; height: auto !important; }
-/* --- SCREEN STYLES --- */
 .invoice-box { max-width: 210mm; margin: auto; padding: 12px; border: 1px solid #e2e8f0; background: white; }
 .hold-stripe { background: repeating-linear-gradient(45deg, #fef3c7, #fef3c7 10px, #fde68a 10px, #fde68a 20px); }
 #attendanceReportPreview { background: white; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); padding: 40px; margin: 20px auto; max-width: 210mm; min-height: 297mm; font-family: 'Noto Sans Bengali', Arial, sans-serif; color: #000; border: 1px solid #cbd5e1; }
+.qa-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 8px; border: 2px solid transparent;
+  font-weight: 800; font-size: 14px; cursor: pointer; transition: all 0.15s;
+  background: #f1f5f9; color: #64748b;
+}
+.qa-btn:hover { transform: scale(1.08); }
+.qa-btn.qa-present { background: #dcfce7; color: #16a34a; border-color: #16a34a; }
+.qa-btn.qa-late { background: #fef3c7; color: #d97706; border-color: #d97706; }
+.qa-btn.qa-absent { background: #fee2e2; color: #dc2626; border-color: #dc2626; }
+.qa-btn.qa-leave { background: #ede9fe; color: #7c3aed; border-color: #7c3aed; }
+.qa-btn.qa-selected { box-shadow: 0 0 0 3px rgba(99,102,241,0.3); transform: scale(1.1); }
+.qa-row { transition: background 0.2s; }
+.qa-row.qa-row-present { background: #f0fdf4 !important; }
+.qa-row.qa-row-late { background: #fffbeb !important; }
+.qa-row.qa-row-absent { background: #fef2f2 !important; }
+.qa-row.qa-row-leave { background: #f5f3ff !important; }
+.pending-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: #f59e0b; color: white; font-size: 11px; font-weight: 800;
+  border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-['Noto_Sans_Bengali']">
@@ -463,7 +261,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </div>
 <!-- DASHBOARD -->
 <div id="dashboardSection" class="hidden flex-grow flex flex-col">
-<!-- TOP HEADER BAR -->
 <div class="top-header no-print">
 <div class="brand">
 <div class="brand-icon">IC</div>
@@ -492,7 +289,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </button>
 </div>
 </div>
-<!-- Mobile Sidebar Overlay -->
 <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
 <div class="flex flex-grow overflow-hidden">
 <aside id="mainSidebar" class="bg-slate-900 text-white flex flex-col p-4 space-y-2 flex-shrink-0">
@@ -511,14 +307,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <nav class="space-y-1 flex-grow">
 <div class="nav-group">
 <div class="nav-group-title">Main</div>
-<button onclick="switchTab('dashboardTab')" id="btn-dashboardTab" data-tooltip="Dashboard" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium active-nav">
+<button onclick="switchTab('dashboardTab')" id="btn-dashboardTab" data-tooltip="Dashboard" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
 <i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0"></i>
 <span class="nav-label">Dashboard</span>
 </button>
 </div>
 <div class="nav-group">
 <div class="nav-group-title">Attendance</div>
-<button onclick="switchTab('markTab')" id="btn-markTab" data-tooltip="Mark Attendance" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium">
+<button onclick="switchTab('markTab')" id="btn-markTab" data-tooltip="Mark Attendance" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium active-nav">
 <i data-lucide="check-square" class="w-5 h-5 flex-shrink-0"></i>
 <span class="nav-label">Mark Attendance</span>
 </button>
@@ -548,9 +344,10 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <i data-lucide="dollar-sign" class="w-5 h-5 flex-shrink-0"></i>
 <span class="nav-label">Fee Management</span>
 </button>
-<button onclick="switchTab('penaltyTab')" id="btn-penaltyTab" data-tooltip="Penalty Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
+<button onclick="switchTab('penaltyTab')" id="btn-penaltyTab" data-tooltip="Penalty Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden relative">
 <i data-lucide="alert-circle" class="w-5 h-5 flex-shrink-0"></i>
 <span class="nav-label">Penalty Management</span>
+<span id="pendingPenaltyBadge" class="pending-badge hidden" style="margin-left:auto;">0</span>
 </button>
 <button onclick="switchTab('expenseTab')" id="btn-expenseTab" data-tooltip="Expense Management" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
 <i data-lucide="trending-up" class="w-5 h-5 flex-shrink-0"></i>
@@ -588,7 +385,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <div class="main-content-wrapper">
 <main class="p-4 md:p-6 max-w-7xl mx-auto w-full">
 <!-- ============ DASHBOARD TAB ============ -->
-<section id="dashboardTab" class="tab-content space-y-6">
+<section id="dashboardTab" class="tab-content space-y-6 admin-only hidden">
 <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
 <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
 <div class="absolute bottom-0 right-20 w-40 h-40 bg-white/5 rounded-full -mb-20"></div>
@@ -695,6 +492,18 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <section id="markTab" class="tab-content space-y-6 hidden">
 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-slate-800"><i data-lucide="check-square" class="text-indigo-600"></i> Mark Attendance</h2>
+<div class="flex flex-wrap items-center gap-2 mb-4 p-3 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border border-indigo-100">
+<span class="text-sm font-bold text-slate-700 mr-2">🎯 Attendance Mode:</span>
+<button onclick="setAttendanceMode('analogue')" id="btnModeAnalogue" class="px-4 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm transition">📋 Analogue (Classic)</button>
+<button onclick="setAttendanceMode('newbatch')" id="btnModeNewbatch" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">⚡ New-batch (Quick Click)</button>
+<div class="ml-auto text-xs text-slate-500 hidden md:block">
+<span id="modeHintAnalogue">💡 Analogue: Select from dropdown and save</span>
+<span id="modeHintNewbatch" class="hidden">💡 New-batch: One-click ✓/✗/L/Lv, then Save Batch</span>
+</div>
+</div>
+
+<!-- ====== ANALOGUE MODE ====== -->
+<div id="analogueModeView">
 <div class="flex space-x-4 mb-6 border-b border-slate-100 pb-4">
 <button onclick="toggleEntryMode('individual')" id="btnModeInd" class="px-4 py-2 font-semibold text-sm border-b-2 border-indigo-600 text-indigo-600">Individual Entry</button>
 <button onclick="toggleEntryMode('bulk')" id="btnModeBulk" class="px-4 py-2 font-semibold text-sm text-slate-500 border-b-2 border-transparent">Batch Entry</button>
@@ -707,7 +516,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 <div><label class="block text-sm font-medium mb-1">Date</label><input type="date" id="singleDate" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Roll (6 Digits)</label><input type="text" id="singleRoll" maxlength="6" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., 102030"></div>
-<div><label class="block text-sm font-medium mb-1">Status</label><select id="singleStatus" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"><option value="Present">Present</option><option value="Late">Late</option><option value="Absent" selected>Absent</option><option value="Leave">🏖️ Leave (Approved)</option></select></div>
+<div><label class="block text-sm font-medium mb-1">Status</label><select id="singleStatus" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"><option value="Present">Present</option><option value="Late">Late</option><option value="Absent" selected>Absent</option><option value="Leave">Leave (Approved)</option></select></div>
 </div>
 <div class="p-3 bg-slate-50 rounded-lg flex items-center justify-between border border-slate-100 mb-4">
 <span class="text-sm text-slate-500 font-medium">Matched Student:</span>
@@ -728,6 +537,57 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <div class="flex justify-end pt-4"><button onclick="saveBulkAttendance()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg transition">Save Batch</button></div>
 </div>
 </div>
+
+<!-- ====== NEW-BATCH MODE ====== -->
+<div id="newbatchModeView" class="hidden">
+<div class="p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg border border-emerald-200 mb-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 bg-emerald-500 text-white rounded-lg flex items-center justify-center flex-shrink-0">
+<i data-lucide="zap" class="w-5 h-5"></i>
+</div>
+<div>
+<h4 class="font-bold text-emerald-900 mb-1">⚡ Quick Click Attendance</h4>
+<p class="text-xs text-emerald-700">Click <span class="font-bold text-green-700">✓ Present</span>, <span class="font-bold text-rose-700">✗ Absent</span>, <span class="font-bold text-amber-700">L Late</span>, or <span class="font-bold text-purple-700">Lv Leave</span> for each student. Then press <strong>Save All</strong> below.</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div><label class="block text-sm font-medium mb-1">Date</label><input type="date" id="qbDate" onchange="loadQuickBatchStudents()" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
+<div id="qbSessionFilterContainer"><label class="block text-sm font-medium mb-1">Session / Batch</label><select id="qbSessionFilter" onchange="loadQuickBatchStudents()" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"><option value="">-- Choose Session --</option></select></div>
+</div>
+<div class="flex flex-wrap items-center gap-2 mb-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+<span class="text-xs font-bold text-slate-600">Quick Actions:</span>
+<button onclick="setAllQuickStatus('Present')" class="px-3 py-1.5 text-xs font-bold bg-green-100 text-green-700 rounded-lg hover:bg-green-200">✓ All Present</button>
+<button onclick="setAllQuickStatus('Absent')" class="px-3 py-1.5 text-xs font-bold bg-rose-100 text-rose-700 rounded-lg hover:bg-rose-200">✗ All Absent</button>
+<button onclick="setAllQuickStatus('Late')" class="px-3 py-1.5 text-xs font-bold bg-amber-100 text-amber-700 rounded-lg hover:bg-amber-200">L All Late</button>
+<div class="ml-auto flex items-center gap-2">
+<span class="text-xs text-slate-500">Selected:</span>
+<span id="qbSelectedCount" class="text-sm font-bold text-indigo-600">0</span>
+<span class="text-xs text-slate-400">/</span>
+<span id="qbTotalCount" class="text-sm font-bold text-slate-600">0</span>
+</div>
+</div>
+<div class="flex items-center gap-2 p-3 bg-amber-50 rounded-lg border border-amber-200 mb-3 text-xs text-amber-800">
+<i data-lucide="info" class="w-4 h-4 flex-shrink-0"></i>
+<span><strong>Note:</strong> Hold students automatically hidden. Default status: <strong>Absent</strong> (if not marked)</span>
+</div>
+<div id="qbListContainer" class="space-y-2 max-h-[500px] overflow-y-auto pr-1">
+<div class="text-center py-8 text-slate-400 text-sm">Select date and session to load students.</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-3 pt-4 mt-4 border-t border-slate-200">
+<div class="flex items-center gap-3">
+<label class="flex items-center gap-2 text-sm">
+<input type="checkbox" id="qbSendEmails" class="w-4 h-4 text-indigo-600 rounded">
+<span class="text-slate-700">📧 Send emails</span>
+</label>
+</div>
+<button onclick="saveQuickBatchAttendance()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold px-8 py-3 rounded-lg transition shadow-lg flex items-center gap-2">
+<i data-lucide="save" class="w-5 h-5"></i>
+Save All Attendance
+</button>
+</div>
+</div>
+</div>
 </section>
 <!-- STUDENT DATABASE -->
 <section id="studentsTab" class="tab-content space-y-6 hidden">
@@ -735,40 +595,33 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 lg:col-span-2">
 <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><i data-lucide="user-plus" class="text-indigo-600"></i> Add Student</h3>
 <form id="studentForm" class="space-y-4">
-<!-- Row 1: Basic Info -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Full Name <span class="text-rose-500">*</span></label><input type="text" id="studentName" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Roll (6 Digits) <span class="text-rose-500">*</span></label><input type="text" id="studentRoll" required maxlength="6" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 </div>
-<!-- Row 2: Session, DOB, Gender -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 <div><label class="block text-sm font-medium mb-1">Session / Batch <span class="text-rose-500">*</span></label><input type="text" id="studentSession" required placeholder="e.g., 2023-24" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">📅 Date of Birth</label><input type="date" id="studentDOB" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Gender</label><select id="studentGender" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"><option value="">-- Select --</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
 </div>
-<!-- Row 3: Father, Mother, Guardian -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 <div><label class="block text-sm font-medium mb-1">Father's Name</label><input type="text" id="studentFatherName" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Mother's Name</label><input type="text" id="studentMotherName" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Guardian Name</label><input type="text" id="studentGuardianName" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 </div>
-<!-- Row 4: Phones, Email, Village -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 <div><label class="block text-sm font-medium mb-1">📱 Primary Phone (Student)</label><input type="text" id="studentPrimaryPhone" placeholder="01XXXXXXXXX" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Guardian Phone</label><input type="text" id="studentGuardianPhone" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">📧 Email</label><input type="email" id="studentEmail" placeholder="student@example.com" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 </div>
-<!-- Row 5: Village, School/Class -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 <div><label class="block text-sm font-medium mb-1">🏘️ Village / Area</label><input type="text" id="studentVillage" placeholder="e.g., Bhabanipur" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">🏫 School / Class (Current)</label><input type="text" id="studentSchoolClass" placeholder="e.g., HHC High School, Class 9" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 </div>
-<!-- Row 6: Full Address -->
 <div>
 <label class="block text-sm font-medium mb-1">📍 Full Address</label>
 <textarea id="studentAddress" rows="2" placeholder="Full postal address..." class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
 </div>
-<!-- Row 7: Fee, Dates -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 <div><label class="block text-sm font-medium mb-1">💰 Monthly Fee</label><input type="number" id="studentMonthlyFee" value="1500" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div>
@@ -780,7 +633,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <input type="date" id="studentStartDate" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500">
 </div>
 </div>
-<!-- Hold Status -->
 <div class="p-4 bg-amber-50 border border-amber-200 rounded-lg space-y-3">
 <h4 class="text-sm font-bold text-amber-800 flex items-center gap-2"><i data-lucide="pause-circle" class="w-4 h-4"></i> Hold Status (Optional)</h4>
 <div>
@@ -851,7 +703,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <th class="px-4 py-3 text-center font-semibold text-slate-500 uppercase text-xs">Action</th>
 </tr></thead><tbody id="studentTableBody" class="divide-y divide-slate-100"></tbody></table></div>
 </div>
-<!-- ADMISSION FORM PRINT AREA -->
 <div id="admissionFormPrintArea" class="hidden"></div>
 </section>
 <!-- ATTENDANCE HISTORY -->
@@ -1024,7 +875,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <div>
 <label class="block text-sm font-medium mb-1">📝 Note (Optional)</label>
 <textarea id="feeNoteInput" rows="2" maxlength="200" placeholder="e.g., 3 months advance paid, Special discount given..." class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
-<p class="text-[10px] text-slate-400 mt-0.5">এই note টি student এর invoice copy তে দেখা যাবে</p>
+<p class="text-[10px] text-slate-400 mt-0.5">This note will appear on student's invoice copy</p>
 </div>
 <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg transition">Record Payment</button>
 </form>
@@ -1067,7 +918,59 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <section id="penaltyTab" class="tab-content space-y-6 hidden">
 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-slate-800"><i data-lucide="alert-circle" class="text-indigo-600"></i> Penalty Management</h2>
-<p class="text-slate-500 text-sm mb-4">Configure automatic penalties. Penalties are added to monthly dues if not paid or exempted separately.</p>
+<p class="text-slate-500 text-sm mb-4">Auto-generated penalties from attendance are queued here as <strong>Pending</strong>. Once admin approves, they are added to student's due.</p>
+
+<!-- PENDING PENALTIES QUEUE -->
+<div class="bg-gradient-to-r from-amber-50 to-orange-50 p-5 rounded-xl border-2 border-amber-300 mb-6">
+<div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center">
+<i data-lucide="clock" class="w-6 h-6"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-amber-900">⏳ Pending Penalty Queue</h3>
+<p class="text-xs text-amber-700">Approve to add to student's due • Reject to discard</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-amber-900">Total Pending:</span>
+<span id="pendingPenaltyCount" class="pending-badge" style="font-size:14px;min-width:32px;height:32px;">0</span>
+<span class="text-sm font-bold text-amber-900 ml-2">Amount:</span>
+<span id="pendingPenaltyAmount" class="text-lg font-extrabold text-amber-900">৳0</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<button onclick="loadPendingPenalties()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh</button>
+<button onclick="approveAllPendingPenalties()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Approve All</button>
+<button onclick="rejectAllPendingPenalties()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Reject All</button>
+<div class="ml-auto flex items-center gap-2">
+<select id="pendingSessionFilter" onchange="loadPendingPenalties()" class="border px-3 py-1.5 rounded-lg text-xs outline-none focus:ring-2 focus:ring-amber-500">
+<option value="">All Batches</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="min-w-full bg-white divide-y divide-slate-100 text-sm">
+<thead class="bg-amber-100">
+<tr>
+<th class="px-3 py-2 text-left font-bold text-amber-900 text-xs uppercase">#</th>
+<th class="px-3 py-2 text-left font-bold text-amber-900 text-xs uppercase">Date</th>
+<th class="px-3 py-2 text-left font-bold text-amber-900 text-xs uppercase">Roll</th>
+<th class="px-3 py-2 text-left font-bold text-amber-900 text-xs uppercase">Name</th>
+<th class="px-3 py-2 text-left font-bold text-amber-900 text-xs uppercase">Batch</th>
+<th class="px-3 py-2 text-left font-bold text-amber-900 text-xs uppercase">Type</th>
+<th class="px-3 py-2 text-center font-bold text-amber-900 text-xs uppercase">Amount</th>
+<th class="px-3 py-2 text-center font-bold text-amber-900 text-xs uppercase">Actions</th>
+</tr>
+</thead>
+<tbody id="pendingPenaltyBody" class="divide-y divide-slate-100">
+<tr><td colspan="8" class="text-center py-6 text-slate-400">Click Refresh to load.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- BATCH-WISE PENALTY CONFIG -->
 <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100 mb-6">
 <h3 class="text-lg font-bold mb-3 text-indigo-800">Batch-wise Penalty Configuration</h3>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1077,6 +980,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </div>
 <button onclick="savePenaltyConfig()" class="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg transition">Save Configuration</button>
 </div>
+
+<!-- MANUAL PENALTY -->
 <div class="bg-white p-4 rounded-lg border border-slate-200 mb-6">
 <h3 class="text-lg font-bold mb-3 text-slate-800">Add Manual Penalty</h3>
 <form id="manualPenaltyForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -1084,12 +989,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <div><label class="block text-sm font-medium mb-1">Penalty Date</label><input type="date" id="manualPenaltyDate" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Amount (BDT)</label><input type="number" id="manualPenaltyAmount" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div><label class="block text-sm font-medium mb-1">Reason</label><input type="text" id="manualPenaltyReason" placeholder="e.g., Disciplinary" required class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
-<button type="submit" class="md:col-span-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition">Add Penalty</button>
+<button type="submit" class="md:col-span-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition">Add Penalty (Pending Approval)</button>
 </form>
 </div>
+
+<!-- APPROVED PENALTIES - STUDENT SEARCH -->
 <div class="bg-white p-4 rounded-lg border border-slate-200 mb-6">
-<h3 class="text-lg font-bold mb-3 text-slate-800">Student Penalty Ledger</h3>
-<p class="text-slate-500 text-xs mb-3">Search by roll number to view all penalties, record payments, or grant full/partial exemptions.</p>
+<h3 class="text-lg font-bold mb-3 text-slate-800">Student Penalty Ledger (Approved)</h3>
+<p class="text-slate-500 text-xs mb-3">Only approved penalties appear here.</p>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
 <div><label class="block text-sm font-medium mb-1">Roll Number (6 Digits)</label><input type="text" id="penaltySearchRoll" maxlength="6" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></div>
 <div class="flex items-end"><button onclick="searchStudentPenalties()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg transition">Search Penalties</button></div>
@@ -1126,8 +1033,10 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <tbody id="studentPenaltyLedgerBody" class="divide-y divide-slate-100"><tr><td colspan="8" class="text-center py-6 text-slate-400">Search a roll to view penalty ledger.</td></tr></tbody>
 </table></div>
 </div>
+
+<!-- BATCH PENALTY LEDGER -->
 <div class="bg-white p-4 rounded-lg border border-slate-200">
-<h3 class="text-lg font-bold mb-3 text-slate-800">Batch Penalty Ledger</h3>
+<h3 class="text-lg font-bold mb-3 text-slate-800">Batch Penalty Ledger (Approved)</h3>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
 <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Batch</label><select id="penaltyLedgerBatch" class="w-full border px-3 py-1.5 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"></select></div>
 <div><label class="block text-xs font-semibold text-slate-500 uppercase mb-1">From Date</label><input type="date" id="penaltyFromDate" class="w-full border px-3 py-1.5 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"></div>
@@ -1388,9 +1297,43 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <h3 class="text-lg font-bold">Edit Attendance</h3>
 <div><label class="block text-sm font-medium mb-1">Name</label><input type="text" id="editModalName" readonly class="w-full border px-3 py-2 rounded-lg bg-slate-50 text-slate-500"></div>
 <div><label class="block text-sm font-medium mb-1">Roll</label><input type="text" id="editModalRoll" readonly class="w-full border px-3 py-2 rounded-lg bg-slate-50 text-slate-500"></div>
-<div><label class="block text-sm font-medium mb-1">Status</label><select id="editModalStatus" class="w-full border px-3 py-2 rounded-lg"><option value="Present">Present</option><option value="Late">Late</option><option value="Absent">Absent</option><option value="Leave">🏖️ Leave (Approved)</option></select></div>
+<div><label class="block text-sm font-medium mb-1">Status</label><select id="editModalStatus" class="w-full border px-3 py-2 rounded-lg"><option value="Present">Present</option><option value="Late">Late</option><option value="Absent">Absent</option><option value="Leave">Leave (Approved)</option></select></div>
 <input type="hidden" id="editModalDocId">
 <div class="flex justify-end gap-2"><button onclick="closeEditModal()" class="border px-4 py-2 rounded-lg hover:bg-slate-50 font-semibold">Cancel</button><button onclick="saveEditModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold">Save</button></div>
+</div>
+</div>
+<!-- EDIT PENDING PENALTY MODAL -->
+<div id="editPendingPenaltyModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+<div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md space-y-4">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<i data-lucide="edit-3" class="w-5 h-5 text-amber-600"></i> Edit Pending Penalty
+</h3>
+<div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs space-y-1">
+<div class="flex justify-between"><span class="text-slate-500">Student:</span><strong id="editPendName" class="text-slate-800"></strong></div>
+<div class="flex justify-between"><span class="text-slate-500">Roll:</span><strong id="editPendRoll" class="text-slate-800"></strong></div>
+<div class="flex justify-between"><span class="text-slate-500">Date:</span><strong id="editPendDate" class="text-slate-800"></strong></div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Penalty Type</label>
+<select id="editPendType" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-amber-500">
+<option value="Automatic Absence Penalty">Automatic Absence Penalty</option>
+<option value="Automatic Late Penalty">Automatic Late Penalty</option>
+<option value="Manual Penalty">Manual Penalty</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Amount (BDT)</label>
+<input type="number" id="editPendAmount" min="0" step="1" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-amber-500">
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Reason / Note (Optional)</label>
+<input type="text" id="editPendReason" placeholder="e.g., Disciplinary, Late submission" class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-amber-500">
+</div>
+<input type="hidden" id="editPendId">
+<div class="flex justify-end gap-2">
+<button onclick="closeEditPendingPenaltyModal()" class="border px-4 py-2 rounded-lg hover:bg-slate-50 font-semibold">Cancel</button>
+<button onclick="saveEditPendingPenalty()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-semibold">Save Changes</button>
+</div>
 </div>
 </div>
 <div id="editInputterModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
@@ -1697,9 +1640,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <p id="editNoteInvoiceNo" class="font-bold text-slate-800 text-sm"></p>
 </div>
 <div>
-<label class="block text-sm font-medium mb-1">Note (Student Copy তে দেখাবে)</label>
-<textarea id="editNoteTextarea" rows="4" maxlength="200" placeholder="Note লিখুন..." class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
-<p class="text-[10px] text-slate-400 mt-1">সর্বোচ্চ ২০০ অক্ষর। খালি রাখলে note মুছে যাবে।</p>
+<label class="block text-sm font-medium mb-1">Note (Visible on Student Copy)</label>
+<textarea id="editNoteTextarea" rows="4" maxlength="200" placeholder="Write a note..." class="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+<p class="text-[10px] text-slate-400 mt-1">Maximum 200 characters. Leave empty to remove note.</p>
 </div>
 <input type="hidden" id="editNoteInvoiceKey">
 <div class="flex justify-end gap-2">
@@ -1773,7 +1716,417 @@ let dashboardListeners = [];
 let dashboardCharts = {};
 let notificationsCache = [];
 let notifListener = null;
+let pendingPenaltiesCache = [];
 const DASHBOARD_TODAY = new Date().toISOString().split('T')[0];
+
+// ===== ATTENDANCE MODE =====
+let attendanceMode = localStorage.getItem('icc_attendance_mode') || 'analogue';
+function setAttendanceMode(mode) {
+attendanceMode = mode;
+localStorage.setItem('icc_attendance_mode', mode);
+const btnA = document.getElementById('btnModeAnalogue');
+const btnN = document.getElementById('btnModeNewbatch');
+const viewA = document.getElementById('analogueModeView');
+const viewN = document.getElementById('newbatchModeView');
+const hintA = document.getElementById('modeHintAnalogue');
+const hintN = document.getElementById('modeHintNewbatch');
+if (mode === 'analogue') {
+btnA.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+btnN.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+viewA.classList.remove('hidden');
+viewN.classList.add('hidden');
+hintA.classList.remove('hidden');
+hintN.classList.add('hidden');
+} else {
+btnN.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
+btnA.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+viewN.classList.remove('hidden');
+viewA.classList.add('hidden');
+hintN.classList.remove('hidden');
+hintA.classList.add('hidden');
+loadQuickBatchStudents();
+}
+}
+
+// ===== QUICK BATCH ATTENDANCE =====
+let quickBatchSelections = {};
+let quickBatchStudents = [];
+
+async function loadQuickBatchStudents() {
+const date = document.getElementById('qbDate').value;
+const session = document.getElementById('qbSessionFilter').value;
+const container = document.getElementById('qbListContainer');
+if (!date || !session) {
+container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">Select date and session to load students.</div>';
+quickBatchStudents = [];
+quickBatchSelections = {};
+updateQuickBatchCounter();
+return;
+}
+quickBatchStudents = studentsCache.filter(s => s.session === session && !isStudentOnHold(s, date));
+if (!quickBatchStudents.length) {
+container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No active students in this batch for this date.</div>';
+quickBatchSelections = {};
+updateQuickBatchCounter();
+return;
+}
+let existing = {};
+try {
+const snap = await db.collection('attendance').where('date','==',date).where('session','==',session).get();
+snap.forEach(d => { existing[d.data().roll.toString()] = d.data().status; });
+} catch(e) {}
+quickBatchSelections = {};
+quickBatchStudents.forEach(s => {
+quickBatchSelections[s.roll.toString()] = existing[s.roll.toString()] || 'Absent';
+});
+renderQuickBatchList();
+updateQuickBatchCounter();
+}
+
+function renderQuickBatchList() {
+const container = document.getElementById('qbListContainer');
+if (!quickBatchStudents.length) {
+container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No students.</div>';
+return;
+}
+container.innerHTML = quickBatchStudents.map((s, idx) => {
+const roll = s.roll.toString();
+const currentStatus = quickBatchSelections[roll] || 'Absent';
+const rowClass = `qa-row qa-row-${currentStatus.toLowerCase()}`;
+return `
+<div class="qa-row-outer ${rowClass} rounded-lg border border-slate-200 p-2 flex items-center gap-2" data-roll="${roll}">
+<div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center font-bold text-slate-600 text-sm flex-shrink-0">${idx+1}</div>
+<div class="flex-grow min-w-0">
+<div class="font-bold text-slate-800 text-sm truncate">${s.name}</div>
+<div class="text-xs text-slate-500">Roll: ${s.roll}</div>
+</div>
+<div class="flex gap-1 flex-shrink-0">
+<button onclick="setQuickStatus('${roll}','Present',this)" class="qa-btn ${currentStatus==='Present'?'qa-present qa-selected':''}" title="Present">✓</button>
+<button onclick="setQuickStatus('${roll}','Late',this)" class="qa-btn ${currentStatus==='Late'?'qa-late qa-selected':''}" title="Late">L</button>
+<button onclick="setQuickStatus('${roll}','Absent',this)" class="qa-btn ${currentStatus==='Absent'?'qa-absent qa-selected':''}" title="Absent">✗</button>
+<button onclick="setQuickStatus('${roll}','Leave',this)" class="qa-btn ${currentStatus==='Leave'?'qa-leave qa-selected':''}" title="Leave">Lv</button>
+</div>
+</div>
+`;
+}).join('');
+}
+
+function setQuickStatus(roll, status, btn) {
+quickBatchSelections[roll] = status;
+const row = btn.closest('.qa-row-outer');
+if (row) {
+row.className = `qa-row-outer qa-row qa-row-${status.toLowerCase()} rounded-lg border border-slate-200 p-2 flex items-center gap-2`;
+}
+const parent = btn.parentElement;
+parent.querySelectorAll('.qa-btn').forEach(b => b.classList.remove('qa-present','qa-late','qa-absent','qa-leave','qa-selected'));
+btn.classList.add(`qa-${status.toLowerCase()}`, 'qa-selected');
+updateQuickBatchCounter();
+}
+
+function setAllQuickStatus(status) {
+quickBatchStudents.forEach(s => {
+quickBatchSelections[s.roll.toString()] = status;
+});
+renderQuickBatchList();
+updateQuickBatchCounter();
+}
+
+function updateQuickBatchCounter() {
+const selected = Object.keys(quickBatchSelections).length;
+const total = quickBatchStudents.length;
+const el1 = document.getElementById('qbSelectedCount');
+const el2 = document.getElementById('qbTotalCount');
+if (el1) el1.textContent = selected;
+if (el2) el2.textContent = total;
+}
+
+// ===== DUPLICATE PENALTY CHECK =====
+async function hasPendingPenaltyForDateRollType(date, roll, type) {
+try {
+const snap = await db.collection('pendingPenalties')
+.where('date','==',date)
+.where('roll','==',roll.toString())
+.where('type','==',type)
+.where('status','==','Pending')
+.limit(1)
+.get();
+return !snap.empty;
+} catch(e) { console.error('Duplicate check error:', e); return false; }
+}
+
+async function saveQuickBatchAttendance() {
+const date = document.getElementById('qbDate').value;
+const session = document.getElementById('qbSessionFilter').value;
+if (!date || !session) { alert("Select date and session."); return; }
+if (!quickBatchStudents.length) { alert("No students loaded."); return; }
+const shouldEmail = document.getElementById('qbSendEmails').checked;
+if (shouldEmail && !confirm(`Send ${quickBatchStudents.length} emails?`)) return;
+const batch = db.batch();
+const emailQueue = [];
+let presentCount = 0, lateCount = 0, absentCount = 0, leaveCount = 0;
+let penaltyQueuedCount = 0;
+let duplicateSkipped = 0;
+for (const s of quickBatchStudents) {
+const roll = s.roll.toString();
+const status = quickBatchSelections[roll] || 'Absent';
+batch.set(db.collection('attendance').doc(`${date}_${roll}`), {
+date, roll, name: s.name, session: s.session, status,
+markedBy: currentUser.uid, markedByEmail: currentUser.email,
+timestamp: firebase.firestore.FieldValue.serverTimestamp()
+});
+if (shouldEmail && s.email && status !== 'Leave') emailQueue.push({ student: s, status });
+if (status === 'Present') presentCount++;
+else if (status === 'Late') lateCount++;
+else if (status === 'Absent') absentCount++;
+else if (status === 'Leave') leaveCount++;
+if ((status === "Absent" || status === "Late") && status !== "Leave") {
+const config = penaltyConfigCache[s.session];
+if (config) {
+const penaltyAmount = status === "Absent" ? (config.penaltyPerAbsence || 0) : (config.penaltyPerLate || 0);
+if (penaltyAmount > 0) {
+const penaltyType = status === "Absent" ? "Automatic Absence Penalty" : "Automatic Late Penalty";
+const alreadyExists = await hasPendingPenaltyForDateRollType(date, s.roll, penaltyType);
+if (alreadyExists) {
+duplicateSkipped++;
+} else {
+const penId = `PENDING_${date}_${roll}_${status}_${Date.now()}_${Math.random().toString(36).substr(2,5)}`;
+batch.set(db.collection('pendingPenalties').doc(penId), {
+id: penId, date, roll: s.roll, name: s.name, session: s.session,
+type: penaltyType, amount: penaltyAmount,
+status: "Pending",
+createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+createdBy: currentUser.email
+});
+penaltyQueuedCount++;
+}
+}
+}
+}
+}
+try {
+await batch.commit();
+let sent = 0;
+if (shouldEmail) {
+for (const item of emailQueue) {
+if (await sendAttendanceEmail(item.student, date, item.status)) sent++;
+await new Promise(r => setTimeout(r, 400));
+}
+}
+let msg = `✅ Saved! ${quickBatchStudents.length} attendance records.\n📧 Emails: ${sent}/${emailQueue.length}\n⏳ Penalties queued: ${penaltyQueuedCount}`;
+if (duplicateSkipped > 0) msg += `\n⚠️ ${duplicateSkipped} duplicate penalties skipped (already pending for same date)`;
+alert(msg);
+createNotification('attendance', `Batch Attendance: ${session}`, `Date: ${date} — P:${presentCount} L:${lateCount} A:${absentCount} Lv:${leaveCount}`, { session, date, present: presentCount, late: lateCount, absent: absentCount, leave: leaveCount });
+refreshPendingPenaltyBadge();
+quickBatchSelections = {};
+loadQuickBatchStudents();
+} catch(e) { alert("Error: " + e.message); }
+}
+
+// ===== PENDING PENALTIES SYSTEM =====
+async function loadPendingPenalties() {
+const sessionFilter = document.getElementById('pendingSessionFilter').value;
+const tbody = document.getElementById('pendingPenaltyBody');
+tbody.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-slate-400">Loading...</td></tr>';
+try {
+let query = db.collection('pendingPenalties').where('status','==','Pending');
+const snap = await query.get();
+pendingPenaltiesCache = [];
+snap.forEach(d => {
+const data = d.data();
+data.id = d.id;
+if (!sessionFilter || data.session === sessionFilter) pendingPenaltiesCache.push(data);
+});
+pendingPenaltiesCache.sort((a,b) => (a.date||'').localeCompare(b.date||'') || (a.roll||'').localeCompare(b.roll||''));
+renderPendingPenalties();
+} catch(e) {
+console.error(e);
+tbody.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-red-500">Error loading.</td></tr>';
+}
+}
+
+function renderPendingPenalties() {
+const tbody = document.getElementById('pendingPenaltyBody');
+if (!pendingPenaltiesCache.length) {
+tbody.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-slate-400">✅ No pending penalties.</td></tr>';
+document.getElementById('pendingPenaltyCount').textContent = '0';
+document.getElementById('pendingPenaltyAmount').textContent = '৳0';
+return;
+}
+let totalAmount = 0;
+tbody.innerHTML = pendingPenaltiesCache.map((p, i) => {
+totalAmount += (p.amount || 0);
+let typeBadge = '';
+if (p.type.includes('Late')) typeBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">Late</span>';
+else if (p.type.includes('Absent')) typeBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-100 text-rose-800">Absent</span>';
+else typeBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 text-indigo-800">Manual</span>';
+const reasonText = p.reason ? `<div class="text-[10px] text-slate-500 italic truncate max-w-[120px]" title="${escapeHtml(p.reason)}">${escapeHtml(p.reason)}</div>` : '';
+return `<tr class="hover:bg-amber-50/50">
+<td class="px-3 py-2 text-xs font-bold text-amber-700">#${i+1}</td>
+<td class="px-3 py-2 text-xs">${p.date}</td>
+<td class="px-3 py-2 font-bold text-sm">${p.roll}</td>
+<td class="px-3 py-2 text-sm">${p.name}${reasonText}</td>
+<td class="px-3 py-2 text-xs text-slate-500">${p.session}</td>
+<td class="px-3 py-2">${typeBadge}</td>
+<td class="px-3 py-2 text-center font-bold text-rose-600">৳${p.amount}</td>
+<td class="px-3 py-2 text-center space-x-1 whitespace-nowrap">
+<button onclick="openEditPendingPenaltyModal('${p.id}')" class="bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold px-2 py-1 rounded transition" title="Edit">✎ Edit</button>
+<button onclick="approveSinglePendingPenalty('${p.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold px-2 py-1 rounded transition">✓ Approve</button>
+<button onclick="rejectSinglePendingPenalty('${p.id}')" class="bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-1 rounded transition">✗ Reject</button>
+</td>
+</tr>`;
+}).join('');
+document.getElementById('pendingPenaltyCount').textContent = pendingPenaltiesCache.length;
+document.getElementById('pendingPenaltyAmount').textContent = '৳' + totalAmount.toLocaleString();
+}
+
+// ===== EDIT PENDING PENALTY =====
+function openEditPendingPenaltyModal(id) {
+const p = pendingPenaltiesCache.find(x => x.id === id);
+if (!p) return;
+document.getElementById('editPendId').value = p.id;
+document.getElementById('editPendName').textContent = p.name;
+document.getElementById('editPendRoll').textContent = p.roll;
+document.getElementById('editPendDate').textContent = p.date;
+document.getElementById('editPendType').value = p.type || 'Manual Penalty';
+document.getElementById('editPendAmount').value = p.amount || 0;
+document.getElementById('editPendReason').value = p.reason || '';
+document.getElementById('editPendingPenaltyModal').classList.remove('hidden');
+lucide.createIcons();
+}
+
+function closeEditPendingPenaltyModal() {
+document.getElementById('editPendingPenaltyModal').classList.add('hidden');
+}
+
+async function saveEditPendingPenalty() {
+const id = document.getElementById('editPendId').value;
+const newType = document.getElementById('editPendType').value;
+const newAmount = parseFloat(document.getElementById('editPendAmount').value);
+const newReason = document.getElementById('editPendReason').value.trim();
+if (!newAmount || newAmount < 0) { alert("Enter a valid amount."); return; }
+try {
+await db.collection('pendingPenalties').doc(id).update({
+type: newType,
+amount: newAmount,
+reason: newReason || null,
+editedAt: firebase.firestore.FieldValue.serverTimestamp(),
+editedBy: currentUser.email
+});
+alert("✅ Pending penalty updated successfully.");
+closeEditPendingPenaltyModal();
+loadPendingPenalties();
+refreshPendingPenaltyBadge();
+} catch(e) {
+alert("Error: " + e.message);
+}
+}
+
+async function approveSinglePendingPenalty(id) {
+const p = pendingPenaltiesCache.find(x => x.id === id);
+if (!p) return;
+if (!confirm(`Approve ৳${p.amount} penalty for ${p.name} (${p.roll})?`)) return;
+try {
+await db.collection('pendingPenalties').doc(id).update({
+status: 'Approved',
+approvedAt: firebase.firestore.FieldValue.serverTimestamp(),
+approvedBy: currentUser.email
+});
+await db.collection('penalties').doc(id.replace('PENDING_','')).set({
+date: p.date, roll: p.roll, name: p.name, session: p.session,
+type: p.type, amount: p.amount, reason: p.reason || null,
+paidAmount: 0, exemptedAmount: 0, dueAmount: p.amount,
+status: "Unpaid",
+approvedFrom: 'pending',
+timestamp: firebase.firestore.FieldValue.serverTimestamp()
+});
+createNotification('penalty', `Penalty Approved: ${p.name}`, `৳${p.amount} ${p.type.toLowerCase()} approved for ${p.date}.`, { roll: p.roll, amount: p.amount });
+alert('✅ Penalty approved & added to student due.');
+loadPendingPenalties();
+refreshPendingPenaltyBadge();
+} catch(e) { alert("Error: " + e.message); }
+}
+
+async function rejectSinglePendingPenalty(id) {
+const p = pendingPenaltiesCache.find(x => x.id === id);
+if (!p) return;
+if (!confirm(`Reject ৳${p.amount} penalty for ${p.name}? It will be removed.`)) return;
+try {
+await db.collection('pendingPenalties').doc(id).update({
+status: 'Rejected',
+rejectedAt: firebase.firestore.FieldValue.serverTimestamp(),
+rejectedBy: currentUser.email
+});
+createNotification('penalty', `Penalty Rejected: ${p.name}`, `৳${p.amount} ${p.type.toLowerCase()} rejected for ${p.date}.`, { roll: p.roll, amount: p.amount });
+alert('✅ Penalty rejected & removed.');
+loadPendingPenalties();
+refreshPendingPenaltyBadge();
+} catch(e) { alert("Error: " + e.message); }
+}
+
+async function approveAllPendingPenalties() {
+if (!pendingPenaltiesCache.length) { alert("No pending penalties."); return; }
+if (!confirm(`Approve ALL ${pendingPenaltiesCache.length} pending penalties? Total: ৳${pendingPenaltiesCache.reduce((s,p)=>s+p.amount,0)}`)) return;
+const batch = db.batch();
+const totalAmount = pendingPenaltiesCache.reduce((s,p)=>s+p.amount,0);
+pendingPenaltiesCache.forEach(p => {
+batch.update(db.collection('pendingPenalties').doc(p.id), {
+status: 'Approved',
+approvedAt: firebase.firestore.FieldValue.serverTimestamp(),
+approvedBy: currentUser.email
+});
+batch.set(db.collection('penalties').doc(p.id.replace('PENDING_','')), {
+date: p.date, roll: p.roll, name: p.name, session: p.session,
+type: p.type, amount: p.amount, reason: p.reason || null,
+paidAmount: 0, exemptedAmount: 0, dueAmount: p.amount,
+status: "Unpaid",
+approvedFrom: 'pending',
+timestamp: firebase.firestore.FieldValue.serverTimestamp()
+});
+});
+try {
+await batch.commit();
+createNotification('penalty', `Bulk Penalty Approved`, `${pendingPenaltiesCache.length} penalties totaling ৳${totalAmount} approved.`, { amount: totalAmount });
+alert(`✅ ${pendingPenaltiesCache.length} penalties approved!`);
+loadPendingPenalties();
+refreshPendingPenaltyBadge();
+} catch(e) { alert("Error: " + e.message); }
+}
+
+async function rejectAllPendingPenalties() {
+if (!pendingPenaltiesCache.length) { alert("No pending penalties."); return; }
+if (!confirm(`Reject ALL ${pendingPenaltiesCache.length} pending penalties? This cannot be undone.`)) return;
+const batch = db.batch();
+pendingPenaltiesCache.forEach(p => {
+batch.update(db.collection('pendingPenalties').doc(p.id), {
+status: 'Rejected',
+rejectedAt: firebase.firestore.FieldValue.serverTimestamp(),
+rejectedBy: currentUser.email
+});
+});
+try {
+await batch.commit();
+createNotification('penalty', `Bulk Penalty Rejected`, `${pendingPenaltiesCache.length} penalties rejected.`, {});
+alert(`✅ ${pendingPenaltiesCache.length} penalties rejected.`);
+loadPendingPenalties();
+refreshPendingPenaltyBadge();
+} catch(e) { alert("Error: " + e.message); }
+}
+
+async function refreshPendingPenaltyBadge() {
+try {
+const snap = await db.collection('pendingPenalties').where('status','==','Pending').get();
+const count = snap.size;
+let total = 0;
+snap.forEach(d => { total += (d.data().amount || 0); });
+const badge = document.getElementById('pendingPenaltyBadge');
+if (badge) {
+badge.textContent = count;
+if (count > 0) badge.classList.remove('hidden');
+else badge.classList.add('hidden');
+}
+} catch(e) { console.error('Badge refresh error:', e); }
+}
+
 // ================================================================
 // SMART SIDEBAR SYSTEM
 // ================================================================
@@ -1899,8 +2252,13 @@ const role = await getUserRole(user.uid);
 currentUserRole = role;
 setupDashboardForRole(role);
 await syncCache();
-if (role === 'admin') { syncInputters(); syncMonthlyEarnings(); loadAllPenaltyConfigs(); }
+if (role === 'admin') { syncInputters(); syncMonthlyEarnings(); loadAllPenaltyConfigs(); refreshPendingPenaltyBadge(); }
+if (role === 'inputter') {
+switchTab('markTab');
+setAttendanceMode('newbatch');
+} else {
 initDashboard();
+}
 startNotificationsListener();
 updateUserHeader();
 } else {
@@ -1928,7 +2286,7 @@ if (todayDate) todayDate.textContent = new Date().toLocaleDateString('en-GB', { 
 function initIcons() { lucide.createIcons(); }
 function setDefaultDates() {
 const today = new Date().toISOString().split('T')[0];
-['singleDate','bulkDate','historyStartDate','historyEndDate','statsStartDate','statsEndDate','logStartDate','logEndDate','feeDateInput','studentStartDate','studentJoiningDate','manualPenaltyDate','expenseDate','penaltyFromDate','collectionFromDate','collectionToDate','expenseFromDate','expenseToDate','editStudentJoiningDate','editStudentStartDate','crFromDate','crToDate'].forEach(id => {
+['singleDate','bulkDate','qbDate','historyStartDate','historyEndDate','statsStartDate','statsEndDate','logStartDate','logEndDate','feeDateInput','studentStartDate','studentJoiningDate','manualPenaltyDate','expenseDate','penaltyFromDate','collectionFromDate','collectionToDate','expenseFromDate','expenseToDate','editStudentJoiningDate','editStudentStartDate','crFromDate','crToDate'].forEach(id => {
 const el = document.getElementById(id); if (el) el.value = today;
 });
 const cm = new Date().toISOString().substring(0, 7);
@@ -2032,7 +2390,11 @@ function setupDashboardForRole(role) {
 document.getElementById('loginSection').classList.add('hidden'); document.getElementById('dashboardSection').classList.remove('hidden');
 document.getElementById('userRoleBadge').textContent = role;
 document.querySelectorAll('.admin-only').forEach(el => role === 'admin' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+if (role === 'inputter') {
+switchTab('markTab');
+} else {
 switchTab('dashboardTab');
+}
 initSidebarState();
 }
 function switchTab(tabId) {
@@ -2045,6 +2407,10 @@ const activeBtn = document.getElementById(`btn-${tabId}`);
 if (activeBtn) { activeBtn.classList.add('bg-slate-800', 'active-nav'); }
 if (tabId === 'resultTab' && resultReady) loadResultData();
 if (tabId === 'dashboardTab') refreshDashboard();
+if (tabId === 'penaltyTab') { loadPendingPenalties(); }
+if (tabId === 'markTab') {
+setAttendanceMode(attendanceMode);
+}
 if (isMobileView) { closeMobileSidebar(); }
 setTimeout(() => { resizeAllCharts(); }, 100);
 const mainEl = document.querySelector('.main-content-wrapper > main');
@@ -2061,9 +2427,10 @@ updateDashBatchChart();
 }
 function updateDropdowns() {
 const sorted = Array.from(sessionsCache).sort();
-['historySessionFilter','statsSession','inputterSessionAssign','feeBatchFilter','penaltyBatchSelect','penaltyLedgerBatch','collectionBatch','crBatchFilter'].forEach(id => {
+['historySessionFilter','statsSession','inputterSessionAssign','feeBatchFilter','penaltyBatchSelect','penaltyLedgerBatch','collectionBatch','crBatchFilter','pendingSessionFilter'].forEach(id => {
 const el = document.getElementById(id); if (!el) return;
-el.innerHTML = id.includes('history') ? '<option value="">All Sessions</option>' : '<option value="">-- Select Batch --</option>';
+const isAll = id.includes('history') || id === 'pendingSessionFilter';
+el.innerHTML = isAll ? '<option value="">All Batches</option>' : '<option value="">-- Select Batch --</option>';
 sorted.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; el.appendChild(o); });
 });
 const arBatch = document.getElementById('arBatchSelect');
@@ -2071,12 +2438,18 @@ if(arBatch) {
 arBatch.innerHTML = '<option value="">All Batches</option>';
 sorted.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; arBatch.appendChild(o); });
 }
-const bf = document.getElementById('bulkSessionFilter'), bc = document.getElementById('bulkSessionFilterContainer');
+['bulkSessionFilter','qbSessionFilter'].forEach(bfId => {
+const bf = document.getElementById(bfId);
+const bcId = bfId === 'bulkSessionFilter' ? 'bulkSessionFilterContainer' : 'qbSessionFilterContainer';
+const bc = document.getElementById(bcId);
 if (!bf || !bc) return;
 bf.innerHTML = '<option value="">-- Choose Session --</option>';
 if (currentUserRole === 'inputter' && currentUserAssignedSession) {
-bc.classList.add('hidden'); const o = document.createElement('option'); o.value = currentUserAssignedSession; o.textContent = currentUserAssignedSession; o.selected = true; bf.appendChild(o); bf.disabled = true; loadStudentsForBulkMarking();
+bc.classList.add('hidden'); const o = document.createElement('option'); o.value = currentUserAssignedSession; o.textContent = currentUserAssignedSession; o.selected = true; bf.appendChild(o); bf.disabled = true;
+if (bfId === 'bulkSessionFilter') loadStudentsForBulkMarking();
+else loadQuickBatchStudents();
 } else { bc.classList.remove('hidden'); bf.disabled = false; sorted.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; bf.appendChild(o); }); }
+});
 }
 let entryMode = 'individual';
 function toggleEntryMode(mode) {
@@ -2110,31 +2483,44 @@ if (!date || roll.length !== 6) { alert("Provide valid date and roll."); return;
 const m = studentsCache.find(s => s.roll.toString() === roll.toString()); if (!m) { alert("Roll not found."); return; }
 if (currentUserRole === 'inputter' && currentUserAssignedSession && m.session !== currentUserAssignedSession) { alert("Access Blocked."); return; }
 if (isStudentOnHold(m, date)) {
-if (!confirm(`⚠️ Student "${m.name}" is currently ON HOLD on ${date}.
-Attendance for held students is normally not recorded.
-Do you still want to mark attendance?`)) return;
+if (!confirm(`⚠️ Student "${m.name}" is currently ON HOLD on ${date}.\nAttendance for held students is normally not recorded.\nDo you still want to mark attendance?`)) return;
 }
 try {
 await db.collection('attendance').doc(`${date}_${roll}`).set({ date, roll, name: m.name, session: m.session, status, markedBy: currentUser.uid, markedByEmail: currentUser.email, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-if ((status === "Absent" || status === "Late") && status !== "Leave") await addAutomaticPenalty(m, date, status);
+if ((status === "Absent" || status === "Late") && status !== "Leave") {
+await queuePendingPenalty(m, date, status);
+}
 const sent = await sendAttendanceEmail(m, date, status);
 alert(sent ? "Saved & email sent!" : "Saved!");
 if (status === 'Absent' || status === 'Late') {
 createNotification('attendance', `${m.name} marked ${status}`, `${m.name} (${m.session}) was marked ${status.toLowerCase()} on ${date}.`, { roll: m.roll, date, status });
 }
+refreshPendingPenaltyBadge();
 singleRollInput.value = ""; liveStudentName.textContent = "Type a valid 6-digit roll..."; liveStudentName.className = "font-bold text-slate-500 text-lg";
 } catch(e) { alert("Error: " + e.message); }
 }
-async function addAutomaticPenalty(student, date, status) {
-if (isStudentOnHold(student, date)) return;
-const config = penaltyConfigCache[student.session]; if (!config) return;
+async function queuePendingPenalty(student, date, status) {
+if (isStudentOnHold(student, date)) return { skipped: false, duplicate: false };
+const config = penaltyConfigCache[student.session]; if (!config) return { skipped: false, duplicate: false };
 const penaltyAmount = status === "Absent" ? (config.penaltyPerAbsence || 0) : (config.penaltyPerLate || 0);
-if (penaltyAmount <= 0) return;
+if (penaltyAmount <= 0) return { skipped: false, duplicate: false };
 const penaltyType = status === "Absent" ? "Automatic Absence Penalty" : "Automatic Late Penalty";
+// CHECK DUPLICATE
+const alreadyExists = await hasPendingPenaltyForDateRollType(date, student.roll, penaltyType);
+if (alreadyExists) {
+return { skipped: true, duplicate: true };
+}
 try {
-await db.collection('penalties').doc(`${date}_${student.roll}_${status}_${Date.now()}`).set({ date, roll: student.roll, name: student.name, session: student.session, type: penaltyType, amount: penaltyAmount, paidAmount: 0, exemptedAmount: 0, dueAmount: penaltyAmount, status: "Unpaid", timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-createNotification('penalty', `Auto Penalty: ${student.name}`, `৳${penaltyAmount} ${status.toLowerCase()} penalty added for ${date}.`, { roll: student.roll, amount: penaltyAmount, date });
-} catch(e) { console.error("Auto penalty failed:", e); }
+const penId = `PENDING_${date}_${student.roll}_${status}_${Date.now()}_${Math.random().toString(36).substr(2,5)}`;
+await db.collection('pendingPenalties').doc(penId).set({
+id: penId, date, roll: student.roll, name: student.name, session: student.session,
+type: penaltyType, amount: penaltyAmount,
+status: "Pending",
+createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+createdBy: currentUser.email
+});
+return { skipped: false, duplicate: false };
+} catch(e) { console.error("Queue pending penalty failed:", e); return { skipped: false, duplicate: false }; }
 }
 async function loadStudentsForBulkMarking() {
 const date = document.getElementById('bulkDate').value, session = document.getElementById('bulkSessionFilter').value, c = document.getElementById('bulkMarkingTableBody');
@@ -2153,7 +2539,7 @@ c.innerHTML = "";
 let heldCount = heldStudents.length;
 currentlyMarkingSessionStudents.forEach(s => {
 const st = existing[s.roll.toString()] || "Absent";
-c.innerHTML += `<tr class="hover:bg-slate-50/50"><td class="px-6 py-4 font-semibold">${s.roll}</td><td class="px-6 py-4 font-medium">${s.name}</td><td class="px-6 py-4 text-center"><select data-roll="${s.roll}" class="bulk-status-select border rounded-lg px-3 py-1 bg-white font-medium"><option value="Present" ${st==='Present'?'selected':''}>Present</option><option value="Late" ${st==='Late'?'selected':''}>Late</option><option value="Absent" ${st==='Absent'?'selected':''}>Absent</option><option value="Leave" ${st==='Leave'?'selected':''}>🏖️ Leave</option></select></td></tr>`;
+c.innerHTML += `<tr class="hover:bg-slate-50/50"><td class="px-6 py-4 font-semibold">${s.roll}</td><td class="px-6 py-4 font-medium">${s.name}</td><td class="px-6 py-4 text-center"><select data-roll="${s.roll}" class="bulk-status-select border rounded-lg px-3 py-1 bg-white font-medium"><option value="Present" ${st==='Present'?'selected':''}>Present</option><option value="Late" ${st==='Late'?'selected':''}>Late</option><option value="Absent" ${st==='Absent'?'selected':''}>Absent</option><option value="Leave" ${st==='Leave'?'selected':''}>Leave</option></select></td></tr>`;
 });
 if (heldCount > 0) {
 c.innerHTML += `<tr class="bg-amber-50"><td colspan="3" class="px-6 py-3 text-center text-amber-700 text-xs font-semibold">⏸️ ${heldCount} student(s) on HOLD are hidden from this list</td></tr>`;
@@ -2166,6 +2552,28 @@ const selects = document.querySelectorAll('.bulk-status-select'); if (!selects.l
 const shouldEmail = document.getElementById('bulkSendEmails').checked;
 const batch = db.batch(); const emailQueue = [];
 let presentCount = 0, lateCount = 0, absentCount = 0, leaveCount = 0;
+let penaltyQueuedCount = 0, duplicateSkipped = 0;
+// First, pre-check all duplicates
+const duplicateChecks = {};
+for (const sel of selects) {
+const roll = sel.getAttribute('data-roll'), status = sel.value;
+if ((status === "Absent" || status === "Late") && status !== "Leave") {
+const s = currentlyMarkingSessionStudents.find(x => x.roll.toString() === roll.toString());
+if (s) {
+const config = penaltyConfigCache[s.session];
+if (config) {
+const penaltyAmount = status === "Absent" ? (config.penaltyPerAbsence || 0) : (config.penaltyPerLate || 0);
+if (penaltyAmount > 0) {
+const penaltyType = status === "Absent" ? "Automatic Absence Penalty" : "Automatic Late Penalty";
+const key = `${date}_${roll}_${penaltyType}`;
+if (!(key in duplicateChecks)) {
+duplicateChecks[key] = await hasPendingPenaltyForDateRollType(date, s.roll, penaltyType);
+}
+}
+}
+}
+}
+}
 selects.forEach(sel => {
 const roll = sel.getAttribute('data-roll'), status = sel.value, s = currentlyMarkingSessionStudents.find(x => x.roll.toString() === roll.toString());
 if (s) {
@@ -2180,7 +2588,22 @@ const config = penaltyConfigCache[s.session];
 if (config) {
 const penaltyAmount = status === "Absent" ? (config.penaltyPerAbsence || 0) : (config.penaltyPerLate || 0);
 if (penaltyAmount > 0) {
-batch.set(db.collection('penalties').doc(`${date}_${roll}_${status}_${Date.now()}`), { date, roll: s.roll, name: s.name, session: s.session, type: status === "Absent" ? "Automatic Absence Penalty" : "Automatic Late Penalty", amount: penaltyAmount, paidAmount: 0, exemptedAmount: 0, dueAmount: penaltyAmount, status: "Unpaid", timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+const penaltyType = status === "Absent" ? "Automatic Absence Penalty" : "Automatic Late Penalty";
+const key = `${date}_${roll}_${penaltyType}`;
+if (duplicateChecks[key]) {
+duplicateSkipped++;
+} else {
+const penId = `PENDING_${date}_${roll}_${status}_${Date.now()}_${Math.random().toString(36).substr(2,5)}`;
+batch.set(db.collection('pendingPenalties').doc(penId), {
+id: penId, date, roll: s.roll, name: s.name, session: s.session,
+type: penaltyType, amount: penaltyAmount,
+status: "Pending",
+createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+createdBy: currentUser.email
+});
+penaltyQueuedCount++;
+duplicateChecks[key] = true; // mark as used to prevent duplicates within same batch
+}
 }
 }
 }
@@ -2191,12 +2614,14 @@ try {
 await batch.commit();
 let sent = 0;
 for (const item of emailQueue) { if (await sendAttendanceEmail(item.student, date, item.status)) sent++; await new Promise(r => setTimeout(r, 400)); }
-alert(`Saved! Emails: ${sent}/${emailQueue.length}`);
-createNotification('attendance', `Batch Attendance: ${session}`, `Date: ${date} — Present: ${presentCount}, Late: ${lateCount}, Absent: ${absentCount}, Leave: ${leaveCount}`, { session, date, present: presentCount, late: lateCount, absent: absentCount, leave: leaveCount });
+let msg = `Saved! Emails: ${sent}/${emailQueue.length}\n⏳ Penalties queued: ${penaltyQueuedCount}`;
+if (duplicateSkipped > 0) msg += `\n⚠️ ${duplicateSkipped} duplicate penalties skipped`;
+alert(msg);
+createNotification('attendance', `Batch Attendance: ${session}`, `Date: ${date} — P:${presentCount} L:${lateCount} A:${absentCount} Lv:${leaveCount}`, { session, date, present: presentCount, late: lateCount, absent: absentCount, leave: leaveCount });
+refreshPendingPenaltyBadge();
 document.getElementById('bulkSessionFilter').value = ""; loadStudentsForBulkMarking();
 } catch(e) { alert("Error: " + e.message); }
 }
-// ============ UPDATED: STUDENT FORM WITH NEW FIELDS ============
 document.getElementById('studentForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 const name = document.getElementById('studentName').value.trim();
@@ -2212,7 +2637,6 @@ const status = document.getElementById('studentStatus').value;
 const holdFromDate = status === 'Hold' ? document.getElementById('studentHoldFrom').value : null;
 const holdToDate = status === 'Hold' ? (document.getElementById('studentHoldTo').value || null) : null;
 const holdReason = status === 'Hold' ? document.getElementById('studentHoldReason').value.trim() : null;
-// NEW FIELDS
 const dateOfBirth = document.getElementById('studentDOB').value || null;
 const gender = document.getElementById('studentGender').value || null;
 const fatherName = document.getElementById('studentFatherName').value.trim() || null;
@@ -2221,7 +2645,6 @@ const primaryPhone = document.getElementById('studentPrimaryPhone').value.trim()
 const village = document.getElementById('studentVillage').value.trim() || null;
 const schoolClass = document.getElementById('studentSchoolClass').value.trim() || null;
 const address = document.getElementById('studentAddress').value.trim() || null;
-
 if (roll.length !== 6 || isNaN(roll)) { alert("Roll must be 6 digits."); return; }
 if (!joiningDate) { alert("Joining Date is required."); return; }
 if (!startDate) { alert("Cycle Start Date is required."); return; }
@@ -2243,7 +2666,6 @@ document.getElementById('studentStatus').value = 'Active';
 toggleHoldFields();
 } catch(err) { alert("Error: " + err.message); }
 });
-// ============ END UPDATED STUDENT FORM ============
 function handleExcelUpload() {
 const file = document.getElementById('excelFile').files[0]; if (!file) { alert("Select a file."); return; }
 const reader = new FileReader();
@@ -2266,7 +2688,6 @@ const status = (row.Status || row.status || 'Active').toString().trim();
 const holdFromDate = (row.HoldFrom || row.holdfrom || '').toString().trim().slice(0,10) || null;
 const holdToDate = (row.HoldTo || row.holdto || '').toString().trim().slice(0,10) || null;
 const holdReason = (row.HoldReason || row.holdreason || '').toString().trim() || null;
-// NEW FIELDS
 const dateOfBirth = (row.DOB || row.dob || row.DateOfBirth || row.dateofbirth || '').toString().trim().slice(0,10) || null;
 const gender = (row.Gender || row.gender || '').toString().trim() || null;
 const fatherName = (row.FatherName || row.fathername || row.Father || row.father || '').toString().trim() || null;
@@ -2275,7 +2696,6 @@ const primaryPhone = (row.PrimaryPhone || row.primaryphone || row.StudentPhone |
 const village = (row.Village || row.village || row.Area || row.area || '').toString().trim() || null;
 const schoolClass = (row.SchoolClass || row.schoolclass || row.School || row.school || '').toString().trim() || null;
 const address = (row.Address || row.address || '').toString().trim() || null;
-
 if (name && roll.length === 6 && session) {
 batch.set(db.collection('students').doc(roll), {
 name: name.toString().trim(), roll, session, monthlyFee, joiningDate, startDate,
@@ -2361,9 +2781,6 @@ const sorted = [...studentsCache].sort((a, b) => parseInt(a.roll) - parseInt(b.r
 doc.autoTable({ startY: 35, head: [['Roll','Name','Session','Village','Phone','Status','Fee']], body: sorted.map(s => [s.roll, s.name, s.session, s.village || '-', s.primaryPhone || s.guardianPhone || '-', s.status || 'Active', `${s.monthlyFee ?? 1500}`]), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } });
 doc.save("ICC_Students.pdf");
 }
-// ================================================================
-// ADMISSION FORM PRINT — A4 HALF PAGE
-// ================================================================
 function printAdmissionForm(roll) {
 const student = studentsCache.find(s => s.roll.toString() === roll.toString());
 if (!student) { alert("Student not found."); return; }
@@ -2373,7 +2790,6 @@ setTimeout(() => { window.print(); }, 200);
 function printAdmissionFormFromEdit() {
 const roll = document.getElementById('editStudentRoll').value;
 if (!roll) { alert("Save student first."); return; }
-// Use the current form values to build the student object
 const student = {
 roll: roll,
 name: document.getElementById('editStudentName').value.trim(),
@@ -2401,13 +2817,10 @@ const area = document.getElementById('admissionFormPrintArea');
 const dob = s.dateOfBirth ? new Date(s.dateOfBirth).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : '-';
 const joining = s.joiningDate ? new Date(s.joiningDate).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : '-';
 const today = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'long', year:'numeric' });
-
 const field = (label, value) => `<div class="af-field"><span class="af-label">${label}:</span><span class="af-value">${value || '________________'}</span></div>`;
-
 area.innerHTML = `
 <div class="admission-form-sheet">
 <div class="af-id-badge">ID: ${s.roll}</div>
-<div class="af-photo-box">Data<br>Has been uploaded</div>
 <div class="af-header">
 <div class="af-logo-row">
 <div class="af-logo">IC</div>
@@ -2420,7 +2833,6 @@ area.innerHTML = `
 </div>
 </div>
 <div class="af-title">Student Admission Form</div>
-
 <div class="af-section-title">Personal Information</div>
 <div class="af-grid">
 ${field("Full Name", s.name)}
@@ -2430,13 +2842,11 @@ ${field("Date of Birth", dob)}
 ${field("Gender", s.gender)}
 ${field("Blood Group", s.bloodGroup || '-')}
 </div>
-
 <div class="af-section-title">Academic Information</div>
 <div class="af-grid-2">
 ${field("Current School/Class", s.schoolClass)}
 ${field("Monthly Fee", '৳' + (s.monthlyFee ?? 1500))}
 </div>
-
 <div class="af-section-title">Contact & Address</div>
 <div class="af-grid">
 ${field("Primary Phone", s.primaryPhone)}
@@ -2450,14 +2860,12 @@ ${field("Joining Date", joining)}
 <div class="af-grid-2" style="margin-top:2px;">
 <div class="af-field" style="grid-column: span 2;"><span class="af-label">Full Address:</span><span class="af-value">${s.address || '________________'}</span></div>
 </div>
-
 <div class="af-section-title">Guardian / Parent Information</div>
 <div class="af-grid">
 ${field("Father's Name", s.fatherName)}
 ${field("Mother's Name", s.motherName)}
 ${field("Guardian Name", s.guardianName)}
 </div>
-
 <div class="af-signatures">
 <div class="af-sig-box"><div class="af-sig-line">Student's Signature</div></div>
 <div class="af-sig-box"><div class="af-sig-line">Guardian's Signature</div></div>
@@ -2470,9 +2878,6 @@ Admission Date: ${today} &nbsp;|&nbsp; Form ID: ICC-AF-${s.roll} &nbsp;|&nbsp; S
 `;
 area.classList.remove('hidden');
 }
-// ================================================================
-// END ADMISSION FORM PRINT
-// ================================================================
 async function queryAttendanceRecords() {
 const start = document.getElementById('historyStartDate').value, end = document.getElementById('historyEndDate').value, session = document.getElementById('historySessionFilter').value, c = document.getElementById('historyTableBody');
 if (!start || !end) { alert("Select dates."); return; }
@@ -2489,7 +2894,7 @@ const c = document.getElementById('historyTableBody'); c.innerHTML = "";
 if (!queriedRecords.length) { c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">No records.</td></tr>'; return; }
 queriedRecords.forEach((r, i) => {
 let badge = r.status === "Late" ? "bg-amber-100 text-amber-800" : r.status === "Absent" ? "bg-rose-100 text-rose-800" : r.status === "Leave" ? "bg-purple-100 text-purple-800" : "bg-green-100 text-green-800";
-const statusText = r.status === "Leave" ? "🏖️ Leave (Approved)" : r.status;
+const statusText = r.status === "Leave" ? "Leave (Approved)" : r.status;
 const student = studentsCache.find(s => s.roll.toString() === r.roll.toString());
 const holdFlag = student && isStudentOnHold(student, r.date) ? ' <span class="text-[10px] text-amber-600 font-bold">⏸️HOLD</span>' : '';
 c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3 font-semibold">${r.roll}</td><td class="px-4 py-3 font-medium">${r.name}${holdFlag}</td><td class="px-4 py-3 text-slate-500">${r.session}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${badge}">${statusText}</span></td><td class="px-4 py-3 text-center space-x-1"><button onclick="openEditModal('${r.id}','${r.name}','${r.roll}','${r.status}')" class="text-indigo-600 text-xs font-semibold">Edit</button><button onclick="deleteAttendanceRecord('${r.id}',${i})" class="text-rose-600 text-xs font-semibold">Del</button></td></tr>`;
@@ -2531,7 +2936,7 @@ indivQueriedRecords.sort((a, b) => b.date.localeCompare(a.date)); tb.innerHTML =
 if (!indivQueriedRecords.length) { tb.innerHTML = '<tr><td colspan="2" class="text-center py-6 text-slate-400">No records.</td></tr>'; return; }
 indivQueriedRecords.forEach(r => {
 let badge = r.status === "Late" ? "bg-amber-100 text-amber-800" : r.status === "Absent" ? "bg-rose-100 text-rose-800" : r.status === "Leave" ? "bg-purple-100 text-purple-800" : "bg-green-100 text-green-800";
-const statusText = r.status === "Leave" ? "🏖️ Leave (Approved)" : r.status;
+const statusText = r.status === "Leave" ? "Leave (Approved)" : r.status;
 const holdFlag = isStudentOnHold(indivSelectedStudent, r.date) ? ' <span class="text-[10px] text-amber-600 font-bold">⏸️HOLD</span>' : '';
 tb.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium">${r.date}${holdFlag}</td><td class="px-6 py-4"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${badge}">${statusText}</span></td></tr>`;
 });
@@ -2655,9 +3060,7 @@ const collectedBy = document.getElementById('feeCollectedBy').value;
 const note = document.getElementById('feeNoteInput').value.trim();
 if (!feeSelectedStudent) { alert("Match a student first."); return; }
 if (feeType === 'Tuition Fee' && isMonthInHoldPeriod(feeSelectedStudent, month)) {
-if (!confirm(`⚠️ Student "${feeSelectedStudent.name}" is ON HOLD for ${month}.
-Normally no tuition fee applies during hold period.
-Do you still want to record this payment?`)) return;
+if (!confirm(`⚠️ Student "${feeSelectedStudent.name}" is ON HOLD for ${month}.\nNormally no tuition fee applies during hold period.\nDo you still want to record this payment?`)) return;
 }
 let status = "Paid";
 if (feeType === "Tuition Fee") { const fee = feeSelectedStudent.monthlyFee ?? 1500; status = amount >= fee ? "Paid" : amount > 0 ? "Partial" : "Unpaid"; }
@@ -2966,12 +3369,20 @@ const roll = document.getElementById('manualPenaltyRoll').value.trim(), date = d
 if (roll.length !== 6) { alert("Invalid roll."); return; }
 const student = studentsCache.find(s => s.roll.toString() === roll.toString()); if (!student) { alert("Student not found."); return; }
 try {
-await db.collection('penalties').doc(`${date}_${roll}_Manual_${Date.now()}`).set({ date, roll, name: student.name, session: student.session, type: "Manual Penalty", reason, amount, paidAmount: 0, exemptedAmount: 0, dueAmount: amount, status: "Unpaid", timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-alert("Manual penalty added!");
-createNotification('penalty', `New Penalty: ${student.name}`, `৳${amount} penalty added — ${reason}`, { roll: student.roll, amount, reason, date });
+const penId = `PENDING_${date}_${roll}_Manual_${Date.now()}_${Math.random().toString(36).substr(2,5)}`;
+await db.collection('pendingPenalties').doc(penId).set({
+id: penId, date, roll, name: student.name, session: student.session,
+type: "Manual Penalty", reason, amount,
+status: "Pending",
+createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+createdBy: currentUser.email
+});
+alert("✅ Manual penalty added to pending queue!\nAdmin approval required.");
+createNotification('penalty', `New Manual Penalty: ${student.name}`, `৳${amount} — ${reason} (Pending Approval)`, { roll: student.roll, amount, reason, date });
 document.getElementById('manualPenaltyForm').reset();
 const expenseDateEl = document.getElementById('expenseDate');
 if (expenseDateEl) expenseDateEl.value = new Date().toISOString().split('T')[0];
+refreshPendingPenaltyBadge();
 } catch(e) { alert("Error: " + e.message); }
 });
 async function searchStudentPenalties() {
@@ -3539,8 +3950,7 @@ function openEditInputterModal(uid, email, session) { document.getElementById('e
 function closeEditInputterModal() { document.getElementById('editInputterModal').classList.add('hidden'); }
 async function saveEditInputter() { const uid = document.getElementById('editInputterUid').value, newSession = document.getElementById('editInputterSession').value, newPass = document.getElementById('editInputterPassword').value.trim(); const cached = inputtersCache.find(u => u.uid === uid); const oldPassword = cached ? (cached.password || '') : ''; const email = cached ? cached.email : ''; if (!newSession) { alert("Select batch."); return; } try { if (newPass && newPass !== oldPassword) { if (!oldPassword) { alert("No old password. Delete and recreate."); return; } let app; try { app = firebase.initializeApp(firebaseConfig, "TempApp"); } catch(e) { app = firebase.app("TempApp"); } const creds = await app.auth().signInWithEmailAndPassword(email, oldPassword); await creds.user.updatePassword(newPass); await app.auth().signOut(); } let update = { assignedSession: newSession }; if (newPass) update.password = newPass; await db.collection('users').doc(uid).update(update); alert("Updated."); closeEditInputterModal(); } catch(e) { alert("Error: " + e.message); } }
 async function deleteInputter(uid) { if (!confirm("Delete inputter?")) return; try { await db.collection('users').doc(uid).delete(); alert("Deleted."); } catch(e) { alert("Error: " + e.message); } }
-async function queryActivityLogs() { const start = document.getElementById('logStartDate').value, end = document.getElementById('logEndDate').value, email = document.getElementById('logInputterFilter').value, c = document.getElementById('logsTableBody'); if (!start || !end) { alert("Select dates."); return; } c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Loading...</td></tr>'; try { const snap = await db.collection('attendance').where('date','>=',start).where('date','<=',end).get(); let logs = []; snap.forEach(d => { const data = d.data(); if (!email || data.markedByEmail === email) logs.push(data); }); logs.sort((a, b) => { const tA = a.timestamp ? a.timestamp.toDate() : new Date(a.date); const tB = b.timestamp ? b.timestamp.toDate() : new Date(b.date); return tB - tA; }); c.innerHTML = ""; if (!logs.length) { c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">No logs.</td></tr>'; return; } logs.forEach(l => { const time = l.timestamp ? l.timestamp.toDate().toLocaleString() : 'Legacy'; let badge = l.status === "Late" ? "bg-amber-100 text-amber-800" : l.status === "Absent" ? "bg-rose-100 text-rose-800" : l.status === "Leave" ? "bg-purple-100 text-purple-800" : "bg-green-100 text-green-800"; const statusText = l.status === "Leave" ? "🏖️ Leave" : l.status; c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${time}</td><td class="px-4 py-3 font-semibold">${l.markedByEmail || 'Admin'}</td><td class="px-4 py-3">${l.date}</td><td class="px-4 py-3 font-semibold">${l.roll} - ${l.name}</td><td class="px-4 py-3 text-slate-500">${l.session}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${badge}">${statusText}</span></td></tr>`; }); } catch(e) { alert("Error: " + e.message); } }
-// ============ UPDATED: OPEN EDIT STUDENT MODAL WITH NEW FIELDS ============
+async function queryActivityLogs() { const start = document.getElementById('logStartDate').value, end = document.getElementById('logEndDate').value, email = document.getElementById('logInputterFilter').value, c = document.getElementById('logsTableBody'); if (!start || !end) { alert("Select dates."); return; } c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Loading...</td></tr>'; try { const snap = await db.collection('attendance').where('date','>=',start).where('date','<=',end).get(); let logs = []; snap.forEach(d => { const data = d.data(); if (!email || data.markedByEmail === email) logs.push(data); }); logs.sort((a, b) => { const tA = a.timestamp ? a.timestamp.toDate() : new Date(a.date); const tB = b.timestamp ? b.timestamp.toDate() : new Date(b.date); return tB - tA; }); c.innerHTML = ""; if (!logs.length) { c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">No logs.</td></tr>'; return; } logs.forEach(l => { const time = l.timestamp ? l.timestamp.toDate().toLocaleString() : 'Legacy'; let badge = l.status === "Late" ? "bg-amber-100 text-amber-800" : l.status === "Absent" ? "bg-rose-100 text-rose-800" : l.status === "Leave" ? "bg-purple-100 text-purple-800" : "bg-green-100 text-green-800"; const statusText = l.status === "Leave" ? "Leave" : l.status; c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${time}</td><td class="px-4 py-3 font-semibold">${l.markedByEmail || 'Admin'}</td><td class="px-4 py-3">${l.date}</td><td class="px-4 py-3 font-semibold">${l.roll} - ${l.name}</td><td class="px-4 py-3 text-slate-500">${l.session}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${badge}">${statusText}</span></td></tr>`; }); } catch(e) { alert("Error: " + e.message); } }
 function openEditStudentModal(roll) {
 const s = studentsCache.find(x => x.roll.toString() === roll.toString());
 if (!s) return;
@@ -3557,7 +3967,6 @@ document.getElementById('editStudentStatus').value = s.status || 'Active';
 document.getElementById('editStudentHoldFrom').value = s.holdFromDate || '';
 document.getElementById('editStudentHoldTo').value = s.holdToDate || '';
 document.getElementById('editStudentHoldReason').value = s.holdReason || '';
-// NEW FIELDS
 document.getElementById('editStudentDOB').value = s.dateOfBirth || '';
 document.getElementById('editStudentGender').value = s.gender || '';
 document.getElementById('editStudentFatherName').value = s.fatherName || '';
@@ -3570,9 +3979,7 @@ toggleEditHoldFields();
 document.getElementById('editStudentModal').classList.remove('hidden');
 lucide.createIcons();
 }
-// ============ END OPEN EDIT STUDENT MODAL ============
 function closeEditStudentModal() { document.getElementById('editStudentModal').classList.add('hidden'); }
-// ============ UPDATED: SAVE EDIT STUDENT WITH NEW FIELDS ============
 async function saveEditStudent() {
 const roll = document.getElementById('editStudentRoll').value;
 const name = document.getElementById('editStudentName').value.trim();
@@ -3587,7 +3994,6 @@ const status = document.getElementById('editStudentStatus').value;
 const holdFromDate = status === 'Hold' ? (document.getElementById('editStudentHoldFrom').value || null) : null;
 const holdToDate = status === 'Hold' ? (document.getElementById('editStudentHoldTo').value || null) : null;
 const holdReason = status === 'Hold' ? (document.getElementById('editStudentHoldReason').value.trim() || null) : null;
-// NEW FIELDS
 const dateOfBirth = document.getElementById('editStudentDOB').value || null;
 const gender = document.getElementById('editStudentGender').value || null;
 const fatherName = document.getElementById('editStudentFatherName').value.trim() || null;
@@ -3596,7 +4002,6 @@ const primaryPhone = document.getElementById('editStudentPrimaryPhone').value.tr
 const village = document.getElementById('editStudentVillage').value.trim() || null;
 const schoolClass = document.getElementById('editStudentSchoolClass').value.trim() || null;
 const address = document.getElementById('editStudentAddress').value.trim() || null;
-
 if (!name || !session || !joiningDate || isNaN(monthlyFee) || !startDate) { alert("Fill all required fields."); return; }
 if (status === 'Hold' && !holdFromDate) { alert("Hold From date is required when status is Hold."); return; }
 try {
@@ -3612,7 +4017,6 @@ alert("Updated & synced.");
 closeEditStudentModal();
 } catch(e) { alert("Error: " + e.message); }
 }
-// ============ END SAVE EDIT STUDENT ============
 async function openInvoicePreview(paymentId, invoiceNo = null) {
 try {
 const paySnap = await db.collection('payments').doc(paymentId).get();
@@ -4269,9 +4673,6 @@ if (preview.classList.contains('hidden') || !preview.innerHTML.trim()) { alert("
 window.print();
 }
 window.addEventListener('DOMContentLoaded', () => { toggleARFilters(); });
-// ================================================================
-// DASHBOARD FUNCTIONS
-// ================================================================
 function initDashboard() {
 const listeners = [];
 listeners.push(db.collection('students').onSnapshot(() => { updateDashStudentStats(); updateDashBatchChart(); }));
@@ -4546,9 +4947,6 @@ if (seconds < 86400) return Math.floor(seconds/3600) + 'h ago';
 if (seconds < 604800) return Math.floor(seconds/86400) + 'd ago';
 return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 }
-// ================================================================
-// NOTIFICATION SYSTEM
-// ================================================================
 function startNotificationsListener() {
 if (!currentUser) return;
 if (notifListener) return;
@@ -4682,9 +5080,6 @@ notificationsCache.forEach(n => batch.delete(db.collection('notifications').doc(
 await batch.commit();
 } catch(e) { console.error('Clear all error:', e); }
 }
-// ================================================================
-// EDIT INVOICE NOTE FUNCTIONS
-// ================================================================
 async function editInvoiceNote(invoiceNo) {
 if (!invoiceNo) { alert("Invoice not found."); return; }
 try {
