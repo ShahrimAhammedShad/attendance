@@ -116,6 +116,7 @@ aside, .no-print, #dashboardSection > main > section:not(#studentsTab), footer, 
 .notif-icon.student { background: #fef3c7; color: #d97706; }
 .notif-icon.result { background: #ede9fe; color: #7c3aed; }
 .notif-icon.info { background: #e0e7ff; color: #4f46e5; }
+.notif-icon.request { background: #fef3c7; color: #d97706; }
 .notif-content { flex-grow: 1; min-width: 0; }
 .notif-title { font-size: 13px; font-weight: 600; color: #0f172a; margin: 0 0 2px 0; }
 .notif-msg { font-size: 12px; color: #475569; margin: 0 0 4px 0; line-height: 1.4; }
@@ -205,10 +206,10 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .hold-stripe { background: repeating-linear-gradient(45deg, #fef3c7, #fef3c7 10px, #fde68a 10px, #fde68a 20px); }
 #attendanceReportPreview { background: white; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); padding: 40px; margin: 20px auto; max-width: 210mm; min-height: 297mm; font-family: 'Noto Sans Bengali', Arial, sans-serif; color: #000; border: 1px solid #cbd5e1; }
 .qa-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: 8px; border: 2px solid transparent;
-  font-weight: 800; font-size: 14px; cursor: pointer; transition: all 0.15s;
-  background: #f1f5f9; color: #64748b;
+display: inline-flex; align-items: center; justify-content: center;
+width: 36px; height: 36px; border-radius: 8px; border: 2px solid transparent;
+font-weight: 800; font-size: 14px; cursor: pointer; transition: all 0.15s;
+background: #f1f5f9; color: #64748b;
 }
 .qa-btn:hover { transform: scale(1.08); }
 .qa-btn.qa-present { background: #dcfce7; color: #16a34a; border-color: #16a34a; }
@@ -222,10 +223,65 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .qa-row.qa-row-absent { background: #fef2f2 !important; }
 .qa-row.qa-row-leave { background: #f5f3ff !important; }
 .pending-badge {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
-  background: #f59e0b; color: white; font-size: 11px; font-weight: 800;
-  border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+display: inline-flex; align-items: center; justify-content: center;
+min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+background: #f59e0b; color: white; font-size: 11px; font-weight: 800;
+border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+.request-card {
+border: 1px solid #e2e8f0;
+border-radius: 12px;
+padding: 16px;
+transition: all 0.2s;
+background: white;
+}
+.request-card:hover {
+box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+border-color: #cbd5e1;
+}
+.request-card.pending {
+border-left: 4px solid #f59e0b;
+background: linear-gradient(to right, #fffbeb 0%, white 30%);
+}
+.request-card.approved {
+border-left: 4px solid #10b981;
+background: linear-gradient(to right, #ecfdf5 0%, white 30%);
+}
+.request-card.rejected {
+border-left: 4px solid #ef4444;
+background: linear-gradient(to right, #fef2f2 0%, white 30%);
+}
+.status-pill {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 4px 10px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+.status-pill.pending { background: #fef3c7; color: #92400e; }
+.status-pill.approved { background: #dcfce7; color: #166534; }
+.status-pill.rejected { background: #fee2e2; color: #991b1b; }
+.type-pill {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 4px 10px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 700;
+}
+.type-pill.leave { background: #dbeafe; color: #1e40af; }
+.type-pill.late { background: #fed7aa; color: #9a3412; }
+.hold-warning {
+background: repeating-linear-gradient(45deg, #fef3c7, #fef3c7 10px, #fde68a 10px, #fde68a 20px);
+border: 2px solid #f59e0b;
+padding: 12px;
+border-radius: 8px;
+margin: 8px 0;
 }
 </style>
 </head>
@@ -336,6 +392,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <button onclick="switchTab('studentsTab')" id="btn-studentsTab" data-tooltip="Student Database" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden">
 <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
 <span class="nav-label">Student Database</span>
+</button>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Requests</div>
+<button onclick="switchTab('requestsTab')" id="btn-requestsTab" data-tooltip="Leave/Late Requests" class="admin-only w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition font-medium hidden relative">
+<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0"></i>
+<span class="nav-label">Leave/Late Requests</span>
+<span id="pendingRequestsBadge" class="pending-badge hidden" style="margin-left:auto;">0</span>
 </button>
 </div>
 <div class="nav-group">
@@ -501,7 +565,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <span id="modeHintNewbatch" class="hidden">💡 New-batch: One-click ✓/✗/L/Lv, then Save Batch</span>
 </div>
 </div>
-
 <!-- ====== ANALOGUE MODE ====== -->
 <div id="analogueModeView">
 <div class="flex space-x-4 mb-6 border-b border-slate-100 pb-4">
@@ -522,6 +585,16 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <span class="text-sm text-slate-500 font-medium">Matched Student:</span>
 <span id="liveStudentName" class="font-bold text-indigo-600 text-lg">Type a valid 6-digit roll...</span>
 </div>
+<div id="pendingRequestWarning" class="hidden hold-warning">
+<div class="flex items-start gap-3">
+<i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5"></i>
+<div class="flex-grow">
+<p class="font-bold text-amber-900 text-sm">⚠️ Pending Leave/Late Request Found!</p>
+<p class="text-xs text-amber-800 mt-1" id="pendingRequestDetails"></p>
+<p class="text-xs text-amber-700 mt-1 italic">Please review the request in "Leave/Late Requests" tab before marking attendance manually.</p>
+</div>
+</div>
+</div>
 <button onclick="saveIndividualAttendance()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg transition shadow-sm">Save Record</button>
 </div>
 <div id="bulkEntryView" class="space-y-4 hidden">
@@ -531,13 +604,12 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </div>
 <div class="flex items-center gap-2 p-3 bg-amber-50 rounded-lg border border-amber-200 mb-2 text-xs text-amber-800">
 <i data-lucide="info" class="w-4 h-4 flex-shrink-0"></i>
-<span><strong>Note:</strong> Students on <strong>Hold</strong> are automatically hidden from this list and cannot be marked.</span>
+<span><strong>Note:</strong> Students on <strong>Hold</strong> or with <strong>Pending Requests</strong> are automatically hidden from this list.</span>
 </div>
 <div class="overflow-x-auto mt-4"><table class="min-w-full bg-white divide-y divide-slate-100"><thead class="bg-slate-50"><tr><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Roll</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Name</th><th class="px-6 py-3 text-center text-xs font-semibold text-slate-500 uppercase">Status</th></tr></thead><tbody id="bulkMarkingTableBody" class="divide-y divide-slate-100"><tr><td colspan="3" class="text-center py-6 text-slate-400">Select date and session.</td></tr></tbody></table></div>
 <div class="flex justify-end pt-4"><button onclick="saveBulkAttendance()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg transition">Save Batch</button></div>
 </div>
 </div>
-
 <!-- ====== NEW-BATCH MODE ====== -->
 <div id="newbatchModeView" class="hidden">
 <div class="p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg border border-emerald-200 mb-4">
@@ -569,7 +641,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </div>
 <div class="flex items-center gap-2 p-3 bg-amber-50 rounded-lg border border-amber-200 mb-3 text-xs text-amber-800">
 <i data-lucide="info" class="w-4 h-4 flex-shrink-0"></i>
-<span><strong>Note:</strong> Hold students automatically hidden. Default status: <strong>Absent</strong> (if not marked)</span>
+<span><strong>Note:</strong> Hold students and students with pending requests are automatically hidden. Default status: <strong>Absent</strong> (if not marked)</span>
 </div>
 <div id="qbListContainer" class="space-y-2 max-h-[500px] overflow-y-auto pr-1">
 <div class="text-center py-8 text-slate-400 text-sm">Select date and session to load students.</div>
@@ -586,6 +658,72 @@ html, body { overflow-x: hidden; max-width: 100%; }
 Save All Attendance
 </button>
 </div>
+</div>
+</div>
+</section>
+<!-- LEAVE/LATE REQUESTS TAB -->
+<section id="requestsTab" class="tab-content space-y-6 hidden">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+<h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-slate-800">
+<i data-lucide="file-text" class="text-indigo-600"></i>
+Leave/Late Requests Management
+</h2>
+<p class="text-slate-500 text-sm mb-4">
+Manage student leave and late attendance requests. Approved requests will automatically update attendance records.
+</p>
+<!-- Filters -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 p-4 bg-slate-50 rounded-lg border border-slate-100">
+<div>
+<label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status</label>
+<select id="requestStatusFilter" onchange="loadLeaveLateRequests()" class="w-full border px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+<option value="pending">Pending</option>
+<option value="approved">Approved</option>
+<option value="rejected">Rejected</option>
+<option value="all">All</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Type</label>
+<select id="requestTypeFilter" onchange="loadLeaveLateRequests()" class="w-full border px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+<option value="all">All Types</option>
+<option value="leave">Leave</option>
+<option value="late">Late</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Batch</label>
+<select id="requestBatchFilter" onchange="loadLeaveLateRequests()" class="w-full border px-3 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+<option value="">All Batches</option>
+</select>
+</div>
+<div class="flex items-end">
+<button onclick="loadLeaveLateRequests()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition text-sm">
+Refresh
+</button>
+</div>
+</div>
+<!-- Summary Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+<div class="p-4 bg-amber-50 border border-amber-200 rounded-lg text-center">
+<p class="text-xs text-amber-600 font-semibold uppercase">Pending</p>
+<p id="pendingCount" class="text-2xl font-bold text-amber-700">0</p>
+</div>
+<div class="p-4 bg-green-50 border border-green-200 rounded-lg text-center">
+<p class="text-xs text-green-600 font-semibold uppercase">Approved</p>
+<p id="approvedCount" class="text-2xl font-bold text-green-700">0</p>
+</div>
+<div class="p-4 bg-rose-50 border border-rose-200 rounded-lg text-center">
+<p class="text-xs text-rose-600 font-semibold uppercase">Rejected</p>
+<p id="rejectedCount" class="text-2xl font-bold text-rose-700">0</p>
+</div>
+<div class="p-4 bg-indigo-50 border border-indigo-200 rounded-lg text-center">
+<p class="text-xs text-indigo-600 font-semibold uppercase">Total</p>
+<p id="totalCount" class="text-2xl font-bold text-indigo-700">0</p>
+</div>
+</div>
+<!-- Requests List -->
+<div id="requestsListContainer" class="space-y-4">
+<div class="text-center py-8 text-slate-400">Loading requests...</div>
 </div>
 </div>
 </section>
@@ -919,8 +1057,6 @@ Save All Attendance
 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-slate-800"><i data-lucide="alert-circle" class="text-indigo-600"></i> Penalty Management</h2>
 <p class="text-slate-500 text-sm mb-4">Auto-generated penalties from attendance are queued here as <strong>Pending</strong>. Once admin approves, they are added to student's due.</p>
-
-<!-- PENDING PENALTIES QUEUE -->
 <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-5 rounded-xl border-2 border-amber-300 mb-6">
 <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
 <div class="flex items-center gap-3">
@@ -969,8 +1105,6 @@ Save All Attendance
 </table>
 </div>
 </div>
-
-<!-- BATCH-WISE PENALTY CONFIG -->
 <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100 mb-6">
 <h3 class="text-lg font-bold mb-3 text-indigo-800">Batch-wise Penalty Configuration</h3>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -980,8 +1114,6 @@ Save All Attendance
 </div>
 <button onclick="savePenaltyConfig()" class="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg transition">Save Configuration</button>
 </div>
-
-<!-- MANUAL PENALTY -->
 <div class="bg-white p-4 rounded-lg border border-slate-200 mb-6">
 <h3 class="text-lg font-bold mb-3 text-slate-800">Add Manual Penalty</h3>
 <form id="manualPenaltyForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -992,8 +1124,6 @@ Save All Attendance
 <button type="submit" class="md:col-span-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition">Add Penalty (Pending Approval)</button>
 </form>
 </div>
-
-<!-- APPROVED PENALTIES - STUDENT SEARCH -->
 <div class="bg-white p-4 rounded-lg border border-slate-200 mb-6">
 <h3 class="text-lg font-bold mb-3 text-slate-800">Student Penalty Ledger (Approved)</h3>
 <p class="text-slate-500 text-xs mb-3">Only approved penalties appear here.</p>
@@ -1033,8 +1163,6 @@ Save All Attendance
 <tbody id="studentPenaltyLedgerBody" class="divide-y divide-slate-100"><tr><td colspan="8" class="text-center py-6 text-slate-400">Search a roll to view penalty ledger.</td></tr></tbody>
 </table></div>
 </div>
-
-<!-- BATCH PENALTY LEDGER -->
 <div class="bg-white p-4 rounded-lg border border-slate-200">
 <h3 class="text-lg font-bold mb-3 text-slate-800">Batch Penalty Ledger (Approved)</h3>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
@@ -1302,7 +1430,6 @@ Save All Attendance
 <div class="flex justify-end gap-2"><button onclick="closeEditModal()" class="border px-4 py-2 rounded-lg hover:bg-slate-50 font-semibold">Cancel</button><button onclick="saveEditModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold">Save</button></div>
 </div>
 </div>
-<!-- EDIT PENDING PENALTY MODAL -->
 <div id="editPendingPenaltyModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
 <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md space-y-4">
 <h3 class="text-lg font-bold flex items-center gap-2">
@@ -1717,7 +1844,220 @@ let dashboardCharts = {};
 let notificationsCache = [];
 let notifListener = null;
 let pendingPenaltiesCache = [];
+let leaveLateRequestsCache = [];
 const DASHBOARD_TODAY = new Date().toISOString().split('T')[0];
+
+// ===== LEAVE/LATE REQUESTS SYSTEM =====
+async function loadLeaveLateRequests() {
+const statusFilter = document.getElementById('requestStatusFilter').value;
+const typeFilter = document.getElementById('requestTypeFilter').value;
+const batchFilter = document.getElementById('requestBatchFilter').value;
+const container = document.getElementById('requestsListContainer');
+container.innerHTML = '<div class="text-center py-8 text-slate-400">Loading requests...</div>';
+try {
+let query = db.collection('leaveLateRequests');
+if (statusFilter !== 'all') {
+query = query.where('status', '==', statusFilter);
+}
+const snapshot = await query.orderBy('appliedAt', 'desc').limit(200).get();
+leaveLateRequestsCache = [];
+snapshot.forEach(doc => {
+const data = doc.data();
+data.id = doc.id;
+if (typeFilter !== 'all' && data.type !== typeFilter) return;
+if (batchFilter && data.session !== batchFilter) return;
+leaveLateRequestsCache.push(data);
+});
+renderRequestsList();
+updateRequestCounts();
+} catch (error) {
+console.error('Error loading requests:', error);
+container.innerHTML = `<div class="text-center py-8 text-red-500">Error: ${error.message}</div>`;
+}
+}
+
+function renderRequestsList() {
+const container = document.getElementById('requestsListContainer');
+if (!leaveLateRequestsCache.length) {
+container.innerHTML = '<div class="text-center py-8 text-slate-400">No requests found</div>';
+return;
+}
+container.innerHTML = leaveLateRequestsCache.map(req => {
+const icon = req.type === 'leave' ? 'calendar-x' : 'clock';
+const typeColor = req.type === 'leave' ? 'text-blue-600 bg-blue-100' : 'text-amber-600 bg-amber-100';
+const appliedDate = req.appliedAt ? new Date(req.appliedAt.toDate()).toLocaleDateString('en-GB') : 'N/A';
+const handledDate = req.handledAt ? new Date(req.handledAt.toDate()).toLocaleDateString('en-GB') : '-';
+const statusClass = req.status === 'pending' ? 'pending' : req.status === 'approved' ? 'approved' : 'rejected';
+const actions = req.status === 'pending' ? `
+<div class="flex gap-2 mt-3 pt-3 border-t border-slate-100">
+<button onclick="approveRequest('${req.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1">
+<i data-lucide="check" class="w-4 h-4"></i> Approve
+</button>
+<button onclick="rejectRequest('${req.id}')" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1">
+<i data-lucide="x" class="w-4 h-4"></i> Reject
+</button>
+</div>
+` : `<div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500">
+Handled on: <strong>${handledDate}</strong> ${req.handledBy ? `by <strong>${req.handledBy}</strong>` : ''}
+</div>`;
+return `
+<div class="request-card ${statusClass}">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg flex items-center justify-center ${typeColor}">
+<i data-lucide="${icon}" class="w-5 h-5"></i>
+</div>
+<div>
+<h4 class="font-bold text-slate-800">${req.name}</h4>
+<p class="text-xs text-slate-500">Roll: <strong class="text-indigo-600">${req.roll}</strong> • Batch: ${req.session}</p>
+</div>
+</div>
+<span class="status-pill ${statusClass}">${req.status}</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3 text-sm">
+<div><p class="text-xs text-slate-500">Type</p><p class="font-semibold capitalize">${req.type}</p></div>
+<div><p class="text-xs text-slate-500">Date</p><p class="font-semibold">${req.date}</p></div>
+<div><p class="text-xs text-slate-500">Applied</p><p class="font-semibold">${appliedDate}</p></div>
+<div><p class="text-xs text-slate-500">Request ID</p><p class="font-semibold text-xs truncate" title="${req.id}">${req.id.substring(0, 15)}...</p></div>
+</div>
+<div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+<p class="text-xs text-slate-500 font-semibold mb-1">Reason:</p>
+<p class="text-sm text-slate-700">${req.reason}</p>
+${req.notes ? `<p class="text-xs text-slate-500 mt-2"><strong>Notes:</strong> ${req.notes}</p>` : ''}
+</div>
+${actions}
+</div>
+`;
+}).join('');
+lucide.createIcons();
+}
+
+function updateRequestCounts() {
+const pending = leaveLateRequestsCache.filter(r => r.status === 'pending').length;
+const approved = leaveLateRequestsCache.filter(r => r.status === 'approved').length;
+const rejected = leaveLateRequestsCache.filter(r => r.status === 'rejected').length;
+document.getElementById('pendingCount').textContent = pending;
+document.getElementById('approvedCount').textContent = approved;
+document.getElementById('rejectedCount').textContent = rejected;
+document.getElementById('totalCount').textContent = leaveLateRequestsCache.length;
+const badge = document.getElementById('pendingRequestsBadge');
+if (badge) {
+badge.textContent = pending;
+if (pending > 0) badge.classList.remove('hidden');
+else badge.classList.add('hidden');
+}
+}
+
+async function approveRequest(requestId) {
+const request = leaveLateRequestsCache.find(r => r.id === requestId);
+if (!request) return;
+const attendanceStatus = request.type === 'leave' ? 'Leave' : 'Present';
+if (!confirm(`Approve ${request.type} request for ${request.name} (${request.roll}) on ${request.date}?\n\nAttendance will be automatically marked as: ${attendanceStatus}`)) return;
+try {
+await db.collection('leaveLateRequests').doc(requestId).update({
+status: 'approved',
+handledAt: firebase.firestore.FieldValue.serverTimestamp(),
+handledBy: currentUser.email
+});
+await db.collection('attendance').doc(`${request.date}_${request.roll}`).set({
+date: request.date,
+roll: request.roll,
+name: request.name,
+session: request.session,
+status: attendanceStatus,
+markedBy: currentUser.uid,
+markedByEmail: currentUser.email,
+timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+source: `${request.type}_request_approved`
+});
+createNotification('request', `${request.type.charAt(0).toUpperCase() + request.type.slice(1)} Approved`, 
+`${request.name} (${request.roll}) - ${request.date} (Marked as ${attendanceStatus})`, 
+{ roll: request.roll, date: request.date, type: request.type });
+alert(`✅ ${request.type.charAt(0).toUpperCase() + request.type.slice(1)} Approved!\n\nAttendance has been updated to: ${attendanceStatus}`);
+loadLeaveLateRequests();
+refreshPendingRequestsBadge();
+} catch (error) {
+alert('Error: ' + error.message);
+}
+}
+
+async function rejectRequest(requestId) {
+const request = leaveLateRequestsCache.find(r => r.id === requestId);
+if (!request) return;
+const attendanceStatus = request.type === 'leave' ? 'Absent' : 'Late';
+if (!confirm(`Reject ${request.type} request for ${request.name}?\n\nAttendance will be automatically marked as: ${attendanceStatus}`)) return;
+try {
+await db.collection('leaveLateRequests').doc(requestId).update({
+status: 'rejected',
+handledAt: firebase.firestore.FieldValue.serverTimestamp(),
+handledBy: currentUser.email
+});
+await db.collection('attendance').doc(`${request.date}_${request.roll}`).set({
+date: request.date,
+roll: request.roll,
+name: request.name,
+session: request.session,
+status: attendanceStatus,
+markedBy: currentUser.uid,
+markedByEmail: currentUser.email,
+timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+source: `${request.type}_request_rejected`
+});
+createNotification('request', `${request.type.charAt(0).toUpperCase() + request.type.slice(1)} Rejected`, 
+`${request.name} (${request.roll}) - ${request.date} (Marked as ${attendanceStatus})`, 
+{ roll: request.roll, date: request.date, type: request.type });
+alert(`✅ ${request.type.charAt(0).toUpperCase() + request.type.slice(1)} Rejected.\nAttendance has been updated to: ${attendanceStatus}`);
+loadLeaveLateRequests();
+refreshPendingRequestsBadge();
+} catch (error) {
+alert('Error: ' + error.message);
+}
+}
+
+async function refreshPendingRequestsBadge() {
+try {
+const snap = await db.collection('leaveLateRequests').where('status', '==', 'pending').get();
+const count = snap.size;
+const badge = document.getElementById('pendingRequestsBadge');
+if (badge) {
+badge.textContent = count;
+if (count > 0) badge.classList.remove('hidden');
+else badge.classList.add('hidden');
+}
+} catch (e) { console.error('Badge refresh error:', e); }
+}
+
+async function hasPendingRequestForDate(roll, date) {
+try {
+const snapshot = await db.collection('leaveLateRequests')
+.where('roll', '==', roll.toString())
+.where('date', '==', date)
+.where('status', '==', 'pending')
+.limit(1)
+.get();
+if (!snapshot.empty) return snapshot.docs[0].data();
+return null;
+} catch (error) {
+console.error('Error checking pending request:', error);
+return null;
+}
+}
+
+async function checkAndShowPendingRequest(roll, date) {
+const warningEl = document.getElementById('pendingRequestWarning');
+const detailsEl = document.getElementById('pendingRequestDetails');
+if (!roll || roll.length !== 6 || !date) {
+warningEl.classList.add('hidden');
+return;
+}
+const pendingRequest = await hasPendingRequestForDate(roll, date);
+if (pendingRequest) {
+detailsEl.innerHTML = `<strong>${pendingRequest.name}</strong> has a pending <strong class="capitalize">${pendingRequest.type}</strong> request for <strong>${date}</strong>.<br>Reason: "${pendingRequest.reason}"`;
+warningEl.classList.remove('hidden');
+} else {
+warningEl.classList.add('hidden');
+}
+}
 
 // ===== ATTENDANCE MODE =====
 let attendanceMode = localStorage.getItem('icc_attendance_mode') || 'analogue';
@@ -1751,7 +2091,6 @@ loadQuickBatchStudents();
 // ===== QUICK BATCH ATTENDANCE =====
 let quickBatchSelections = {};
 let quickBatchStudents = [];
-
 async function loadQuickBatchStudents() {
 const date = document.getElementById('qbDate').value;
 const session = document.getElementById('qbSessionFilter').value;
@@ -1763,9 +2102,21 @@ quickBatchSelections = {};
 updateQuickBatchCounter();
 return;
 }
-quickBatchStudents = studentsCache.filter(s => s.session === session && !isStudentOnHold(s, date));
+let pendingRequestRolls = new Set();
+try {
+const reqSnap = await db.collection('leaveLateRequests').where('date', '==', date).where('session', '==', session).where('status', '==', 'pending').get();
+reqSnap.forEach(doc => pendingRequestRolls.add(doc.data().roll.toString()));
+} catch (e) { console.error("Error fetching pending requests", e); }
+
+const heldStudents = studentsCache.filter(s => s.session === session && isStudentOnHold(s, date));
+const pendingRequestStudents = studentsCache.filter(s => s.session === session && pendingRequestRolls.has(s.roll.toString()) && !isStudentOnHold(s, date));
+quickBatchStudents = studentsCache.filter(s => s.session === session && !isStudentOnHold(s, date) && !pendingRequestRolls.has(s.roll.toString()));
+
 if (!quickBatchStudents.length) {
-container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No active students in this batch for this date.</div>';
+let msg = 'No active students.';
+if (heldStudents.length > 0) msg += ` (${heldStudents.length} on HOLD)`;
+if (pendingRequestStudents.length > 0) msg += ` (${pendingRequestStudents.length} have pending requests)`;
+container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">${msg}</div>`;
 quickBatchSelections = {};
 updateQuickBatchCounter();
 return;
@@ -1776,19 +2127,18 @@ const snap = await db.collection('attendance').where('date','==',date).where('se
 snap.forEach(d => { existing[d.data().roll.toString()] = d.data().status; });
 } catch(e) {}
 quickBatchSelections = {};
-quickBatchStudents.forEach(s => {
-quickBatchSelections[s.roll.toString()] = existing[s.roll.toString()] || 'Absent';
-});
+quickBatchStudents.forEach(s => { quickBatchSelections[s.roll.toString()] = existing[s.roll.toString()] || 'Absent'; });
 renderQuickBatchList();
 updateQuickBatchCounter();
+let infoHtml = '';
+if (heldStudents.length > 0) infoHtml += `<div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-center text-amber-700 text-xs font-semibold">⏸️ ${heldStudents.length} student(s) on HOLD are hidden</div>`;
+if (pendingRequestStudents.length > 0) infoHtml += `<div class="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-lg text-center text-blue-700 text-xs font-semibold">⏳ ${pendingRequestStudents.length} student(s) have pending Leave/Late requests and cannot be marked yet. Please handle them in the "Leave/Late Requests" tab.</div>`;
+if (infoHtml) container.innerHTML += infoHtml;
 }
 
 function renderQuickBatchList() {
 const container = document.getElementById('qbListContainer');
-if (!quickBatchStudents.length) {
-container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No students.</div>';
-return;
-}
+if (!quickBatchStudents.length) { container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">No students.</div>'; return; }
 container.innerHTML = quickBatchStudents.map((s, idx) => {
 const roll = s.roll.toString();
 const currentStatus = quickBatchSelections[roll] || 'Absent';
@@ -1806,17 +2156,14 @@ return `
 <button onclick="setQuickStatus('${roll}','Absent',this)" class="qa-btn ${currentStatus==='Absent'?'qa-absent qa-selected':''}" title="Absent">✗</button>
 <button onclick="setQuickStatus('${roll}','Leave',this)" class="qa-btn ${currentStatus==='Leave'?'qa-leave qa-selected':''}" title="Leave">Lv</button>
 </div>
-</div>
-`;
+</div>`;
 }).join('');
 }
 
 function setQuickStatus(roll, status, btn) {
 quickBatchSelections[roll] = status;
 const row = btn.closest('.qa-row-outer');
-if (row) {
-row.className = `qa-row-outer qa-row qa-row-${status.toLowerCase()} rounded-lg border border-slate-200 p-2 flex items-center gap-2`;
-}
+if (row) row.className = `qa-row-outer qa-row qa-row-${status.toLowerCase()} rounded-lg border border-slate-200 p-2 flex items-center gap-2`;
 const parent = btn.parentElement;
 parent.querySelectorAll('.qa-btn').forEach(b => b.classList.remove('qa-present','qa-late','qa-absent','qa-leave','qa-selected'));
 btn.classList.add(`qa-${status.toLowerCase()}`, 'qa-selected');
@@ -1824,9 +2171,7 @@ updateQuickBatchCounter();
 }
 
 function setAllQuickStatus(status) {
-quickBatchStudents.forEach(s => {
-quickBatchSelections[s.roll.toString()] = status;
-});
+quickBatchStudents.forEach(s => { quickBatchSelections[s.roll.toString()] = status; });
 renderQuickBatchList();
 updateQuickBatchCounter();
 }
@@ -1843,13 +2188,7 @@ if (el2) el2.textContent = total;
 // ===== DUPLICATE PENALTY CHECK =====
 async function hasPendingPenaltyForDateRollType(date, roll, type) {
 try {
-const snap = await db.collection('pendingPenalties')
-.where('date','==',date)
-.where('roll','==',roll.toString())
-.where('type','==',type)
-.where('status','==','Pending')
-.limit(1)
-.get();
+const snap = await db.collection('pendingPenalties').where('date','==',date).where('roll','==',roll.toString()).where('type','==',type).where('status','==','Pending').limit(1).get();
 return !snap.empty;
 } catch(e) { console.error('Duplicate check error:', e); return false; }
 }
@@ -1863,9 +2202,7 @@ const shouldEmail = document.getElementById('qbSendEmails').checked;
 if (shouldEmail && !confirm(`Send ${quickBatchStudents.length} emails?`)) return;
 const batch = db.batch();
 const emailQueue = [];
-let presentCount = 0, lateCount = 0, absentCount = 0, leaveCount = 0;
-let penaltyQueuedCount = 0;
-let duplicateSkipped = 0;
+let presentCount = 0, lateCount = 0, absentCount = 0, leaveCount = 0, penaltyQueuedCount = 0, duplicateSkipped = 0;
 for (const s of quickBatchStudents) {
 const roll = s.roll.toString();
 const status = quickBatchSelections[roll] || 'Absent';
@@ -1886,9 +2223,8 @@ const penaltyAmount = status === "Absent" ? (config.penaltyPerAbsence || 0) : (c
 if (penaltyAmount > 0) {
 const penaltyType = status === "Absent" ? "Automatic Absence Penalty" : "Automatic Late Penalty";
 const alreadyExists = await hasPendingPenaltyForDateRollType(date, s.roll, penaltyType);
-if (alreadyExists) {
-duplicateSkipped++;
-} else {
+if (alreadyExists) duplicateSkipped++;
+else {
 const penId = `PENDING_${date}_${roll}_${status}_${Date.now()}_${Math.random().toString(36).substr(2,5)}`;
 batch.set(db.collection('pendingPenalties').doc(penId), {
 id: penId, date, roll: s.roll, name: s.name, session: s.session,
@@ -1979,7 +2315,6 @@ document.getElementById('pendingPenaltyCount').textContent = pendingPenaltiesCac
 document.getElementById('pendingPenaltyAmount').textContent = '৳' + totalAmount.toLocaleString();
 }
 
-// ===== EDIT PENDING PENALTY =====
 function openEditPendingPenaltyModal(id) {
 const p = pendingPenaltiesCache.find(x => x.id === id);
 if (!p) return;
@@ -1993,10 +2328,7 @@ document.getElementById('editPendReason').value = p.reason || '';
 document.getElementById('editPendingPenaltyModal').classList.remove('hidden');
 lucide.createIcons();
 }
-
-function closeEditPendingPenaltyModal() {
-document.getElementById('editPendingPenaltyModal').classList.add('hidden');
-}
+function closeEditPendingPenaltyModal() { document.getElementById('editPendingPenaltyModal').classList.add('hidden'); }
 
 async function saveEditPendingPenalty() {
 const id = document.getElementById('editPendId').value;
@@ -2006,19 +2338,14 @@ const newReason = document.getElementById('editPendReason').value.trim();
 if (!newAmount || newAmount < 0) { alert("Enter a valid amount."); return; }
 try {
 await db.collection('pendingPenalties').doc(id).update({
-type: newType,
-amount: newAmount,
-reason: newReason || null,
-editedAt: firebase.firestore.FieldValue.serverTimestamp(),
-editedBy: currentUser.email
+type: newType, amount: newAmount, reason: newReason || null,
+editedAt: firebase.firestore.FieldValue.serverTimestamp(), editedBy: currentUser.email
 });
 alert("✅ Pending penalty updated successfully.");
 closeEditPendingPenaltyModal();
 loadPendingPenalties();
 refreshPendingPenaltyBadge();
-} catch(e) {
-alert("Error: " + e.message);
-}
+} catch(e) { alert("Error: " + e.message); }
 }
 
 async function approveSinglePendingPenalty(id) {
@@ -2027,16 +2354,13 @@ if (!p) return;
 if (!confirm(`Approve ৳${p.amount} penalty for ${p.name} (${p.roll})?`)) return;
 try {
 await db.collection('pendingPenalties').doc(id).update({
-status: 'Approved',
-approvedAt: firebase.firestore.FieldValue.serverTimestamp(),
-approvedBy: currentUser.email
+status: 'Approved', approvedAt: firebase.firestore.FieldValue.serverTimestamp(), approvedBy: currentUser.email
 });
 await db.collection('penalties').doc(id.replace('PENDING_','')).set({
 date: p.date, roll: p.roll, name: p.name, session: p.session,
 type: p.type, amount: p.amount, reason: p.reason || null,
 paidAmount: 0, exemptedAmount: 0, dueAmount: p.amount,
-status: "Unpaid",
-approvedFrom: 'pending',
+status: "Unpaid", approvedFrom: 'pending',
 timestamp: firebase.firestore.FieldValue.serverTimestamp()
 });
 createNotification('penalty', `Penalty Approved: ${p.name}`, `৳${p.amount} ${p.type.toLowerCase()} approved for ${p.date}.`, { roll: p.roll, amount: p.amount });
@@ -2052,9 +2376,7 @@ if (!p) return;
 if (!confirm(`Reject ৳${p.amount} penalty for ${p.name}? It will be removed.`)) return;
 try {
 await db.collection('pendingPenalties').doc(id).update({
-status: 'Rejected',
-rejectedAt: firebase.firestore.FieldValue.serverTimestamp(),
-rejectedBy: currentUser.email
+status: 'Rejected', rejectedAt: firebase.firestore.FieldValue.serverTimestamp(), rejectedBy: currentUser.email
 });
 createNotification('penalty', `Penalty Rejected: ${p.name}`, `৳${p.amount} ${p.type.toLowerCase()} rejected for ${p.date}.`, { roll: p.roll, amount: p.amount });
 alert('✅ Penalty rejected & removed.');
@@ -2070,16 +2392,13 @@ const batch = db.batch();
 const totalAmount = pendingPenaltiesCache.reduce((s,p)=>s+p.amount,0);
 pendingPenaltiesCache.forEach(p => {
 batch.update(db.collection('pendingPenalties').doc(p.id), {
-status: 'Approved',
-approvedAt: firebase.firestore.FieldValue.serverTimestamp(),
-approvedBy: currentUser.email
+status: 'Approved', approvedAt: firebase.firestore.FieldValue.serverTimestamp(), approvedBy: currentUser.email
 });
 batch.set(db.collection('penalties').doc(p.id.replace('PENDING_','')), {
 date: p.date, roll: p.roll, name: p.name, session: p.session,
 type: p.type, amount: p.amount, reason: p.reason || null,
 paidAmount: 0, exemptedAmount: 0, dueAmount: p.amount,
-status: "Unpaid",
-approvedFrom: 'pending',
+status: "Unpaid", approvedFrom: 'pending',
 timestamp: firebase.firestore.FieldValue.serverTimestamp()
 });
 });
@@ -2098,9 +2417,7 @@ if (!confirm(`Reject ALL ${pendingPenaltiesCache.length} pending penalties? This
 const batch = db.batch();
 pendingPenaltiesCache.forEach(p => {
 batch.update(db.collection('pendingPenalties').doc(p.id), {
-status: 'Rejected',
-rejectedAt: firebase.firestore.FieldValue.serverTimestamp(),
-rejectedBy: currentUser.email
+status: 'Rejected', rejectedAt: firebase.firestore.FieldValue.serverTimestamp(), rejectedBy: currentUser.email
 });
 });
 try {
@@ -2194,6 +2511,7 @@ if (dd) dd.classList.remove('open');
 }
 });
 window.addEventListener('DOMContentLoaded', () => { initSidebarState(); });
+
 // ===== HOLD STATUS HELPERS =====
 function isStudentOnHold(student, checkDate = null) {
 if (!student) return false;
@@ -2215,6 +2533,7 @@ if (today < from) return false;
 if (holdTo) { const to = new Date(holdTo); if (today > to) return false; }
 return true;
 }
+
 function isMonthInHoldPeriod(student, monthStr) {
 if (!student || !monthStr) return false;
 const status = student.status || 'Active';
@@ -2228,6 +2547,7 @@ const monthEnd = new Date(y, m, 0);
 const from = new Date(holdFrom);
 if (holdTo) { const to = new Date(holdTo); return monthEnd >= from && monthStart <= to; } else { return monthEnd >= from; }
 }
+
 function toggleHoldFields() {
 const status = document.getElementById('studentStatus').value;
 const container = document.getElementById('holdFieldsContainer');
@@ -2237,12 +2557,14 @@ const today = new Date().toISOString().split('T')[0];
 if (!document.getElementById('studentHoldFrom').value) { document.getElementById('studentHoldFrom').value = today; }
 } else { container.classList.add('hidden'); }
 }
+
 function toggleEditHoldFields() {
 const status = document.getElementById('editStudentStatus').value;
 const container = document.getElementById('editHoldFieldsContainer');
 if (status === 'Hold') container.classList.remove('hidden');
 else container.classList.add('hidden');
 }
+
 window.addEventListener('DOMContentLoaded', () => {
 initIcons(); setDefaultDates(); initResultFirebase();
 auth.onAuthStateChanged(async (user) => {
@@ -2252,7 +2574,7 @@ const role = await getUserRole(user.uid);
 currentUserRole = role;
 setupDashboardForRole(role);
 await syncCache();
-if (role === 'admin') { syncInputters(); syncMonthlyEarnings(); loadAllPenaltyConfigs(); refreshPendingPenaltyBadge(); }
+if (role === 'admin') { syncInputters(); syncMonthlyEarnings(); loadAllPenaltyConfigs(); refreshPendingPenaltyBadge(); refreshPendingRequestsBadge(); }
 if (role === 'inputter') {
 switchTab('markTab');
 setAttendanceMode('newbatch');
@@ -2268,6 +2590,7 @@ stopNotificationsListener();
 }
 });
 });
+
 function updateUserHeader() {
 if (!currentUser) return;
 const email = currentUser.email || '';
@@ -2283,7 +2606,9 @@ if (welcome) welcome.textContent = email.split('@')[0];
 const todayDate = document.getElementById('dashTodayDate');
 if (todayDate) todayDate.textContent = new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
 }
+
 function initIcons() { lucide.createIcons(); }
+
 function setDefaultDates() {
 const today = new Date().toISOString().split('T')[0];
 ['singleDate','bulkDate','qbDate','historyStartDate','historyEndDate','statsStartDate','statsEndDate','logStartDate','logEndDate','feeDateInput','studentStartDate','studentJoiningDate','manualPenaltyDate','expenseDate','penaltyFromDate','collectionFromDate','collectionToDate','expenseFromDate','expenseToDate','editStudentJoiningDate','editStudentStartDate','crFromDate','crToDate'].forEach(id => {
@@ -2293,6 +2618,7 @@ const cm = new Date().toISOString().substring(0, 7);
 const feeMonthInput = document.getElementById('feeMonthInput'); if (feeMonthInput) feeMonthInput.value = cm;
 const feeLedgerMonth = document.getElementById('feeLedgerMonth'); if (feeLedgerMonth) feeLedgerMonth.value = cm;
 }
+
 async function initResultFirebase() {
 const statusEl = document.getElementById('resultConnectionStatus');
 try {
@@ -2307,6 +2633,7 @@ await loadResultData();
 if (statusEl) { statusEl.textContent = "⚠️ Result Portal: " + e.message; statusEl.className = "p-3 bg-rose-50 border border-rose-200 rounded-lg text-sm text-rose-700 mb-4"; }
 }
 }
+
 async function loadResultData() {
 if (!resultDb) return;
 try {
@@ -2317,15 +2644,18 @@ renderResultExams(); renderResultExamOptions();
 updateDashUpcomingExams();
 } catch(e) { console.error("Result data load error:", e); }
 }
+
 function renderResultExams() {
 const c = document.getElementById('resExamsBody'); if (!c) return;
 if (!resExamsCache.length) { c.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-slate-400">No exams.</td></tr>'; return; }
 c.innerHTML = resExamsCache.map(e => `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium">${e.name}</td><td class="px-4 py-3 text-slate-500">${e.date}</td><td class="px-4 py-3 text-center font-semibold">${e.fullMarks}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${e.published ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600'}">${e.published ? 'Published' : 'Draft'}</span></td><td class="px-4 py-3 text-center space-x-1"><button onclick="toggleResultExamPublish('${e.id}')" class="text-indigo-600 text-xs font-semibold">${e.published ? 'Unpublish' : 'Publish'}</button><button onclick="deleteResultExam('${e.id}')" class="text-rose-600 text-xs font-semibold">Del</button></td></tr>`).join("");
 }
+
 function renderResultExamOptions() {
 const sel = document.getElementById('resExamSelect'); if (!sel) return;
 sel.innerHTML = '<option value="">-- Select --</option>' + resExamsCache.map(e => `<option value="${e.id}">${e.name} (${e.date})</option>`).join("");
 }
+
 async function saveResultExam() {
 const name = document.getElementById('resExamName').value.trim(), date = document.getElementById('resExamDate').value, fullMarks = Number(document.getElementById('resFullMarks').value), published = document.getElementById('resPublished').checked;
 if (!name || !date || !Number.isFinite(fullMarks) || fullMarks <= 0) { alert("Fill all exam fields."); return; }
@@ -2338,12 +2668,14 @@ createNotification('result', `New Exam Created: ${name}`, `Exam scheduled for ${
 document.getElementById('resExamName').value = ""; document.getElementById('resFullMarks').value = ""; await loadResultData();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 async function toggleResultExamPublish(id) {
 const exam = resExamsCache.find(e => e.id === id); if (!exam || !resultReady) return;
 try { await resultDb.collection('exams').doc(id).update({ published: !exam.published });
 if (!exam.published) createNotification('result', `Results Published: ${exam.name}`, `Results for ${exam.name} are now visible to students.`, { examId: id });
 await loadResultData(); } catch(e) { alert("Error: " + e.message); }
 }
+
 async function deleteResultExam(id) {
 if (!confirm("Delete exam and all results?")) return; if (!resultReady) return;
 try {
@@ -2353,6 +2685,7 @@ await Promise.all(related.map(r => resultDb.collection('results').doc(r.id).dele
 await loadResultData();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 async function saveResultEntry() {
 const examId = document.getElementById('resExamSelect').value, roll = document.getElementById('resRollInput').value.trim(), obtained = Number(document.getElementById('resObtainedMarks').value), status = document.getElementById('resStatus').value;
 if (!examId || !roll || roll.length !== 6) { alert("Select exam and enter valid roll."); return; }
@@ -2368,6 +2701,7 @@ createNotification('result', `Result Saved: ${studentName}`, `${obtained}/${exam
 document.getElementById('resRollInput').value = ""; document.getElementById('resObtainedMarks').value = ""; await loadResultData();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 async function getUserRole(uid) {
 try {
 const userDoc = await db.collection('users').doc(uid).get();
@@ -2379,13 +2713,16 @@ await db.collection('users').doc(uid).set({ email: currentUser.email, role: assi
 currentUserRole = assignedRole; currentUserAssignedSession = null; return assignedRole;
 } catch(error) { return 'admin'; }
 }
+
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
 e.preventDefault(); document.getElementById('loginError').classList.add('hidden');
 try { await auth.signInWithEmailAndPassword(document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); }
 catch(error) { const el = document.getElementById('loginError'); el.textContent = error.message; el.classList.remove('hidden'); }
 });
+
 function logOut() { auth.signOut(); if (resultAuth) resultAuth.signOut(); showLoginScreen(); }
 function showLoginScreen() { document.getElementById('loginSection').classList.remove('hidden'); document.getElementById('dashboardSection').classList.add('hidden'); currentUser = null; currentUserRole = null; }
+
 function setupDashboardForRole(role) {
 document.getElementById('loginSection').classList.add('hidden'); document.getElementById('dashboardSection').classList.remove('hidden');
 document.getElementById('userRoleBadge').textContent = role;
@@ -2397,6 +2734,7 @@ switchTab('dashboardTab');
 }
 initSidebarState();
 }
+
 function switchTab(tabId) {
 document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
 document.getElementById(tabId).classList.remove('hidden');
@@ -2408,14 +2746,14 @@ if (activeBtn) { activeBtn.classList.add('bg-slate-800', 'active-nav'); }
 if (tabId === 'resultTab' && resultReady) loadResultData();
 if (tabId === 'dashboardTab') refreshDashboard();
 if (tabId === 'penaltyTab') { loadPendingPenalties(); }
-if (tabId === 'markTab') {
-setAttendanceMode(attendanceMode);
-}
+if (tabId === 'requestsTab') { loadLeaveLateRequests(); }
+if (tabId === 'markTab') { setAttendanceMode(attendanceMode); }
 if (isMobileView) { closeMobileSidebar(); }
 setTimeout(() => { resizeAllCharts(); }, 100);
 const mainEl = document.querySelector('.main-content-wrapper > main');
 if (mainEl) mainEl.scrollTop = 0;
 }
+
 async function syncCache() {
 db.collection('students').onSnapshot(snapshot => {
 studentsCache = []; sessionsCache = new Set();
@@ -2425,11 +2763,12 @@ updateDashStudentStats();
 updateDashBatchChart();
 });
 }
+
 function updateDropdowns() {
 const sorted = Array.from(sessionsCache).sort();
-['historySessionFilter','statsSession','inputterSessionAssign','feeBatchFilter','penaltyBatchSelect','penaltyLedgerBatch','collectionBatch','crBatchFilter','pendingSessionFilter'].forEach(id => {
+['historySessionFilter','statsSession','inputterSessionAssign','feeBatchFilter','penaltyBatchSelect','penaltyLedgerBatch','collectionBatch','crBatchFilter','pendingSessionFilter','requestBatchFilter'].forEach(id => {
 const el = document.getElementById(id); if (!el) return;
-const isAll = id.includes('history') || id === 'pendingSessionFilter';
+const isAll = id.includes('history') || id === 'pendingSessionFilter' || id === 'requestBatchFilter';
 el.innerHTML = isAll ? '<option value="">All Batches</option>' : '<option value="">-- Select Batch --</option>';
 sorted.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; el.appendChild(o); });
 });
@@ -2451,6 +2790,7 @@ else loadQuickBatchStudents();
 } else { bc.classList.remove('hidden'); bf.disabled = false; sorted.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; bf.appendChild(o); }); }
 });
 }
+
 let entryMode = 'individual';
 function toggleEntryMode(mode) {
 entryMode = mode;
@@ -2460,28 +2800,45 @@ document.getElementById('bulkEmailToggle').classList.toggle('hidden', mode !== '
 document.getElementById('btnModeInd').className = mode === 'individual' ? 'px-4 py-2 font-semibold text-sm border-b-2 border-indigo-600 text-indigo-600' : 'px-4 py-2 font-semibold text-sm text-slate-500 border-b-2 border-transparent';
 document.getElementById('btnModeBulk').className = mode === 'bulk' ? 'px-4 py-2 font-semibold text-sm border-b-2 border-indigo-600 text-indigo-600' : 'px-4 py-2 font-semibold text-sm text-slate-500 border-b-2 border-transparent';
 }
+
 const singleRollInput = document.getElementById('singleRoll');
 const liveStudentName = document.getElementById('liveStudentName');
-singleRollInput.addEventListener('input', () => {
+singleRollInput.addEventListener('input', async () => {
 const roll = singleRollInput.value.trim();
+const date = document.getElementById('singleDate').value;
 if (roll.length === 6) {
 const m = studentsCache.find(s => s.roll.toString() === roll.toString());
 if (m) {
 if (currentUserRole === 'inputter' && currentUserAssignedSession && m.session !== currentUserAssignedSession) { liveStudentName.textContent = "Access Blocked"; liveStudentName.className = "font-bold text-red-500 text-lg"; }
-else if (isStudentOnHold(m, document.getElementById('singleDate').value)) {
+else if (isStudentOnHold(m, date)) {
 const holdInfo = m.holdToDate ? `till ${m.holdToDate}` : 'indefinitely';
 liveStudentName.textContent = `⏸️ ${m.name} — ON HOLD (${holdInfo})`;
 liveStudentName.className = "font-bold text-amber-600 text-lg";
-}
-else { liveStudentName.textContent = `${m.name} (${m.session})`; liveStudentName.className = "font-bold text-green-600 text-lg"; }
-} else { liveStudentName.textContent = "Roll not found!"; liveStudentName.className = "font-bold text-red-500 text-lg"; }
-} else { liveStudentName.textContent = "Type a valid 6-digit roll..."; liveStudentName.className = "font-bold text-slate-500 text-lg"; }
+} else { liveStudentName.textContent = `${m.name} (${m.session})`; liveStudentName.className = "font-bold text-green-600 text-lg"; }
+await checkAndShowPendingRequest(roll, date);
+} else { liveStudentName.textContent = "Roll not found!"; liveStudentName.className = "font-bold text-red-500 text-lg"; document.getElementById('pendingRequestWarning').classList.add('hidden'); }
+} else { liveStudentName.textContent = "Type a valid 6-digit roll..."; liveStudentName.className = "font-bold text-slate-500 text-lg"; document.getElementById('pendingRequestWarning').classList.add('hidden'); }
 });
+
+document.getElementById('singleDate').addEventListener('change', async () => {
+const roll = singleRollInput.value.trim();
+const date = document.getElementById('singleDate').value;
+if (roll.length === 6) { await checkAndShowPendingRequest(roll, date); }
+});
+
 async function saveIndividualAttendance() {
 const date = document.getElementById('singleDate').value, roll = singleRollInput.value.trim(), status = document.getElementById('singleStatus').value;
 if (!date || roll.length !== 6) { alert("Provide valid date and roll."); return; }
 const m = studentsCache.find(s => s.roll.toString() === roll.toString()); if (!m) { alert("Roll not found."); return; }
 if (currentUserRole === 'inputter' && currentUserAssignedSession && m.session !== currentUserAssignedSession) { alert("Access Blocked."); return; }
+
+const pendingRequest = await hasPendingRequestForDate(roll, date);
+if (pendingRequest) {
+if (!confirm(`⚠️ This student has a PENDING ${pendingRequest.type} request for ${date}.\n\nReason: "${pendingRequest.reason}"\n\nDo you want to override and mark attendance manually?\n\n(Recommendation: Go to "Leave/Late Requests" tab to handle the request first)`)) {
+return;
+}
+}
+
 if (isStudentOnHold(m, date)) {
 if (!confirm(`⚠️ Student "${m.name}" is currently ON HOLD on ${date}.\nAttendance for held students is normally not recorded.\nDo you still want to mark attendance?`)) return;
 }
@@ -2497,19 +2854,18 @@ createNotification('attendance', `${m.name} marked ${status}`, `${m.name} (${m.s
 }
 refreshPendingPenaltyBadge();
 singleRollInput.value = ""; liveStudentName.textContent = "Type a valid 6-digit roll..."; liveStudentName.className = "font-bold text-slate-500 text-lg";
+document.getElementById('pendingRequestWarning').classList.add('hidden');
 } catch(e) { alert("Error: " + e.message); }
 }
+
 async function queuePendingPenalty(student, date, status) {
 if (isStudentOnHold(student, date)) return { skipped: false, duplicate: false };
 const config = penaltyConfigCache[student.session]; if (!config) return { skipped: false, duplicate: false };
 const penaltyAmount = status === "Absent" ? (config.penaltyPerAbsence || 0) : (config.penaltyPerLate || 0);
 if (penaltyAmount <= 0) return { skipped: false, duplicate: false };
 const penaltyType = status === "Absent" ? "Automatic Absence Penalty" : "Automatic Late Penalty";
-// CHECK DUPLICATE
 const alreadyExists = await hasPendingPenaltyForDateRollType(date, student.roll, penaltyType);
-if (alreadyExists) {
-return { skipped: true, duplicate: true };
-}
+if (alreadyExists) { return { skipped: true, duplicate: true }; }
 try {
 const penId = `PENDING_${date}_${student.roll}_${status}_${Date.now()}_${Math.random().toString(36).substr(2,5)}`;
 await db.collection('pendingPenalties').doc(penId).set({
@@ -2522,21 +2878,34 @@ createdBy: currentUser.email
 return { skipped: false, duplicate: false };
 } catch(e) { console.error("Queue pending penalty failed:", e); return { skipped: false, duplicate: false }; }
 }
+
 async function loadStudentsForBulkMarking() {
 const date = document.getElementById('bulkDate').value, session = document.getElementById('bulkSessionFilter').value, c = document.getElementById('bulkMarkingTableBody');
 if (!date || !session) { c.innerHTML = '<tr><td colspan="3" class="text-center py-6 text-slate-400">Select date and session.</td></tr>'; currentlyMarkingSessionStudents = []; return; }
-currentlyMarkingSessionStudents = studentsCache.filter(s => s.session === session && !isStudentOnHold(s, date));
+
+let pendingRequestRolls = new Set();
+try {
+const reqSnap = await db.collection('leaveLateRequests').where('date', '==', date).where('session', '==', session).where('status', '==', 'pending').get();
+reqSnap.forEach(doc => pendingRequestRolls.add(doc.data().roll.toString()));
+} catch (e) { console.error("Error fetching pending requests", e); }
+
 const heldStudents = studentsCache.filter(s => s.session === session && isStudentOnHold(s, date));
+const pendingRequestStudents = studentsCache.filter(s => s.session === session && pendingRequestRolls.has(s.roll.toString()) && !isStudentOnHold(s, date));
+currentlyMarkingSessionStudents = studentsCache.filter(s => s.session === session && !isStudentOnHold(s, date) && !pendingRequestRolls.has(s.roll.toString()));
+
 if (!currentlyMarkingSessionStudents.length) {
 let msg = 'No active students.';
-if (heldStudents.length > 0) msg += ` (${heldStudents.length} student(s) on HOLD — hidden)`;
+if (heldStudents.length > 0) msg += ` (${heldStudents.length} on HOLD)`;
+if (pendingRequestStudents.length > 0) msg += ` (${pendingRequestStudents.length} have pending requests)`;
 c.innerHTML = `<tr><td colspan="3" class="text-center py-6 text-slate-400">${msg}</td></tr>`;
 return;
 }
+
 let existing = {};
 try { const snap = await db.collection('attendance').where('date','==',date).where('session','==',session).get(); snap.forEach(d => { existing[d.data().roll.toString()] = d.data().status; }); } catch(e) {}
 c.innerHTML = "";
 let heldCount = heldStudents.length;
+let pendingCount = pendingRequestStudents.length;
 currentlyMarkingSessionStudents.forEach(s => {
 const st = existing[s.roll.toString()] || "Absent";
 c.innerHTML += `<tr class="hover:bg-slate-50/50"><td class="px-6 py-4 font-semibold">${s.roll}</td><td class="px-6 py-4 font-medium">${s.name}</td><td class="px-6 py-4 text-center"><select data-roll="${s.roll}" class="bulk-status-select border rounded-lg px-3 py-1 bg-white font-medium"><option value="Present" ${st==='Present'?'selected':''}>Present</option><option value="Late" ${st==='Late'?'selected':''}>Late</option><option value="Absent" ${st==='Absent'?'selected':''}>Absent</option><option value="Leave" ${st==='Leave'?'selected':''}>Leave</option></select></td></tr>`;
@@ -2544,16 +2913,18 @@ c.innerHTML += `<tr class="hover:bg-slate-50/50"><td class="px-6 py-4 font-semib
 if (heldCount > 0) {
 c.innerHTML += `<tr class="bg-amber-50"><td colspan="3" class="px-6 py-3 text-center text-amber-700 text-xs font-semibold">⏸️ ${heldCount} student(s) on HOLD are hidden from this list</td></tr>`;
 }
+if (pendingCount > 0) {
+c.innerHTML += `<tr class="bg-blue-50"><td colspan="3" class="px-6 py-3 text-center text-blue-700 text-xs font-semibold">⏳ ${pendingCount} student(s) have pending Leave/Late requests and cannot be marked. Please handle them in the "Leave/Late Requests" tab.</td></tr>`;
 }
+}
+
 async function saveBulkAttendance() {
 const date = document.getElementById('bulkDate').value, session = document.getElementById('bulkSessionFilter').value;
 if (!date || !session) { alert("Select date and session."); return; }
 const selects = document.querySelectorAll('.bulk-status-select'); if (!selects.length) { alert("No students."); return; }
 const shouldEmail = document.getElementById('bulkSendEmails').checked;
 const batch = db.batch(); const emailQueue = [];
-let presentCount = 0, lateCount = 0, absentCount = 0, leaveCount = 0;
-let penaltyQueuedCount = 0, duplicateSkipped = 0;
-// First, pre-check all duplicates
+let presentCount = 0, lateCount = 0, absentCount = 0, leaveCount = 0, penaltyQueuedCount = 0, duplicateSkipped = 0;
 const duplicateChecks = {};
 for (const sel of selects) {
 const roll = sel.getAttribute('data-roll'), status = sel.value;
@@ -2602,7 +2973,7 @@ createdAt: firebase.firestore.FieldValue.serverTimestamp(),
 createdBy: currentUser.email
 });
 penaltyQueuedCount++;
-duplicateChecks[key] = true; // mark as used to prevent duplicates within same batch
+duplicateChecks[key] = true;
 }
 }
 }
@@ -2622,6 +2993,7 @@ refreshPendingPenaltyBadge();
 document.getElementById('bulkSessionFilter').value = ""; loadStudentsForBulkMarking();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 document.getElementById('studentForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 const name = document.getElementById('studentName').value.trim();
@@ -2666,6 +3038,7 @@ document.getElementById('studentStatus').value = 'Active';
 toggleHoldFields();
 } catch(err) { alert("Error: " + err.message); }
 });
+
 function handleExcelUpload() {
 const file = document.getElementById('excelFile').files[0]; if (!file) { alert("Select a file."); return; }
 const reader = new FileReader();
@@ -2714,6 +3087,7 @@ document.getElementById('excelFile').value = ""; } catch(e) { alert("Error: " + 
 };
 reader.readAsArrayBuffer(file);
 }
+
 function renderStudentList() {
 const c = document.getElementById('studentTableBody');
 const q = document.getElementById('studentSearch').value.toLowerCase().trim();
@@ -2750,10 +3124,12 @@ c.innerHTML += `<tr class="${rowClass}">
 });
 initIcons();
 }
+
 async function deleteStudent(roll) {
 if (!confirm(`Delete student ${roll}?`)) return;
 try { await db.collection('students').doc(roll).delete(); if (resultReady) { try { await resultDb.collection('students').doc(roll).delete(); } catch(e) {} } alert("Deleted."); } catch(e) { alert("Error: " + e.message); }
 }
+
 function exportStudentsToExcel() {
 if (!studentsCache.length) { alert("No data."); return; }
 const sorted = [...studentsCache].sort((a, b) => parseInt(a.roll) - parseInt(b.roll));
@@ -2772,6 +3148,7 @@ const ws = XLSX.utils.json_to_sheet(sorted.map(s => ({
 })));
 const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Students"); XLSX.writeFile(wb, "ICC_Students.xlsx");
 }
+
 function exportStudentsToPDF() {
 if (!studentsCache.length) { alert("No data."); return; }
 const { jsPDF } = window.jspdf; const doc = new jsPDF();
@@ -2781,12 +3158,14 @@ const sorted = [...studentsCache].sort((a, b) => parseInt(a.roll) - parseInt(b.r
 doc.autoTable({ startY: 35, head: [['Roll','Name','Session','Village','Phone','Status','Fee']], body: sorted.map(s => [s.roll, s.name, s.session, s.village || '-', s.primaryPhone || s.guardianPhone || '-', s.status || 'Active', `${s.monthlyFee ?? 1500}`]), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } });
 doc.save("ICC_Students.pdf");
 }
+
 function printAdmissionForm(roll) {
 const student = studentsCache.find(s => s.roll.toString() === roll.toString());
 if (!student) { alert("Student not found."); return; }
 renderAdmissionFormHTML(student);
 setTimeout(() => { window.print(); }, 200);
 }
+
 function printAdmissionFormFromEdit() {
 const roll = document.getElementById('editStudentRoll').value;
 if (!roll) { alert("Save student first."); return; }
@@ -2812,6 +3191,7 @@ monthlyFee: parseFloat(document.getElementById('editStudentMonthlyFee').value) |
 renderAdmissionFormHTML(student);
 setTimeout(() => { window.print(); }, 200);
 }
+
 function renderAdmissionFormHTML(s) {
 const area = document.getElementById('admissionFormPrintArea');
 const dob = s.dateOfBirth ? new Date(s.dateOfBirth).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : '-';
@@ -2878,6 +3258,7 @@ Admission Date: ${today} &nbsp;|&nbsp; Form ID: ICC-AF-${s.roll} &nbsp;|&nbsp; S
 `;
 area.classList.remove('hidden');
 }
+
 async function queryAttendanceRecords() {
 const start = document.getElementById('historyStartDate').value, end = document.getElementById('historyEndDate').value, session = document.getElementById('historySessionFilter').value, c = document.getElementById('historyTableBody');
 if (!start || !end) { alert("Select dates."); return; }
@@ -2889,6 +3270,7 @@ queriedRecords.sort((a, b) => a.date.localeCompare(b.date) || a.roll.localeCompa
 renderHistoryTable();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 function renderHistoryTable() {
 const c = document.getElementById('historyTableBody'); c.innerHTML = "";
 if (!queriedRecords.length) { c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">No records.</td></tr>'; return; }
@@ -2901,12 +3283,14 @@ c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${r.date}</t
 });
 initIcons();
 }
+
 function openEditModal(id, name, roll, status) { document.getElementById('editModalDocId').value = id; document.getElementById('editModalName').value = name; document.getElementById('editModalRoll').value = roll; document.getElementById('editModalStatus').value = status; document.getElementById('editModal').classList.remove('hidden'); }
 function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); }
 async function saveEditModal() { const id = document.getElementById('editModalDocId').value, st = document.getElementById('editModalStatus').value; try { await db.collection('attendance').doc(id).update({ status: st }); alert("Updated."); const i = queriedRecords.findIndex(r => r.id === id); if (i !== -1) { queriedRecords[i].status = st; renderHistoryTable(); } closeEditModal(); } catch(e) { alert("Error: " + e.message); } }
 async function deleteAttendanceRecord(id, i) { if (!confirm("Delete?")) return; try { await db.collection('attendance').doc(id).delete(); queriedRecords.splice(i, 1); renderHistoryTable(); } catch(e) { alert("Error: " + e.message); } }
 function exportHistoryExcel() { if (!queriedRecords.length) { alert("No data."); return; } const ws = XLSX.utils.json_to_sheet(queriedRecords.map(r => ({ "Date": r.date, "Roll": r.roll, "Name": r.name, "Session": r.session, "Status": r.status }))); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "History"); XLSX.writeFile(wb, "Attendance_History.xlsx"); }
 function exportHistoryPDF() { if (!queriedRecords.length) { alert("No data."); return; } const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(22); doc.setFont("helvetica", "bold"); doc.text("Ideal Coaching Center", 14, 20); doc.setFontSize(12); doc.setFont("helvetica", "normal"); doc.text("Attendance History", 14, 28); doc.autoTable({ startY: 35, head: [['Date','Roll','Name','Session','Status']], body: queriedRecords.map(r => [r.date, r.roll, r.name, r.session, r.status === 'Leave' ? 'Leave (Approved)' : r.status]), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } }); doc.save("Attendance_History.pdf"); }
+
 const indivRollInput = document.getElementById('indivRollSearch');
 indivRollInput.addEventListener('input', () => {
 const roll = indivRollInput.value.trim(), el = document.getElementById('indivStudentMatchedName');
@@ -2917,6 +3301,7 @@ indivSelectedStudent = m;
 } else { el.textContent = "Not found!"; el.className = "font-bold text-red-500 text-lg"; indivSelectedStudent = null; } }
 else { el.textContent = "Type a valid 6-digit roll..."; el.className = "font-bold text-slate-500 text-lg"; indivSelectedStudent = null; }
 });
+
 function isDateOnOrAfterJoining(recordDate, student) {
 let jd = null;
 if (student.joiningDate) { jd = new Date(student.joiningDate); }
@@ -2924,6 +3309,7 @@ else if (student.startDate) { jd = new Date(student.startDate); }
 if (!jd || isNaN(jd.getTime())) return true; if (!recordDate) return false;
 const rd = new Date(recordDate); if (isNaN(rd.getTime())) return true; return rd >= jd;
 }
+
 async function queryIndividualHistory() {
 const rs = document.getElementById('indivHistoryResultSection'), tb = document.getElementById('indivHistoryTableBody');
 if (!indivSelectedStudent) { alert("Enter valid roll."); return; }
@@ -2942,6 +3328,7 @@ tb.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium"
 });
 } catch(e) { alert("Error: " + e.message); }
 }
+
 function printMonthlyAttendance() {
 if (!indivSelectedStudent) { alert("Search a student first."); return; }
 const mf = document.getElementById('indivMonthFilter').value; if (!mf) { alert("Select a month."); return; }
@@ -2959,6 +3346,7 @@ doc.setFont("helvetica", "normal");
 doc.autoTable({ startY: 62, head: [['Date','Day','Status']], body: recs.map(r => [r.date, new Date(r.date).toLocaleDateString('en', { weekday: 'long' }), r.status === 'Leave' ? 'Leave (Approved)' : r.status]), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } });
 doc.save(`Monthly_Att_${indivSelectedStudent.roll}_${mf}.pdf`);
 }
+
 function exportIndivPDF() {
 if (!indivQueriedRecords.length || !indivSelectedStudent) { alert("No data."); return; }
 const { jsPDF } = window.jspdf; const doc = new jsPDF();
@@ -2968,6 +3356,7 @@ doc.setFontSize(10); doc.text(`Session: ${indivSelectedStudent.session}`, 14, 35
 doc.autoTable({ startY: 42, head: [['Date','Status']], body: indivQueriedRecords.map(r => [r.date, r.status === 'Leave' ? 'Leave (Approved)' : r.status]), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } });
 doc.save(`Attendance_${indivSelectedStudent.roll}.pdf`);
 }
+
 async function generateStatistics() {
 const start = document.getElementById('statsStartDate').value, end = document.getElementById('statsEndDate').value, session = document.getElementById('statsSession').value, c = document.getElementById('statsTableBody');
 if (!start || !end || !session) { alert("All filters required."); return; }
@@ -3002,6 +3391,7 @@ document.getElementById('aiBatchAdvisoryText').textContent = generateAIAdvisory(
 filterStatsTable();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 function generateAIAdvisory(stats) {
 if (!stats || !stats.length) return "No data.";
 let low = 0, maxLate = -1, lateLeader = "N/A", tops = [];
@@ -3012,6 +3402,7 @@ if (maxLate > 0) txt += `${lateLeader} has most lates (${maxLate}). `;
 if (tops.length) txt += `Perfect: ${tops.slice(0, 3).join(', ')}.`;
 return txt;
 }
+
 function filterStatsTable() {
 const q = document.getElementById('statsSearch').value.toLowerCase().trim(), criteria = document.getElementById('statsCriteriaFilter').value, c = document.getElementById('statsTableBody');
 c.innerHTML = ""; if (!queriedStats.length) { c.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">Generate first.</td></tr>'; return; }
@@ -3024,8 +3415,10 @@ if (s.rateNum < 60) { bar = "bg-rose-500"; tc = "text-rose-700 bg-rose-50"; } el
 c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold">${s.roll}</td><td class="px-4 py-3 font-medium">${s.name}</td><td class="px-4 py-3 text-center text-green-600 font-semibold">${s.present}</td><td class="px-4 py-3 text-center text-amber-600 font-semibold">${s.late}</td><td class="px-4 py-3 text-center text-rose-600 font-semibold">${s.absent}</td><td class="px-4 py-3 text-center text-purple-600 font-semibold">${s.leave}</td><td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 bg-slate-200 h-2 rounded-full overflow-hidden hidden sm:block"><div class="${bar} h-full" style="width:${Math.min(s.rateNum,100)}%"></div></div><span class="px-2 py-1 text-xs font-bold rounded-lg ${tc}">${s.rate}</span></div></td></tr>`;
 });
 }
+
 function exportStatsExcel() { if (!queriedStats.length) { alert("Run first."); return; } const sorted = [...queriedStats].sort((a, b) => a.rateNum - b.rateNum); const ws = XLSX.utils.json_to_sheet(sorted.map(s => ({ "Roll": s.roll, "Name": s.name, "Present": s.present, "Late": s.late, "Absent": s.absent, "Leave": s.leave, "Rate": s.rate }))); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Stats"); XLSX.writeFile(wb, `Stats_${statsCycleDetails.session}.xlsx`); }
 function exportStatsPDF() { if (!queriedStats.length) { alert("Run first."); return; } const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(22); doc.setFont("helvetica", "bold"); doc.text("Ideal Coaching Center", 14, 20); doc.setFontSize(12); doc.setFont("helvetica", "normal"); doc.text(`Analytics - ${statsCycleDetails.session}`, 14, 28); doc.setFontSize(10); doc.text(`Cycle: ${statsCycleDetails.start} to ${statsCycleDetails.end}`, 14, 35); const sorted = [...queriedStats].sort((a, b) => a.rateNum - b.rateNum); doc.autoTable({ startY: 42, head: [['Roll','Name','Present','Late','Absent','Leave','Rate']], body: sorted.map(s => [s.roll, s.name, s.present, s.late, s.absent, s.leave, s.rate]), theme: 'grid', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } }); doc.save(`Stats_${statsCycleDetails.session}.pdf`); }
+
 const feeRollInput = document.getElementById('feeRollInput');
 const feeStudentMatchedName = document.getElementById('feeStudentMatchedName');
 const feeStudentDuesGuide = document.getElementById('feeStudentDuesGuide');
@@ -3102,6 +3495,7 @@ if (activeLedgerMonth && activeLedgerBatch) queryFeeLedger();
 await openInvoicePreview(paymentId, invoiceNo);
 } catch(e) { alert("Error: " + e.message); }
 });
+
 async function fetchStudentAdjustments(roll) { let adj = {}; try { const snap = await db.collection('adjustments').where('roll','==',roll.toString()).get(); snap.forEach(d => { const data = d.data(); adj[data.month] = data; }); } catch(e) {} return adj; }
 function calculateCurrentMonthBill(student, targetMonth, adjustments) {
 const fee = student.monthlyFee ?? 1500;
@@ -3154,6 +3548,7 @@ try { const snap = await db.collection('payments').where('roll','==',roll.toStri
 const currentMonthBill = calculateCurrentMonthBill(student, targetMonth, adjustments);
 return { expectedTuition: expected, totalPaid, netDues: expected + penaltyDue - totalPaid, currentMonthBill, penaltyDue };
 }
+
 async function queryFeeLedger() {
 const batch = document.getElementById('feeBatchFilter').value, month = document.getElementById('feeLedgerMonth').value, c = document.getElementById('feeLedgerTableBody');
 if (!batch || !month) { alert("Select batch and month."); return; }
@@ -3212,6 +3607,7 @@ document.getElementById('feeLedgerSearch').value = '';
 renderFeeLedgerTable(queriedPayments);
 } catch(e) { alert("Error: " + e.message); }
 }
+
 function renderFeeLedgerTable(data) {
 const c = document.getElementById('feeLedgerTableBody'); c.innerHTML = "";
 if (!data.length) { c.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">No records.</td></tr>'; return; }
@@ -3229,6 +3625,7 @@ c.innerHTML += `<tr class="${rowClass}"><td class="px-4 py-3 font-semibold">${p.
 });
 initIcons();
 }
+
 function updateLedgerSummary(data) {
 const tb = data.reduce((s, p) => s + p.currentMonthBill, 0);
 const tc = data.reduce((s, p) => s + p.totalPaid, 0);
@@ -3237,6 +3634,7 @@ const el1 = document.getElementById('ledgerTotalBilled'); if (el1) el1.textConte
 const el2 = document.getElementById('ledgerTotalCollected'); if (el2) el2.textContent = '৳' + tc.toLocaleString();
 const el3 = document.getElementById('ledgerTotalDue'); if (el3) el3.textContent = '৳' + td.toLocaleString();
 }
+
 function filterFeeLedger() {
 const q = document.getElementById('feeLedgerSearch').value.toLowerCase().trim();
 const sf = document.getElementById('feeStatusFilter').value;
@@ -3248,6 +3646,7 @@ if (q) filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.rol
 renderFeeLedgerTable(filtered);
 updateLedgerSummary(filtered);
 }
+
 function quickCollectFee(roll) {
 const s = studentsCache.find(x => x.roll.toString() === roll.toString());
 if (s) {
@@ -3257,6 +3656,7 @@ document.getElementById('feeMonthInput').value = activeLedgerMonth;
 document.getElementById('feeRollInput').focus();
 }
 }
+
 async function viewStudentFinanceCard(roll) {
 try {
 selectedFinanceStudentRoll = roll.toString();
@@ -3285,12 +3685,14 @@ console.error("Error in viewStudentFinanceCard:", error);
 alert("Error loading student finance: " + error.message);
 }
 }
+
 function switchFinanceTab(tab) {
 const bp = document.getElementById('btnFinPayments'), ba = document.getElementById('btnFinAdjustments');
 const vp = document.getElementById('financePaymentsView'), va = document.getElementById('financeAdjustmentsView');
 if (tab === 'payments') { bp.className = "px-4 py-2 font-bold text-sm border-b-2 border-indigo-600 text-indigo-600"; ba.className = "px-4 py-2 font-bold text-sm text-slate-500 border-b-2 border-transparent"; vp.classList.remove('hidden'); va.classList.add('hidden'); }
 else { ba.className = "px-4 py-2 font-bold text-sm border-b-2 border-indigo-600 text-indigo-600"; bp.className = "px-4 py-2 font-bold text-sm text-slate-500 border-b-2 border-transparent"; vp.classList.add('hidden'); va.classList.remove('hidden'); document.getElementById('adjMonth').value = new Date().toISOString().substring(0, 7); updateAdjustmentAmountCalculation(); }
 }
+
 async function reloadStudentFinanceTable() {
 const tb = document.getElementById('studentFinanceTableBody');
 tb.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-slate-400">Loading...</td></tr>';
@@ -3307,6 +3709,7 @@ tb.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-2">${t.payment
 lucide.createIcons();
 } catch(e) { tb.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-red-500">Error loading payments.</td></tr>'; console.error(e); }
 }
+
 async function reloadStudentAdjustmentsTable() {
 const tb = document.getElementById('studentAdjustmentsTableBody');
 tb.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-slate-400">Loading...</td></tr>';
@@ -3322,6 +3725,7 @@ tb.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-2 py-1 font-semibol
 lucide.createIcons();
 } catch(e) { tb.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-red-500">Error loading adjustments.</td></tr>'; console.error(e); }
 }
+
 function closeStudentFinanceModal() { document.getElementById('viewStudentFinanceModal').classList.add('hidden'); selectedFinanceStudentRoll = ''; }
 function openEditPaymentModal(id) { const p = financeStudentTransactions.find(t => t.id === id); if (!p) return; document.getElementById('editPaymentId').value = id; document.getElementById('editPaymentType').value = p.feeType || 'Tuition Fee'; document.getElementById('editPaymentMonth').value = p.month; document.getElementById('editPaymentAmount').value = p.amount; document.getElementById('editPaymentModal').classList.remove('hidden'); }
 function closeEditPaymentModal() { document.getElementById('editPaymentModal').classList.add('hidden'); }
@@ -3334,6 +3738,7 @@ function syncMonthlyEarnings() { if (currentUserRole !== 'admin') return; db.col
 function renderEarningsSummary() { const c = document.getElementById('monthlyEarningsContainer'); if (!c) return; c.innerHTML = ""; const months = Object.keys(earningsCacheByMonth).sort((a, b) => b.localeCompare(a)); if (!months.length) { c.innerHTML = '<div class="text-sm text-slate-400">No payments.</div>'; return; } months.slice(0, 4).forEach(m => { c.innerHTML += `<div class="p-4 bg-slate-50 border border-slate-100 rounded-lg"><p class="text-xs text-slate-400 font-semibold uppercase">${m}</p><p class="text-lg font-bold text-indigo-600 mt-1">${earningsCacheByMonth[m].toLocaleString()} BDT</p></div>` }); }
 function exportLedgerExcel() { if (!queriedPayments.length) { alert("Query first."); return; } const q = document.getElementById('feeLedgerSearch').value.toLowerCase().trim(); const sf = document.getElementById('feeStatusFilter').value; let data = queriedPayments; if (sf === 'Hold') data = data.filter(p => p.status === 'Hold'); else if (sf !== 'all') data = data.filter(p => p.status === sf); if (q) data = data.filter(p => p.name.toLowerCase().includes(q) || p.roll.toString().includes(q)); if (!data.length) { alert("No matching records."); return; } const ws = XLSX.utils.json_to_sheet(data.map(p => ({ Roll: p.roll, Name: p.name, "Current Month Billed": p.currentMonthBill, "Total Paid (All Time)": p.totalPaid, "Accumulated Due": p.netDues, Status: p.status }))); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Ledger"); XLSX.writeFile(wb, `Fee_Ledger_${activeLedgerBatch}_${activeLedgerMonth}.xlsx`); }
 function exportLedgerPDF() { if (!queriedPayments.length) { alert("Query first."); return; } const q = document.getElementById('feeLedgerSearch').value.toLowerCase().trim(); const sf = document.getElementById('feeStatusFilter').value; let data = queriedPayments; if (sf === 'Hold') data = data.filter(p => p.status === 'Hold'); else if (sf !== 'all') data = data.filter(p => p.status === sf); if (q) data = data.filter(p => p.name.toLowerCase().includes(q) || p.roll.toString().includes(q)); if (!data.length) { alert("No matching records."); return; } const tc = data.reduce((s, p) => s + p.totalPaid, 0), td = data.reduce((s, p) => s + Math.max(0, p.netDues), 0); const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(22); doc.setFont("helvetica", "bold"); doc.text("Ideal Coaching Center", 14, 20); doc.setFontSize(12); doc.setFont("helvetica", "normal"); doc.text(`Fee Ledger - ${activeLedgerBatch}`, 14, 28); doc.setFontSize(10); doc.text(`Month: ${activeLedgerMonth}`, 14, 35); let iy = 41; if (q) { doc.text(`Search: "${q}"`, 14, iy); iy += 6; } if (sf !== 'all') { doc.text(`Filter: ${sf}`, 14, iy); iy += 6; } doc.text(`Total Collected: ${tc.toLocaleString()} BDT | Total Due: ${td.toLocaleString()} BDT`, 14, iy); doc.autoTable({ startY: iy + 6, head: [['Roll','Name','Billed (This Month)','Paid (All Time)','Due','Status']], body: data.map(p => [p.roll, p.name, p.currentMonthBill + ' BDT', p.totalPaid + ' BDT', p.netDues > 0 ? p.netDues + ' BDT' : (p.netDues < 0 ? Math.abs(p.netDues) + ' (Adv)' : '0'), p.status]), theme: 'striped', didDrawPage: () => { doc.setFontSize(9); doc.setTextColor(100); doc.text("SD/- Shahrim Ahammed Shad<shad.iam.bd>", 14, doc.internal.pageSize.height - 10); } }); doc.save(`Fee_Ledger_${activeLedgerBatch}_${activeLedgerMonth}.pdf`); }
+
 async function loadAllPenaltyConfigs() {
 try { const snap = await db.collection('penaltyConfig').get(); penaltyConfigCache = {}; snap.forEach(d => { penaltyConfigCache[d.id] = d.data(); }); } catch(e) { console.error("Error loading penalty configs:", e); }
 }
@@ -3363,6 +3768,7 @@ penaltyConfigCache[batch] = { penaltyPerAbsence, penaltyPerLate };
 alert("Penalty configuration saved!");
 } catch(e) { alert("Error saving penalty config: " + e.message); }
 }
+
 document.getElementById('manualPenaltyForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 const roll = document.getElementById('manualPenaltyRoll').value.trim(), date = document.getElementById('manualPenaltyDate').value, amount = parseFloat(document.getElementById('manualPenaltyAmount').value), reason = document.getElementById('manualPenaltyReason').value.trim();
@@ -3385,6 +3791,7 @@ if (expenseDateEl) expenseDateEl.value = new Date().toISOString().split('T')[0];
 refreshPendingPenaltyBadge();
 } catch(e) { alert("Error: " + e.message); }
 });
+
 async function searchStudentPenalties() {
 const roll = document.getElementById('penaltySearchRoll').value.trim(); if (roll.length !== 6) { alert("Enter a valid 6-digit roll."); return; }
 const student = studentsCache.find(s => s.roll.toString() === roll.toString()); if (!student) { alert("Student not found."); return; }
@@ -3400,6 +3807,7 @@ document.getElementById('penaltySearchResultInfo').classList.remove('hidden');
 renderStudentPenaltyLedger(currentStudentPenalties);
 } catch(e) { alert("Error: " + e.message); }
 }
+
 function renderStudentPenaltyLedger(penalties) {
 const c = document.getElementById('studentPenaltyLedgerBody'); c.innerHTML = "";
 let totalAmount = 0, totalPaid = 0, totalExempted = 0, totalDue = 0;
@@ -3431,6 +3839,7 @@ c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${p.date}</t
 });
 document.getElementById('penaltySearchTotalDue').textContent = totalDue + ' BDT'; initIcons();
 }
+
 function openPenaltyActionModal(docId, type, originalAmount, currentDue) {
 document.getElementById('penaltyActionDocId').value = docId; document.getElementById('penaltyActionType').value = type;
 document.getElementById('penaltyActionOriginalAmount').textContent = originalAmount; document.getElementById('penaltyActionCurrentDue').textContent = currentDue;
@@ -3460,6 +3869,7 @@ if (document.getElementById('penaltySearchRoll').value.trim().length === 6) sear
 if (activeLedgerMonth && activeLedgerBatch) queryFeeLedger();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 function bulkPayAllPenalties() {
 if (!currentStudentPenalties.length) return;
 const totalDue = currentStudentPenalties.reduce((s, p) => s + (p.dueAmount || 0), 0);
@@ -3569,6 +3979,7 @@ searchStudentPenalties();
 if (activeLedgerMonth && activeLedgerBatch) queryFeeLedger();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 async function queryPenaltyLedger() {
 const batch = document.getElementById('penaltyLedgerBatch').value, fromDate = document.getElementById('penaltyFromDate').value;
 if (!batch || !fromDate) { alert("Select batch and from date."); return; }
@@ -3586,6 +3997,7 @@ c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${p.date}</t
 initIcons();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 document.getElementById('expenseForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 try {
@@ -3605,6 +4017,7 @@ const toD = document.getElementById('expenseToDate').value;
 if (fromD && toD) { queryExpenseHistory(); }
 } catch(error) { console.error("Expense error:", error); alert("❌ Error recording expense: " + error.message); }
 });
+
 async function queryExpenseHistory() {
 const fromDate = document.getElementById('expenseFromDate').value;
 const toDate = document.getElementById('expenseToDate').value;
@@ -3646,10 +4059,12 @@ c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${e.date}</t
 initIcons();
 } catch(e) { console.error("Query expense error:", e); alert("Error: " + e.message); c.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-red-500">Error loading expenses.</td></tr>'; }
 }
+
 async function deleteExpense(id) {
 if (!confirm("Delete this expense?")) return;
 try { await db.collection('expenses').doc(id).delete(); alert("Expense deleted."); queryExpenseHistory(); } catch(e) { alert("Error: " + e.message); }
 }
+
 async function generateCollectionReport() {
 const batch = document.getElementById('collectionBatch').value, fromDate = document.getElementById('collectionFromDate').value, toDate = document.getElementById('collectionToDate').value;
 if (!batch || !fromDate || !toDate) { alert("Select batch and date range."); return; }
@@ -3720,10 +4135,12 @@ c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold
 initIcons();
 } catch(e) { alert("Error: " + e.message); c.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-red-500">Error generating report.</td></tr>'; }
 }
+
 function printCollectionReport() {
 if (!document.getElementById('collectionReportBody').rows.length || document.getElementById('collectionReportBody').rows[0].cells.length < 2) { alert("Generate report first."); return; }
 window.print();
 }
+
 function downloadCollectionForm() {
 if (!collectionReportData || !collectionReportData.length) { alert("Generate collection report first."); return; }
 const { batch, fromDate, toDate } = collectionReportMeta;
@@ -3891,6 +4308,7 @@ doc.text("Any discrepancy should be reported to the administration immediately."
 const fileName = `Collection_Form_${batch}_${fromDate}_to_${toDate}.pdf`.replace(/ /g, '_');
 doc.save(fileName);
 }
+
 async function searchInvoiceHistory() {
 const q = document.getElementById('invoiceSearchQuery').value.toLowerCase().trim();
 const date = document.getElementById('invoiceSearchDate').value;
@@ -3931,6 +4349,7 @@ c.innerHTML += `<tr class="hover:bg-slate-50">
 lucide.createIcons();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 document.getElementById('createInputterForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 const msgEl = document.getElementById('inputterFormMessage'); msgEl.className = "text-center text-sm font-semibold mt-4 text-indigo-600"; msgEl.textContent = "Creating..."; msgEl.classList.remove('hidden');
@@ -3944,13 +4363,16 @@ await app.auth().signOut();
 msgEl.className = "text-center text-sm font-semibold mt-4 text-green-600"; msgEl.textContent = "Created."; document.getElementById('createInputterForm').reset();
 } catch(e) { msgEl.className = "text-center text-sm font-semibold mt-4 text-red-500"; msgEl.textContent = "Error: " + e.message; }
 });
+
 function syncInputters() { if (currentUserRole !== 'admin') return; db.collection('users').where('role','==','inputter').onSnapshot(snap => { inputtersCache = []; snap.forEach(d => { const data = d.data(); data.uid = d.id; inputtersCache.push(data); }); renderInputtersList(); }); }
 function renderInputtersList() { const c = document.getElementById('inputtersTableBody'); if (!c) return; c.innerHTML = ""; if (!inputtersCache.length) { c.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-slate-400">No inputters.</td></tr>'; return; } inputtersCache.forEach(u => { c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium">${u.email}</td><td class="px-4 py-3 text-slate-500 font-semibold">${u.assignedSession || 'None'}</td><td class="px-4 py-3 text-center space-x-1"><button onclick="openEditInputterModal('${u.uid}','${u.email}','${u.assignedSession}')" class="text-indigo-600 text-xs font-semibold">Edit</button><button onclick="deleteInputter('${u.uid}')" class="text-rose-600 text-xs font-semibold">Del</button></td></tr>`; }); const lf = document.getElementById('logInputterFilter'); if (lf) { lf.innerHTML = '<option value="">All</option>'; inputtersCache.forEach(u => { const o = document.createElement('option'); o.value = u.email; o.textContent = u.email; lf.appendChild(o); }); } initIcons(); }
 function openEditInputterModal(uid, email, session) { document.getElementById('editInputterUid').value = uid; document.getElementById('editInputterEmail').value = email; const sel = document.getElementById('editInputterSession'); sel.innerHTML = '<option value="">-- Select --</option>'; Array.from(sessionsCache).sort().forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; if (s === session) o.selected = true; sel.appendChild(o); }); const cached = inputtersCache.find(u => u.uid === uid); document.getElementById('editInputterPassword').value = cached ? (cached.password || '') : ''; document.getElementById('editInputterModal').classList.remove('hidden'); }
 function closeEditInputterModal() { document.getElementById('editInputterModal').classList.add('hidden'); }
 async function saveEditInputter() { const uid = document.getElementById('editInputterUid').value, newSession = document.getElementById('editInputterSession').value, newPass = document.getElementById('editInputterPassword').value.trim(); const cached = inputtersCache.find(u => u.uid === uid); const oldPassword = cached ? (cached.password || '') : ''; const email = cached ? cached.email : ''; if (!newSession) { alert("Select batch."); return; } try { if (newPass && newPass !== oldPassword) { if (!oldPassword) { alert("No old password. Delete and recreate."); return; } let app; try { app = firebase.initializeApp(firebaseConfig, "TempApp"); } catch(e) { app = firebase.app("TempApp"); } const creds = await app.auth().signInWithEmailAndPassword(email, oldPassword); await creds.user.updatePassword(newPass); await app.auth().signOut(); } let update = { assignedSession: newSession }; if (newPass) update.password = newPass; await db.collection('users').doc(uid).update(update); alert("Updated."); closeEditInputterModal(); } catch(e) { alert("Error: " + e.message); } }
 async function deleteInputter(uid) { if (!confirm("Delete inputter?")) return; try { await db.collection('users').doc(uid).delete(); alert("Deleted."); } catch(e) { alert("Error: " + e.message); } }
+
 async function queryActivityLogs() { const start = document.getElementById('logStartDate').value, end = document.getElementById('logEndDate').value, email = document.getElementById('logInputterFilter').value, c = document.getElementById('logsTableBody'); if (!start || !end) { alert("Select dates."); return; } c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Loading...</td></tr>'; try { const snap = await db.collection('attendance').where('date','>=',start).where('date','<=',end).get(); let logs = []; snap.forEach(d => { const data = d.data(); if (!email || data.markedByEmail === email) logs.push(data); }); logs.sort((a, b) => { const tA = a.timestamp ? a.timestamp.toDate() : new Date(a.date); const tB = b.timestamp ? b.timestamp.toDate() : new Date(b.date); return tB - tA; }); c.innerHTML = ""; if (!logs.length) { c.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">No logs.</td></tr>'; return; } logs.forEach(l => { const time = l.timestamp ? l.timestamp.toDate().toLocaleString() : 'Legacy'; let badge = l.status === "Late" ? "bg-amber-100 text-amber-800" : l.status === "Absent" ? "bg-rose-100 text-rose-800" : l.status === "Leave" ? "bg-purple-100 text-purple-800" : "bg-green-100 text-green-800"; const statusText = l.status === "Leave" ? "Leave" : l.status; c.innerHTML += `<tr class="hover:bg-slate-50"><td class="px-4 py-3">${time}</td><td class="px-4 py-3 font-semibold">${l.markedByEmail || 'Admin'}</td><td class="px-4 py-3">${l.date}</td><td class="px-4 py-3 font-semibold">${l.roll} - ${l.name}</td><td class="px-4 py-3 text-slate-500">${l.session}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${badge}">${statusText}</span></td></tr>`; }); } catch(e) { alert("Error: " + e.message); } }
+
 function openEditStudentModal(roll) {
 const s = studentsCache.find(x => x.roll.toString() === roll.toString());
 if (!s) return;
@@ -4017,6 +4439,7 @@ alert("Updated & synced.");
 closeEditStudentModal();
 } catch(e) { alert("Error: " + e.message); }
 }
+
 async function openInvoicePreview(paymentId, invoiceNo = null) {
 try {
 const paySnap = await db.collection('payments').doc(paymentId).get();
@@ -4117,6 +4540,7 @@ document.getElementById('invoicePreviewModal').classList.remove('hidden');
 lucide.createIcons();
 } catch(e) { alert("Error loading invoice: " + e.message); }
 }
+
 function closeInvoiceModal() { document.getElementById('invoicePreviewModal').classList.add('hidden'); currentInvoiceData = null; }
 function printInvoice() { window.print(); }
 function downloadInvoicePDF() {
@@ -4161,6 +4585,7 @@ doc.setFontSize(8); doc.setFont("helvetica", "normal"); doc.setTextColor(100);
 doc.text("Thank you for choosing Ideal Coaching Center. This is a computer-generated receipt.", 105, 280, { align: "center" });
 doc.save(`Invoice_${currentInvoiceData.invoiceNo}.pdf`);
 }
+
 async function queryCollectedFees() {
 const fromDate = document.getElementById('crFromDate').value;
 const toDate = document.getElementById('crToDate').value;
@@ -4187,6 +4612,7 @@ renderCollectedFeesTable();
 updateCollectedFeesSummary();
 } catch(e) { console.error("Error:", e); alert("Error: " + e.message); tbody.innerHTML = '<tr><td colspan="12" class="text-center py-6 text-red-500">Error loading data.</td></tr>'; }
 }
+
 function renderCollectedFeesTable() {
 const tbody = document.getElementById('crTableBody');
 tbody.innerHTML = "";
@@ -4217,6 +4643,7 @@ tbody.innerHTML += `<tr class="hover:bg-slate-50">
 });
 initIcons();
 }
+
 function updateCollectedFeesSummary() {
 if (!collectedFeesData.length) { document.getElementById('crSummaryCards').classList.add('hidden'); return; }
 const total = collectedFeesData.reduce((s, p) => s + (Number(p.amount) || 0), 0);
@@ -4235,6 +4662,7 @@ document.getElementById('crGrandTotal').textContent = '৳' + total.toLocaleStri
 document.getElementById('crSummaryCards').classList.remove('hidden');
 document.getElementById('crTableFoot').classList.remove('hidden');
 }
+
 function printCollectedFees() {
 if (!collectedFeesData.length) { alert("Generate report first."); return; }
 const printWindow = window.open('', '_blank', 'width=800,height=600');
@@ -4352,6 +4780,7 @@ window.onload = function() { window.print(); setTimeout(function() { window.clos
 printWindow.document.write(html);
 printWindow.document.close();
 }
+
 function exportCollectedFeesExcel() {
 if (!collectedFeesData.length) { alert("Generate report first."); return; }
 const ws = XLSX.utils.json_to_sheet(collectedFeesData.map((p, i) => ({
@@ -4364,6 +4793,7 @@ const wb = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(wb, ws, "Collection Report");
 XLSX.writeFile(wb, "Fee_Collection_" + collectedFeesMeta.fromDate + "_to_" + collectedFeesMeta.toDate + ".xlsx");
 }
+
 function exportCollectedFeesPDF() {
 if (!collectedFeesData.length) { alert("Generate report first."); return; }
 const { jsPDF } = window.jspdf;
@@ -4468,6 +4898,7 @@ doc.text(col.label, col.x + 5, sigY + 4, { align: "center" });
 const fileName = "Fee_Collection_" + collectedFeesMeta.fromDate + "_to_" + collectedFeesMeta.toDate + ".pdf".replace(/ /g, '_');
 doc.save(fileName);
 }
+
 function toggleARFilters() {
 const type = document.getElementById('arReportType').value;
 const studentFilter = document.getElementById('arStudentFilter');
@@ -4483,6 +4914,7 @@ else if (type === 'date-wise') { dateFilter.classList.remove('hidden'); batchFil
 else if (type === 'range') { startFilter.classList.remove('hidden'); endFilter.classList.remove('hidden'); batchFilter.classList.remove('hidden'); }
 else if (type === 'monthly') { monthFilter.classList.remove('hidden'); batchFilter.classList.remove('hidden'); }
 }
+
 function resetARFilters() {
 document.getElementById('arReportType').value = 'individual';
 document.getElementById('arStudentRoll').value = '';
@@ -4495,6 +4927,7 @@ document.getElementById('arStatusFilter').value = '';
 toggleARFilters();
 document.getElementById('attendanceReportPreview').classList.add('hidden');
 }
+
 async function generateAttendanceReport() {
 const type = document.getElementById('arReportType').value;
 const roll = document.getElementById('arStudentRoll').value.trim();
@@ -4534,6 +4967,7 @@ console.error(e);
 preview.innerHTML = `<div class="text-center py-10 text-red-500">Error generating report: ${e.message}</div>`;
 }
 }
+
 function renderAttendanceReportPreview() {
 const preview = document.getElementById('attendanceReportPreview');
 const { type, roll, batch, date, startDate, endDate, month, status } = arReportMeta;
@@ -4585,6 +5019,7 @@ html += `
 `;
 preview.innerHTML = html;
 }
+
 function renderIndividualReport(records) {
 if (!records.length) return "";
 const student = studentsCache.find(s => s.roll.toString() === records[0].roll.toString());
@@ -4610,6 +5045,7 @@ html += `<tr><td style="text-align: center;">${i + 1}</td><td>${r.date}</td><td>
 html += `</tbody></table>`;
 return html;
 }
+
 function renderBatchOrDateReport(records, type) {
 const studentMap = {};
 records.forEach(r => {
@@ -4667,12 +5103,15 @@ html += `</tr>`;
 html += `</tbody></table>`;
 return html;
 }
+
 function printAttendanceReport() {
 const preview = document.getElementById('attendanceReportPreview');
 if (preview.classList.contains('hidden') || !preview.innerHTML.trim()) { alert("Please generate a report first."); return; }
 window.print();
 }
+
 window.addEventListener('DOMContentLoaded', () => { toggleARFilters(); });
+
 function initDashboard() {
 const listeners = [];
 listeners.push(db.collection('students').onSnapshot(() => { updateDashStudentStats(); updateDashBatchChart(); }));
@@ -4726,6 +5165,7 @@ computeOutstandingFees();
 loadRecentActivity();
 initDashboardCharts();
 }
+
 async function computeOutstandingFees() {
 try {
 const currentMonth = new Date().toISOString().substring(0, 7);
@@ -4742,6 +5182,7 @@ const el1 = document.getElementById('dashOutstanding'); if (el1) el1.textContent
 const el2 = document.getElementById('dashDueStudents'); if (el2) el2.textContent = dueStudents;
 } catch(e) { console.error('Outstanding compute error:', e); }
 }
+
 function updateDashStudentStats() {
 const total = studentsCache.length;
 const active = studentsCache.filter(s => (s.status || 'Active') === 'Active').length;
@@ -4751,13 +5192,16 @@ const el2 = document.getElementById('dashActiveStudents'); if (el2) el2.textCont
 const el3 = document.getElementById('dashTotalBatches'); if (el3) el3.textContent = batches;
 const el4 = document.getElementById('dashBatchCount'); if (el4) el4.textContent = batches;
 }
+
 function updateDashFinancialStats() { /* placeholder */ }
+
 function cleanupDashboard() {
 dashboardListeners.forEach(unsub => { try { unsub(); } catch(e) {} });
 dashboardListeners = [];
 Object.values(dashboardCharts).forEach(c => { try { c.destroy(); } catch(e) {} });
 dashboardCharts = {};
 }
+
 function refreshDashboard() {
 updateDashStudentStats();
 computeOutstandingFees();
@@ -4770,6 +5214,7 @@ updateDashBatchChart();
 resizeAllCharts();
 }, 100);
 }
+
 function initDashboardCharts() {
 const ctx1 = document.getElementById('chartFeeTrend');
 if (ctx1) {
@@ -4804,6 +5249,7 @@ options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { di
 });
 }
 }
+
 async function updateDashFeeTrendChart() {
 if (!dashboardCharts.feeTrend) return;
 try {
@@ -4824,11 +5270,13 @@ dashboardCharts.feeTrend.data.datasets[0].data = data;
 dashboardCharts.feeTrend.update();
 } catch(e) { console.error('Fee trend chart error:', e); }
 }
+
 function updateDashAttendanceChart(p, l, a, lv) {
 if (!dashboardCharts.attendancePie) return;
 dashboardCharts.attendancePie.data.datasets[0].data = [p, l, a, lv];
 dashboardCharts.attendancePie.update();
 }
+
 function updateDashBatchChart() {
 if (!dashboardCharts.batchDist) return;
 const batchCount = {};
@@ -4838,6 +5286,7 @@ dashboardCharts.batchDist.data.labels = sorted.map(x => x[0]);
 dashboardCharts.batchDist.data.datasets[0].data = sorted.map(x => x[1]);
 dashboardCharts.batchDist.update();
 }
+
 async function updateDashMonthlyCollectionChart() {
 if (!dashboardCharts.monthlyCollection) return;
 try {
@@ -4857,6 +5306,7 @@ dashboardCharts.monthlyCollection.data.datasets[0].data = data;
 dashboardCharts.monthlyCollection.update();
 } catch(e) { console.error('Monthly chart error:', e); }
 }
+
 async function loadRecentActivity() {
 const container = document.getElementById('dashRecentActivity');
 if (!container) return;
@@ -4918,6 +5368,7 @@ console.error('Recent activity error:', e);
 container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">Unable to load</div>';
 }
 }
+
 function updateDashUpcomingExams() {
 const container = document.getElementById('dashUpcomingExams');
 if (!container) return;
@@ -4939,6 +5390,7 @@ container.innerHTML = upcoming.map(e => `
 `).join('');
 lucide.createIcons();
 }
+
 function timeAgo(date) {
 const seconds = Math.floor((new Date() - date) / 1000);
 if (seconds < 60) return 'Just now';
@@ -4947,6 +5399,7 @@ if (seconds < 86400) return Math.floor(seconds/3600) + 'h ago';
 if (seconds < 604800) return Math.floor(seconds/86400) + 'd ago';
 return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 }
+
 function startNotificationsListener() {
 if (!currentUser) return;
 if (notifListener) return;
@@ -4960,14 +5413,15 @@ renderNotifications();
 updateNotifBadge();
 }, err => console.error('Notification listener error:', err));
 }
+
 function stopNotificationsListener() {
 if (notifListener) { try { notifListener(); } catch(e) {} notifListener = null; }
 notificationsCache = [];
 }
+
 async function createNotification(type, title, message, data = {}) {
 if (!currentUser) return;
 try {
-const recentThreshold = new Date(Date.now() - 5 * 60 * 1000);
 const key = `${type}_${title}_${data.roll || ''}_${data.date || ''}`.substring(0, 100);
 const notifId = `${currentUser.uid}_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
 await db.collection('notifications').doc(notifId).set({
@@ -4985,6 +5439,7 @@ createdAt: firebase.firestore.FieldValue.serverTimestamp()
 });
 } catch(e) { console.error('Notification create error:', e); }
 }
+
 function renderNotifications() {
 const list = document.getElementById('notifList');
 if (!list) return;
@@ -5000,6 +5455,7 @@ penalty: { icon: 'alert-triangle', cls: 'penalty' },
 attendance: { icon: 'calendar-check', cls: 'attendance' },
 student: { icon: 'user-plus', cls: 'student' },
 result: { icon: 'graduation-cap', cls: 'result' },
+request: { icon: 'file-text', cls: 'request' },
 info: { icon: 'info', cls: 'info' }
 };
 const ic = iconMap[n.type] || iconMap.info;
@@ -5024,10 +5480,12 @@ ${n.session ? `<span>• ${escapeHtml(n.session)}</span>` : ''}
 }).join('');
 lucide.createIcons();
 }
+
 function escapeHtml(str) {
 if (!str) return '';
 return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
+
 function updateNotifBadge() {
 const badge = document.getElementById('notifBadge');
 if (!badge) return;
@@ -5035,16 +5493,19 @@ const unread = notificationsCache.filter(n => !n.read).length;
 if (unread > 0) { badge.textContent = unread > 99 ? '99+' : unread; badge.classList.remove('hidden-badge'); }
 else { badge.classList.add('hidden-badge'); }
 }
+
 function toggleNotifications(event) {
 if (event) event.stopPropagation();
 const dd = document.getElementById('notifDropdown');
 dd.classList.toggle('open');
 }
+
 document.addEventListener('click', (e) => {
 const dd = document.getElementById('notifDropdown');
 const btn = document.getElementById('notifBtn');
 if (!dd.contains(e.target) && !btn.contains(e.target)) { dd.classList.remove('open'); }
 });
+
 async function handleNotifClick(event, id) {
 event.stopPropagation();
 const n = notificationsCache.find(x => x.id === id);
@@ -5058,12 +5519,15 @@ if (n.type === 'fee' && n.roll) { switchTab('feesTab'); setTimeout(() => { const
 else if (n.type === 'penalty' && n.roll) { switchTab('penaltyTab'); setTimeout(() => { const input = document.getElementById('penaltySearchRoll'); if (input) { input.value = n.roll; input.focus(); } }, 200); }
 else if (n.type === 'attendance' && n.roll) { switchTab('recordsTab'); setTimeout(() => { const input = document.getElementById('indivRollSearch'); if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); } }, 200); }
 else if (n.type === 'student' && n.roll) { switchTab('studentsTab'); setTimeout(() => { const input = document.getElementById('studentSearch'); if (input) { input.value = n.roll; input.dispatchEvent(new Event('input')); } }, 200); }
+else if (n.type === 'request') { switchTab('requestsTab'); }
 else if (n.type === 'result') { switchTab('resultTab'); }
 }
+
 async function deleteNotification(event, id) {
 event.stopPropagation();
 try { await db.collection('notifications').doc(id).delete(); } catch(e) { console.error('Delete notif error:', e); }
 }
+
 async function markAllNotificationsRead() {
 try {
 const batch = db.batch();
@@ -5071,6 +5535,7 @@ notificationsCache.filter(n => !n.read).forEach(n => { batch.update(db.collectio
 await batch.commit();
 } catch(e) { console.error('Mark all read error:', e); }
 }
+
 async function clearAllNotifications() {
 if (!notificationsCache.length) return;
 if (!confirm('Clear all notifications? This cannot be undone.')) return;
@@ -5080,6 +5545,7 @@ notificationsCache.forEach(n => batch.delete(db.collection('notifications').doc(
 await batch.commit();
 } catch(e) { console.error('Clear all error:', e); }
 }
+
 async function editInvoiceNote(invoiceNo) {
 if (!invoiceNo) { alert("Invoice not found."); return; }
 try {
@@ -5095,9 +5561,11 @@ lucide.createIcons();
 alert("Error: " + e.message);
 }
 }
+
 function closeEditInvoiceNoteModal() {
 document.getElementById('editInvoiceNoteModal').classList.add('hidden');
 }
+
 async function saveInvoiceNote() {
 const invoiceNo = document.getElementById('editNoteInvoiceKey').value;
 const note = document.getElementById('editNoteTextarea').value.trim();
